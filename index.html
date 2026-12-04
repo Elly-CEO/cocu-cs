@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COCU 코쿠 고객센터 · CS Center</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --card: #ffffff;
+      --text: #1c1917;
+      --muted: #6b6560;
+      --line: #e9e3dc;
+      --accent: #e06d53;
+      --accent-soft: #fdf0ed;
+      --mint: #2c7a7b;
+      --mint-soft: #e6f4f1;
+      --kakao: #fee500;
+      --kakao-text: #191919;
+      --shadow: 0 10px 30px rgba(28, 25, 23, 0.06);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #1c1917 0%, #44403c 100%);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .lang-bar {
+      display: flex;
+      gap: 6px;
+      background: #fff;
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--text);
+      color: #fff;
+    }
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .nav-tab {
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 12px 10px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .nav-tab.active {
+      border-color: var(--text);
+      background: var(--text);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .sub {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 680px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .wrap { padding: 14px 12px 48px; }
+      .card { padding: 18px 15px; }
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font: inherit;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    .field { margin-bottom: 14px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: #fff; width: 100%; }
+    .btn-dark { background: var(--text); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--line); }
+    .btn-mint { background: var(--mint); color: #fff; }
+    .btn-kakao { background: var(--kakao); color: var(--kakao-text); }
+    .btn-sm { padding: 8px 12px; font-size: 13px; border-radius: 10px; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 18px 0;
+    }
+    @media (max-width: 540px) {
+      .steps { grid-template-columns: repeat(2, 1fr); }
+    }
+    .step {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: #fafaf9;
+    }
+    .step.done {
+      border-color: var(--mint);
+      background: var(--mint-soft);
+      color: var(--mint);
+    }
+    .step.current {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .solution-box {
+      background: var(--mint-soft);
+      border: 1px solid #b7e1da;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 14px 0;
+    }
+    .solution-box .tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--mint);
+      margin-bottom: 4px;
+    }
+    .bilingual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 640px) { .bilingual { grid-template-columns: 1fr; } }
+    .lang-card {
+      background: #faf8f5;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13.5px;
+    }
+    .lang-card .lbl {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 600px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    .stat {
+      background: #faf8f5;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat b { display: block; font-size: 22px; }
+    .stat span { font-size: 12px; color: var(--muted); }
+    .ticket-item {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+    .ticket-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .b-received { background: #f3f4f6; color: #374151; }
+    .b-auto_checking { background: #fef3c7; color: #92400e; }
+    .b-action_needed { background: #fee2e2; color: #991b1b; }
+    .b-resolved { background: #d1fae5; color: #065f46; }
+    .hidden { display: none !important; }
+    .kakao-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #fffdf0;
+      border: 1px solid #f6e05e;
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-top: 8px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1c1917;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      z-index: 999;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">COCU</div>
+        <div>
+          <h1 id="t-title">코쿠 고객센터</h1>
+          <p id="t-subtitle">불량 · 교환 · 반품 · 배송 자동 접수 및 실시간 진행 조회</p>
+        </div>
+      </div>
+      <div class="lang-bar">
+        <button class="lang-btn active" onclick="setLang('ko')">한국어</button>
+        <button class="lang-btn" onclick="setLang('en')">English</button>
+        <button class="lang-btn" onclick="setLang('ja')">日本語</button>
+      </div>
+    </header>
+
+    <div class="nav-tabs">
+      <button class="nav-tab active" id="tab-submit" onclick="switchView('submit')">📝 <span id="t-nav-submit">문의 접수</span></button>
+      <button class="nav-tab" id="tab-track" onclick="switchView('track')">🔍 <span id="t-nav-track">진행 조회</span></button>
+      <button class="nav-tab" id="tab-admin" onclick="switchView('admin')">📊 <span id="t-nav-admin">대표님 현황</span></button>
+    </div>
+
+    <!-- SUBMIT VIEW -->
+    <section id="view-submit" class="card">
+      <h2 id="t-form-title">빠른 CS 자동 접수</h2>
+      <p class="sub" id="t-form-sub">접수 즉시 자동 안내와 전용 진행 링크가 발급됩니다. 외국어 문의는 한국어로 자동 번역돼요.</p>
+
+      <form id="cs-form" onsubmit="submitTicket(event)">
+        <div class="grid-2">
+          <div class="field">
+            <label id="t-lbl-channel">구매 채널</label>
+            <select id="f-channel" required>
+              <option value="자사몰 (cocu.me)">자사몰 (cocu.me)</option>
+              <option value="쿠팡">쿠팡 (Coupang)</option>
+              <option value="네이버 스마트스토어">네이버 스마트스토어</option>
+              <option value="롯데ON">롯데ON</option>
+              <option value="큐텐 재팬 (Qoo10)">큐텐 재팬 (Qoo10 JP)</option>
+              <option value="카카오톡 채널">카카오톡 채널</option>
+            </select>
+          </div>
+          <div class="field">
+            <label id="t-lbl-category">문의 유형</label>
+            <select id="f-category" required>
+              <option value="defect" id="opt-defect">불량 / 파손</option>
+              <option value="exchange" id="opt-exchange">교환 요청</option>
+              <option value="return" id="opt-return">반품 / 환불</option>
+              <option value="shipping" id="opt-shipping">배송 문의</option>
+              <option value="size" id="opt-size">사이즈 / 착용감</option>
+              <option value="other" id="opt-other">기타 문의</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label id="t-lbl-name">성함 *</label>
+            <input id="f-name" required placeholder="홍길동 / Jane Doe" />
+          </div>
+          <div class="field">
+            <label id="t-lbl-contact">연락처 또는 이메일 *</label>
+            <input id="f-contact" required placeholder="010-1234-5678 / email@example.com" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label id="t-lbl-order">주문번호 (선택)</label>
+            <input id="f-order" placeholder="예: 20261204-0001234" />
+          </div>
+          <div class="field">
+            <label id="t-lbl-product">상품명 / 옵션 (선택)</label>
+            <input id="f-product" placeholder="예: 코쿠 심리스 치키 / M / 블랙" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label id="t-lbl-msg">상세 내용 *</label>
+          <textarea id="f-msg" required placeholder="불편하신 내용을 편하신 언어로 적어주세요."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="btn-submit">접수하고 바로 안내받기</button>
+      </form>
+    </section>
+
+    <!-- TRACK VIEW -->
+    <section id="view-track" class="hidden">
+      <div class="card">
+        <h2 id="t-track-title">실시간 진행 조회</h2>
+        <p class="sub" id="t-track-sub">접수번호와 연락처를 입력하거나, 발급된 전용 링크로 바로 확인할 수 있어요.</p>
+        <div class="grid-2">
+          <div class="field">
+            <label id="t-lbl-tno">접수번호</label>
+            <input id="q-ticket" placeholder="COCU-20261204-XXXX" />
+          </div>
+          <div class="field">
+            <label id="t-lbl-qcontact">연락처 또는 이메일</label>
+            <input id="q-contact" placeholder="010-1234-5678" />
+          </div>
+        </div>
+        <button class="btn btn-dark" onclick="lookupTicket()" id="t-btn-lookup">조회하기</button>
+      </div>
+
+      <div id="track-result" class="card hidden"></div>
+    </section>
+
+    <!-- ADMIN VIEW -->
+    <section id="view-admin" class="hidden">
+      <div id="admin-lock" class="card">
+        <h2>📊 코쿠 대표님 통합 CS 현황</h2>
+        <p class="sub">관리자 PIN을 입력하면 모든 채널의 문의와 자동 번역본, 처리 상태를 한눈에 볼 수 있어요.</p>
+        <div class="grid-2" style="align-items:end">
+          <div class="field" style="margin:0">
+            <label>관리자 PIN</label>
+            <input id="admin-pin" type="password" placeholder="PIN 입력 (기본 0419)" onkeydown="if(event.key==='Enter') loadAdmin()" />
+          </div>
+          <button class="btn btn-dark" onclick="loadAdmin()">현황 열기</button>
+        </div>
+      </div>
+
+      <div id="admin-board" class="hidden">
+        <div class="stats-grid" id="admin-stats"></div>
+        <div class="card">
+          <div class="ticket-head">
+            <h2 style="margin:0">접수 목록</h2>
+            <div style="display:flex;gap:8px;align-items:center">
+              <select id="admin-filter" onchange="renderAdminList()" style="width:auto;padding:7px 10px;font-size:13px">
+                <option value="all">전체 상태</option>
+                <option value="received">접수완료</option>
+                <option value="auto_checking">자동안내</option>
+                <option value="action_needed">확인필요</option>
+                <option value="resolved">해결완료</option>
+              </select>
+              <button class="btn btn-outline btn-sm" onclick="loadAdmin()">새로고침</button>
+            </div>
+          </div>
+          <div id="admin-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="kakao-banner">
+      <div>
+        <strong id="t-kakao-title">💬 카카오톡으로 바로 사진 전송 · 1:1 상담이 필요하신가요?</strong>
+        <div style="font-size:13px;color:#57534e" id="t-kakao-sub">코쿠 공식 카카오톡 채널로 연결하면 접수 내역을 바로 이어서 도와드려요.</div>
+      </div>
+      <a class="btn btn-kakao" href="https://pf.kakao.com/_dDxoxls/chat" target="_blank" rel="noopener" id="t-kakao-btn">카카오톡 상담 열기</a>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const I18N = {
+      ko: {
+        title: '코쿠 고객센터',
+        subtitle: '불량 · 교환 · 반품 · 배송 자동 접수 및 실시간 진행 조회',
+        navSubmit: '문의 접수',
+        navTrack: '진행 조회',
+        navAdmin: '대표님 현황',
+        formTitle: '빠른 CS 자동 접수',
+        formSub: '접수 즉시 자동 안내와 전용 진행 링크가 발급됩니다. 외국어 문의는 한국어로 자동 번역돼요.',
+        lblChannel: '구매 채널',
+        lblCategory: '문의 유형',
+        lblName: '성함 *',
+        lblContact: '연락처 또는 이메일 *',
+        lblOrder: '주문번호 (선택)',
+        lblProduct: '상품명 / 옵션 (선택)',
+        lblMsg: '상세 내용 *',
+        btnSubmit: '접수하고 바로 안내받기',
+        trackTitle: '실시간 진행 조회',
+        trackSub: '접수번호와 연락처를 입력하거나, 발급된 전용 링크로 바로 확인할 수 있어요.',
+        lblTno: '접수번호',
+        lblQContact: '연락처 또는 이메일',
+        btnLookup: '조회하기',
+        kakaoTitle: '💬 카카오톡으로 바로 사진 전송 · 1:1 상담이 필요하신가요?',
+        kakaoSub: '코쿠 공식 카카오톡 채널로 연결하면 접수 내역을 바로 이어서 도와드려요.',
+        kakaoBtn: '카카오톡 상담 열기',
+        steps: ['접수완료', '자동진단', '처리진행', '해결완료'],
+        cats: { defect: '불량 / 파손', exchange: '교환 요청', return: '반품 / 환불', shipping: '배송 문의', size: '사이즈 / 착용감', other: '기타 문의' }
+      },
+      en: {
+        title: 'COCU CS Center',
+        subtitle: 'Instant Support for Defect, Exchange, Return & Shipping',
+        navSubmit: 'Submit',
+        navTrack: 'Track Status',
+        navAdmin: 'CEO Board',
+        formTitle: 'Fast CS Auto-Intake',
+        formSub: 'Get instant guidance and a live tracking link. Your message is automatically translated for our team.',
+        lblChannel: 'Purchase Channel',
+        lblCategory: 'Inquiry Type',
+        lblName: 'Full Name *',
+        lblContact: 'Phone or Email *',
+        lblOrder: 'Order No. (Optional)',
+        lblProduct: 'Product / Option (Optional)',
+        lblMsg: 'Details *',
+        btnSubmit: 'Submit & Get Instant Solution',
+        trackTitle: 'Live Ticket Tracking',
+        trackSub: 'Enter your Ticket No. and Contact, or use your personal tracking URL.',
+        lblTno: 'Ticket No.',
+        lblQContact: 'Phone or Email',
+        btnLookup: 'Check Status',
+        kakaoTitle: '💬 Need to send a photo or chat 1:1?',
+        kakaoSub: 'Connect directly to COCU Official KakaoTalk Channel.',
+        kakaoBtn: 'Open KakaoTalk',
+        steps: ['Received', 'Auto-Check', 'In Progress', 'Resolved'],
+        cats: { defect: 'Defect / Damage', exchange: 'Exchange', return: 'Return / Refund', shipping: 'Shipping', size: 'Size / Fit', other: 'Other' }
+      },
+      ja: {
+        title: 'COCU カスタマーセンター',
+        subtitle: '不良・交換・返品・配送の自動受付およびリアルタイム進捗確認',
+        navSubmit: 'お問い合わせ',
+        navTrack: '進捗確認',
+        navAdmin: '管理者状況',
+        formTitle: 'クイックCS自動受付',
+        formSub: '受付後すぐにご案内と専用確認リンクを発行します。日本語のお問い合わせは自動で韓国語翻訳されます。',
+        lblChannel: '購入チャネル',
+        lblCategory: 'お問い合わせ種別',
+        lblName: 'お名前 *',
+        lblContact: '連絡先またはメール *',
+        lblOrder: '注文番号 (任意)',
+        lblProduct: '商品名・オプション (任意)',
+        lblMsg: '詳細内容 *',
+        btnSubmit: '送信してすぐ案内を受ける',
+        trackTitle: 'リアルタイム進捗確認',
+        trackSub: '受付番号と連絡先を入力するか、専用リンクからご確認いただけます。',
+        lblTno: '受付番号',
+        lblQContact: '連絡先またはメール',
+        btnLookup: '確認する',
+        kakaoTitle: '💬 写真の送付や1:1相談が必要ですか？',
+        kakaoSub: 'COCU公式カカオトークチャネルからすぐにつながります。',
+        kakaoBtn: 'カカオトークを開く',
+        steps: ['受付完了', '自動診断', '対応中', '解決完了'],
+        cats: { defect: '不良・破損', exchange: '交換希望', return: '返品・返金', shipping: '配送確認', size: 'サイズ・着用感', other: 'その他' }
+      }
+    };
+
+    let currentLang = 'ko';
+    let adminTickets = [];
+    let currentPin = '';
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.querySelectorAll('.lang-btn').forEach((b, idx) => {
+        b.classList.toggle('active', ['ko','en','ja'][idx] === lang);
+      });
+      const t = I18N[lang];
+      document.getElementById('t-title').textContent = t.title;
+      document.getElementById('t-subtitle').textContent = t.subtitle;
+      document.getElementById('t-nav-submit').textContent = t.navSubmit;
+      document.getElementById('t-nav-track').textContent = t.navTrack;
+      document.getElementById('t-nav-admin').textContent = t.navAdmin;
+      document.getElementById('t-form-title').textContent = t.formTitle;
+      document.getElementById('t-form-sub').textContent = t.formSub;
+      document.getElementById('t-lbl-channel').textContent = t.lblChannel;
+      document.getElementById('t-lbl-category').textContent = t.lblCategory;
+      document.getElementById('t-lbl-name').textContent = t.lblName;
+      document.getElementById('t-lbl-contact').textContent = t.lblContact;
+      document.getElementById('t-lbl-order').textContent = t.lblOrder;
+      document.getElementById('t-lbl-product').textContent = t.lblProduct;
+      document.getElementById('t-lbl-msg').textContent = t.lblMsg;
+      document.getElementById('btn-submit').textContent = t.btnSubmit;
+      document.getElementById('t-track-title').textContent = t.trackTitle;
+      document.getElementById('t-track-sub').textContent = t.trackSub;
+      document.getElementById('t-lbl-tno').textContent = t.lblTno;
+      document.getElementById('t-lbl-qcontact').textContent = t.lblQContact;
+      document.getElementById('t-btn-lookup').textContent = t.btnLookup;
+      document.getElementById('t-kakao-title').textContent = t.kakaoTitle;
+      document.getElementById('t-kakao-sub').textContent = t.kakaoSub;
+      document.getElementById('t-kakao-btn').textContent = t.kakaoBtn;
+      Object.entries(t.cats).forEach(([k, v]) => {
+        const opt = document.getElementById('opt-' + k);
+        if (opt) opt.textContent = v;
+      });
+    }
+
+    function switchView(v) {
+      ['submit', 'track', 'admin'].forEach(name => {
+        document.getElementById('view-' + name).classList.toggle('hidden', name !== v);
+        document.getElementById('tab-' + name).classList.toggle('active', name === v);
+      });
+    }
+
+    async function submitTicket(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-submit');
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/tickets', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            channel: document.getElementById('f-channel').value,
+            category: document.getElementById('f-category').value,
+            lang: currentLang,
+            customer_name: document.getElementById('f-name').value,
+            contact: document.getElementById('f-contact').value,
+            order_no: document.getElementById('f-order').value,
+            product_info: document.getElementById('f-product').value,
+            message_original: document.getElementById('f-msg').value
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Error');
+        document.getElementById('cs-form').reset();
+        const url = `${location.origin}/track?token=${data.ticket.access_token}`;
+        history.replaceState(null, '', `/track?token=${data.ticket.access_token}`);
+        switchView('track');
+        renderTrackTicket(data.ticket, url);
+        showToast('접수가 완료되었어요!');
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function lookupTicket(tokenParam) {
+      const qs = tokenParam
+        ? `token=${encodeURIComponent(tokenParam)}`
+        : `ticket_no=${encodeURIComponent(document.getElementById('q-ticket').value)}&contact=${encodeURIComponent(document.getElementById('q-contact').value)}`;
+      const res = await fetch(`/api/tickets?${qs}`);
+      const data = await res.json();
+      if (!res.ok) {
+        showToast(data.error || '조회 결과가 없습니다');
+        return;
+      }
+      const url = `${location.origin}/track?token=${data.ticket.access_token}`;
+      renderTrackTicket(data.ticket, url);
+    }
+
+    async function customerAction(token, action) {
+      const res = await fetch('/api/tickets', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token, action })
+      });
+      const data = await res.json();
+      if (res.ok) {
+        const url = `${location.origin}/track?token=${data.ticket.access_token}`;
+        renderTrackTicket(data.ticket, url);
+        showToast('처리 상태가 자동 업데이트됐어요!');
+      }
+    }
+
+    function renderTrackTicket(tk, shareUrl) {
+      const box = document.getElementById('track-result');
+      box.classList.remove('hidden');
+      const p = tk.payload || {};
+      const t = I18N[currentLang];
+      const order = ['received', 'auto_checking', 'action_needed', 'resolved'];
+      const curIdx = Math.max(0, order.indexOf(tk.status));
+      const stepsHtml = t.steps.map((label, i) => {
+        const cls = i < curIdx || tk.status === 'resolved' ? 'done' : i === curIdx ? 'current' : '';
+        return `<div class="step ${cls}">${i + 1}. ${label}</div>`;
+      }).join('');
+
+      const showBilingual = p.lang && p.lang !== 'ko' && p.message_ko && p.message_ko !== p.message_original;
+      box.innerHTML = `
+        <div class="ticket-head">
+          <div>
+            <strong style="font-size:17px">${tk.ticket_no}</strong>
+            <div style="font-size:13px;color:var(--muted)">${tk.channel} · ${p.customer_name || ''}</div>
+          </div>
+          <span class="badge b-${tk.status}">${t.steps[curIdx]}</span>
+        </div>
+        <div class="steps">${stepsHtml}</div>
+        <div class="solution-box">
+          <span class="tag">⚡ 자동 진단 및 안내</span>
+          <div style="font-size:14px;font-weight:600">${p.auto_solution || p.auto_solution_ko || ''}</div>
+        </div>
+        ${showBilingual ? `
+          <div class="bilingual">
+            <div class="lang-card"><div class="lbl">원문 (${p.lang.toUpperCase()})</div>${escapeHtml(p.message_original)}</div>
+            <div class="lang-card"><div class="lbl">한국어 자동 번역</div>${escapeHtml(p.message_ko)}</div>
+          </div>
+        ` : `<div class="lang-card"><div class="lbl">접수 내용</div>${escapeHtml(p.message_original || '')}</div>`}
+        ${p.admin_note ? `<div class="solution-box" style="background:#fdf0ed;border-color:#f5c2b8;margin-top:10px"><span class="tag" style="color:var(--accent)">📌 담당자 메모</span><div>${escapeHtml(p.admin_note)}</div></div>` : ''}
+        <div class="actions-row">
+          <button class="btn btn-mint btn-sm" onclick="customerAction('${tk.access_token}','mark_resolved')">✅ 안내로 해결됐어요</button>
+          <button class="btn btn-outline btn-sm" onclick="customerAction('${tk.access_token}','request_exchange')">🔄 교환 접수</button>
+          <button class="btn btn-outline btn-sm" onclick="customerAction('${tk.access_token}','request_return')">💸 반품/환불 접수</button>
+          <a class="btn btn-kakao btn-sm" href="https://pf.kakao.com/_dDxoxls/chat" target="_blank" rel="noopener" onclick="customerAction('${tk.access_token}','request_agent')">💬 카톡 상담원 연결</a>
+          <button class="btn btn-outline btn-sm" onclick="navigator.clipboard?.writeText('${shareUrl}');showToast('추적 링크 복사됨!')">🔗 링크 복사</button>
+        </div>
+      `;
+    }
+
+    async function loadAdmin() {
+      const pinInput = document.getElementById('admin-pin').value || currentPin;
+      if (!pinInput) return;
+      const res = await fetch('/api/tickets?mode=admin', {
+        headers: { 'x-admin-pin': pinInput }
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showToast('PIN이 올바르지 않습니다');
+        return;
+      }
+      currentPin = pinInput;
+      adminTickets = data.tickets || [];
+      document.getElementById('admin-lock').classList.add('hidden');
+      document.getElementById('admin-board').classList.remove('hidden');
+      renderAdminStats();
+      renderAdminList();
+    }
+
+    function renderAdminStats() {
+      const c = { total: adminTickets.length, auto: 0, need: 0, done: 0 };
+      adminTickets.forEach(t => {
+        if (t.status === 'resolved') c.done++;
+        else if (t.status === 'action_needed') c.need++;
+        else c.auto++;
+      });
+      document.getElementById('admin-stats').innerHTML = `
+        <div class="stat"><b>${c.total}</b><span>전체 접수</span></div>
+        <div class="stat"><b>${c.auto}</b><span>자동 처리중</span></div>
+        <div class="stat"><b style="color:var(--accent)">${c.need}</b><span>확인 필요</span></div>
+        <div class="stat"><b style="color:var(--mint)">${c.done}</b><span>해결 완료</span></div>
+      `;
+    }
+
+    function renderAdminList() {
+      const filter = document.getElementById('admin-filter').value;
+      const list = filter === 'all' ? adminTickets : adminTickets.filter(t => t.status === filter);
+      const labels = { received: '접수완료', auto_checking: '자동안내', action_needed: '확인필요', resolved: '해결완료' };
+      const el = document.getElementById('admin-list');
+      if (list.length === 0) {
+        el.innerHTML = '<p style="color:var(--muted);font-size:14px">해당 조건의 접수 내역이 아직 없어요.</p>';
+        return;
+      }
+      el.innerHTML = list.map(tk => {
+        const p = tk.payload || {};
+        const isForeign = p.lang && p.lang !== 'ko';
+        return `
+          <div class="ticket-item">
+            <div class="ticket-head">
+              <div>
+                <strong>${tk.ticket_no}</strong> · ${escapeHtml(p.customer_name || '')} (${escapeHtml(p.contact || '')})
+                <div style="font-size:12.5px;color:var(--muted)">${tk.channel} · ${tk.category} · ${new Date(tk.created_at).toLocaleString('ko-KR')}</div>
+              </div>
+              <span class="badge b-${tk.status}">${labels[tk.status] || tk.status}</span>
+            </div>
+            ${isForeign ? `
+              <div class="bilingual">
+                <div class="lang-card"><div class="lbl">원문 (${p.lang.toUpperCase()})</div>${escapeHtml(p.message_original || '')}</div>
+                <div class="lang-card"><div class="lbl">한국어 번역</div>${escapeHtml(p.message_ko || '')}</div>
+              </div>
+            ` : `<div class="lang-card">${escapeHtml(p.message_original || '')}</div>`}
+            <div class="actions-row">
+              <button class="btn btn-mint btn-sm" onclick="adminSetStatus('${tk.ticket_no}','resolved')">해결완료</button>
+              <button class="btn btn-outline btn-sm" onclick="adminSetStatus('${tk.ticket_no}','action_needed')">확인필요</button>
+              <a class="btn btn-outline btn-sm" href="/track?token=${tk.access_token}" target="_blank">고객화면 보기</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function adminSetStatus(ticket_no, status) {
+      const res = await fetch('/api/tickets', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', 'x-admin-pin': currentPin },
+        body: JSON.stringify({ ticket_no, status })
+      });
+      if (res.ok) {
+        showToast('상태 변경 완료!');
+        loadAdmin();
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    (function init() {
+      const params = new URLSearchParams(location.search);
+      const token = params.get('token');
+      if (token) {
+        switchView('track');
+        lookupTicket(token);
+      }
+    })();
+  </script>
+</body>
+</html>
