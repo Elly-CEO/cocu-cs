@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>코쿠 CS 통합 센터</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-2: #f0f2f8;
+      --hero: #131b2e;
+      --hero-2: #1e2942;
+      --text: #151924;
+      --muted: #667085;
+      --border: #e4e7ef;
+      --accent: #ff6b2c;
+      --accent-soft: #fff2ec;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --green: #16a34a;
+      --green-soft: #ecfdf3;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --radius: 16px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b101b;
+        --surface: #131a29;
+        --surface-2: #1c2538;
+        --hero: #080d17;
+        --hero-2: #162038;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #253047;
+        --accent: #ff7a42;
+        --accent-soft: rgba(255, 107, 44, 0.14);
+        --blue: #60a5fa;
+        --blue-soft: rgba(37, 99, 235, 0.16);
+        --green: #4ade80;
+        --green-soft: rgba(22, 163, 74, 0.16);
+        --amber: #fbbf24;
+        --amber-soft: rgba(217, 119, 6, 0.16);
+        --purple: #a78bfa;
+        --purple-soft: rgba(124, 58, 237, 0.16);
+        --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: calc(28px + env(safe-area-inset-bottom));
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #ff6b2c, #f59e0b);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      letter-spacing: -0.03em;
+    }
+    .brand-title { font-weight: 700; font-size: 15px; }
+    .brand-sub { font-size: 11px; color: var(--muted); letter-spacing: 0.04em; }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .seg {
+      display: inline-flex;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .seg button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .seg button.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 720px) {
+      .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 24px; font-weight: 800; margin-top: 4px; }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--text);
+      color: var(--surface);
+      border-color: var(--text);
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 860px) {
+      .admin-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .b-accent { background: var(--accent-soft); color: var(--accent); }
+    .b-blue { background: var(--blue-soft); color: var(--blue); }
+    .b-green { background: var(--green-soft); color: var(--green); }
+    .b-amber { background: var(--amber-soft); color: var(--amber); }
+    .b-purple { background: var(--purple-soft); color: var(--purple); }
+    .b-muted { background: var(--surface-2); color: var(--muted); }
+
+    .case-id { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); }
+    .case-title { font-size: 16px; font-weight: 700; margin: 4px 0; }
+    .case-meta { font-size: 13px; color: var(--muted); }
+
+    .trans-box {
+      margin-top: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--blue-soft);
+      border: 1px solid rgba(37, 99, 235, 0.2);
+      font-size: 12px;
+    }
+    .trans-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 2px;
+    }
+
+    .auto-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      font-size: 12px;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .card-actions {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-dark {
+      background: var(--hero);
+      color: #fff;
+      border-color: var(--hero);
+    }
+
+    /* Customer View */
+    .cust-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .hero-card {
+      background: linear-gradient(145deg, var(--hero), var(--hero-2));
+      color: #fff;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.14);
+      color: #ffd5c2;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero-id {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #ff9c70;
+      font-weight: 700;
+    }
+    .hero-title { font-size: 22px; font-weight: 800; margin: 4px 0 6px; }
+    .hero-sub { font-size: 13px; color: #cbd5e1; margin: 0; }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    @media (min-width: 560px) {
+      .steps-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .step-box {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .step-box.done {
+      background: var(--green-soft);
+      border-color: rgba(22, 163, 74, 0.3);
+      color: var(--green);
+    }
+    .step-box.current {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(255, 107, 44, 0.14);
+    }
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .timeline {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 0;
+      display: grid;
+      gap: 10px;
+    }
+    .timeline li {
+      padding-left: 14px;
+      border-left: 2px solid var(--border);
+    }
+    .timeline li.latest { border-left-color: var(--accent); }
+    .t-time { font-size: 11px; color: var(--muted); }
+    .t-title { font-size: 13px; font-weight: 700; margin-top: 2px; }
+    .t-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .faq-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      color: var(--text);
+      border: 0;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-body {
+      display: none;
+      padding: 0 14px 12px;
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface);
+    }
+    .faq-item.open .faq-body { display: block; }
+
+    /* Form */
+    .form-grid {
+      display: grid;
+      gap: 12px;
+    }
+    label.field { display: grid; gap: 6px; font-size: 12px; font-weight: 700; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+    }
+    textarea { min-height: 84px; resize: vertical; }
+    .photo-preview {
+      max-width: 160px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-top: 6px;
+      display: none;
+    }
+
+    .banner-deploy {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      color: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .toast {
+      position: fixed;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      z-index: 60;
+      display: none;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+  </style>
+<!-- cocu-shell:injected -->
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23A98544'/%3E%3Ctext x='50' y='70' font-size='58' font-family='system-ui' font-weight='700' text-anchor='middle' fill='%23fff'%3EC%3C/text%3E%3C/svg%3E">
+<style id="cocu-shell-style">
+/* ============================================================
+   COCU 미니앱 포털 — 공통 셸(잠금 화면 · 포털 이동 · 토스트)
+   모든 페이지에 build.py가 그대로 인라인 주입합니다.
+   테마 변수에 기대지 않고 고정 색을 씁니다(각 앱의 테마와 무관).
+   ============================================================ */
+
+/* 잠금 중에는 본문을 감춥니다. (잠금 화면만 다시 보이게) */
+html.cocu-locked body{visibility:hidden !important}
+html.cocu-locked .cocu-lock-screen{visibility:visible !important}
+html.cocu-locked .cocu-nav{display:none !important}
+
+.cocu-lock-screen{
+  position:fixed; inset:0; z-index:2147483000; display:none; place-items:center;
+  padding:24px; overflow:auto; visibility:visible;
+  background:
+    radial-gradient(760px 520px at 78% -8%, rgba(169,133,68,.16), transparent 62%),
+    radial-gradient(700px 520px at 8% 108%, rgba(47,211,180,.09), transparent 60%),
+    #FAF8F3;
+  color:#211E19; -webkit-font-smoothing:antialiased;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,"Segoe UI",Roboto,sans-serif;
+}
+html.cocu-locked .cocu-lock-screen{display:grid}
+
+.cocu-lock-card{
+  width:min(388px,100%); background:#FFFFFF; border:1px solid #E6DFD1; border-radius:22px;
+  padding:32px 28px 24px; text-align:center; margin:auto;
+  box-shadow:0 26px 70px rgba(64,48,24,.16), 0 2px 6px rgba(64,48,24,.06);
+  animation:cocuLockIn .34s cubic-bezier(.2,.8,.25,1) both;
+}
+@keyframes cocuLockIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.cocu-lock-card.shake{animation:cocuLockShake .5s}
+@keyframes cocuLockShake{
+  10%,90%{transform:translateX(-2px)} 20%,80%{transform:translateX(4px)}
+  30%,50%,70%{transform:translateX(-6px)} 40%,60%{transform:translateX(6px)}
+}
+
+.cocu-lock-mark{
+  width:54px; height:54px; margin:0 auto 14px; border-radius:16px; display:grid; place-items:center;
+  background:linear-gradient(145deg,#C9A45F,#A98544); color:#fff;
+  font-weight:800; font-size:23px; letter-spacing:.5px;
+  box-shadow:0 10px 24px rgba(169,133,68,.30);
+}
+.cocu-lock-title{margin:0; font-size:19px; font-weight:780; letter-spacing:-.4px; color:#211E19; line-height:1.3}
+.cocu-lock-sub{margin:6px 0 0; font-size:12px; color:#8B8375; letter-spacing:.02em; line-height:1.5}
+.cocu-lock-sub em{font-style:normal; color:#A98544; font-weight:650}
+
+.cocu-lock-field{
+  display:flex; align-items:center; gap:6px; margin:20px 0 0; padding:0 8px 0 15px; height:50px;
+  border:1px solid #E6DFD1; border-radius:13px; background:#FAF8F3; transition:.16s;
+}
+.cocu-lock-field:focus-within{border-color:#A98544; background:#fff; box-shadow:0 0 0 4px rgba(169,133,68,.13)}
+.cocu-lock-field input{
+  flex:1; min-width:0; height:100%; border:0; background:transparent; outline:none; padding:0;
+  font:inherit; font-size:16px; letter-spacing:.18em; color:#211E19;
+}
+.cocu-lock-field input::placeholder{color:#C4BCAD; letter-spacing:.18em}
+.cocu-lock-eye{
+  flex:0 0 auto; border:0; background:transparent; color:#8B8375; cursor:pointer;
+  font-family:inherit; font-size:11.5px; font-weight:650; padding:7px 9px; border-radius:9px; transition:.14s;
+}
+.cocu-lock-eye:hover{background:#F1ECE1; color:#4A453C}
+
+.cocu-lock-err{margin:9px 2px 0; min-height:17px; font-size:12.5px; line-height:1.45; color:#B9563B}
+
+.cocu-lock-submit{
+  margin-top:11px; width:100%; height:48px; border:0; border-radius:13px; color:#fff; cursor:pointer;
+  font-family:inherit; font-size:15px; font-weight:750; letter-spacing:-.1px;
+  background:linear-gradient(145deg,#C9A45F,#A98544);
+  box-shadow:0 10px 24px rgba(169,133,68,.26); transition:.15s;
+}
+.cocu-lock-submit:hover{filter:brightness(1.045)}
+.cocu-lock-submit:active{transform:translateY(1px)}
+.cocu-lock-submit:disabled{opacity:.6; cursor:progress}
+.cocu-lock-submit:focus-visible{outline:2px solid #A98544; outline-offset:3px}
+
+.cocu-lock-foot{margin:16px 0 0; font-size:11px; line-height:1.7; color:#9A9284}
+.cocu-lock-foot b{color:#6E675B; font-weight:650}
+.cocu-lock-back{
+  display:inline-block; margin-top:12px; font-size:11.5px; font-weight:700; color:#8A7346;
+  text-decoration:none; border-bottom:1px dotted #D9CDB4; padding-bottom:1px;
+}
+.cocu-lock-back:hover{color:#A98544; border-color:#A98544}
+
+/* ---------- 좌측 하단 포털 이동 · 잠금 ---------- */
+.cocu-nav{
+  position:fixed; left:10px; bottom:calc(10px + env(safe-area-inset-bottom, 0px));
+  z-index:2147482000; display:flex; gap:6px; opacity:.42; transition:opacity .18s;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,"Segoe UI",Roboto,sans-serif;
+}
+.cocu-nav:hover,.cocu-nav:focus-within{opacity:1}
+.cocu-nav a,.cocu-nav button{
+  display:inline-flex; align-items:center; gap:4px; height:30px; padding:0 10px; cursor:pointer;
+  border:1px solid #E6DFD1; border-radius:999px; background:rgba(255,255,255,.94); color:#5B5346;
+  font-family:inherit; font-size:11.5px; font-weight:700; text-decoration:none; line-height:1;
+  box-shadow:0 4px 14px rgba(64,48,24,.16); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  transition:.15s;
+}
+.cocu-nav a:hover,.cocu-nav button:hover{border-color:#C9A45F; color:#8A7346; background:#fff}
+.cocu-nav button{padding:0 9px}
+
+/* ---------- 토스트 ---------- */
+.cocu-toast{
+  position:fixed; left:50%; bottom:calc(52px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%) translateY(10px);
+  z-index:2147483600; max-width:min(420px,calc(100vw - 32px)); padding:11px 16px; border-radius:12px;
+  background:rgba(33,30,25,.94); color:#FBF8F2; font-size:12.5px; line-height:1.5; text-align:center;
+  box-shadow:0 14px 34px rgba(0,0,0,.28); opacity:0; pointer-events:none; transition:opacity .2s, transform .2s;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,"Segoe UI",Roboto,sans-serif;
+}
+.cocu-toast.on{opacity:1; transform:translateX(-50%) translateY(0)}
+
+@media (max-width:520px){
+  .cocu-lock-screen{padding:16px}
+  .cocu-lock-card{padding:27px 20px 20px; border-radius:20px}
+  .cocu-lock-title{font-size:18px}
+}
+@media (max-height:520px){
+  .cocu-lock-screen{align-items:start; padding-top:14px}
+  .cocu-lock-mark{width:44px;height:44px;font-size:19px;margin-bottom:10px}
+  .cocu-lock-card{padding:20px 20px 16px}
+}
+@media print{.cocu-nav,.cocu-lock-screen,.cocu-toast{display:none !important}}
+</style>
+<script>
+/* 첫 페인트 전에 잠금 상태를 반영 — 내용이 잠깐이라도 비치지 않게 */
+(function(){try{if(sessionStorage.getItem('cocu.portal.lock.v1')==='ok')return;}catch(e){}document.documentElement.classList.add('cocu-locked');})();
+</script>
+</head>
+<body>
+<!-- cocu-shell:injected -->
+<div class="cocu-lock-screen" id="cocuLockScreen" role="dialog" aria-modal="true" aria-labelledby="cocuLockTitle">
+  <form class="cocu-lock-card" id="cocuLockForm" autocomplete="off" novalidate>
+    <div class="cocu-lock-mark" aria-hidden="true">C</div>
+    <h1 class="cocu-lock-title" id="cocuLockTitle">코쿠 CS 통합 센터</h1>
+    <p class="cocu-lock-sub">COCU <em>CS center</em> · 비밀번호를 입력해 주세요</p>
+    <div class="cocu-lock-field">
+      <input id="cocuLockInput" type="password" name="pw" inputmode="text" enterkeyhint="go"
+             autocomplete="current-password" autocapitalize="none" autocorrect="off"
+             spellcheck="false" maxlength="64" placeholder="••••"
+             aria-label="비밀번호" aria-describedby="cocuLockErr">
+      <button type="button" class="cocu-lock-eye" id="cocuLockEye" aria-pressed="false">보기</button>
+    </div>
+    <p class="cocu-lock-err" id="cocuLockErr" role="alert" hidden>비밀번호가 맞지 않습니다.</p>
+    <button type="submit" class="cocu-lock-submit" id="cocuLockSubmit">들어가기</button>
+    <p class="cocu-lock-foot">🔒 포털에서 한 번 풀면 <b>이 탭을 닫을 때까지</b> 모든 앱이 열립니다</p>
+    <a class="cocu-lock-back" href="../">← 코쿠 포털로 돌아가기</a>
+  </form>
+</div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">COCU</div>
+        <div>
+          <div class="brand-title" id="ui-brand-title">코쿠 CS 통합 센터</div>
+          <div class="brand-sub" id="ui-brand-sub">AUTO-TRACKING &amp; OMNI-CHANNEL CS</div>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="seg" role="tablist">
+          <button id="mode-admin" class="active" onclick="setMode('admin')">한눈에 보기</button>
+          <button id="mode-customer" onclick="setMode('customer')">고객 추적화면</button>
+          <button id="mode-intake" onclick="setMode('intake')">새 CS 접수</button>
+        </div>
+        <div class="seg">
+          <button id="lang-ko" class="active" onclick="setLang('ko')">한국어</button>
+          <button id="lang-en" onclick="setLang('en')">EN</button>
+          <button id="lang-ja" onclick="setLang('ja')">日本語</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="view-admin">
+      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="filter-bar" id="filter-bar"></div>
+      <div class="admin-grid" id="admin-grid"></div>
+
+      <div class="banner-deploy">
+        <div>
+          <div style="font-weight:700; font-size:14px;" id="deploy-title">🚀 고객에게 실제 링크(?token=...)를 보내고 싶으신가요?</div>
+          <div style="font-size:12px; color:#cbd5e1; margin-top:2px;" id="deploy-desc">이 구조 그대로 코쿠 Supabase + Vercel에 올려 공개 URL로 바로 배포할 수 있어요.</div>
+        </div>
+        <a class="btn btn-primary" href="prompt:코쿠 CS 통합 센터 미니앱 확인했어! 이대로 고객이 접속할 수 있는 외부 웹(Supabase+Vercel)으로 배포해 줘." id="deploy-btn">외부 고객 웹 배포 요청하기</a>
+      </div>
+    </section>
+
+    <section id="view-customer" class="cust-wrap" style="display:none;"></section>
+    <section id="view-intake" class="cust-wrap" style="display:none;"></section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const I18N = {
+      ko: {
+        brandTitle: "코쿠 CS 통합 센터",
+        modeAdmin: "한눈에 보기",
+        modeCustomer: "고객 추적화면",
+        modeIntake: "새 CS 접수",
+        kpiTotal: "전체 CS",
+        kpiAction: "대표님 확인 필요",
+        kpiAuto: "자동 진행 중",
+        kpiDone: "처리 완료",
+        kpiActionSub: "출고·환불 승인 대기",
+        kpiAutoSub: "송장·채널 자동 추적",
+        all: "전체",
+        defect: "불량",
+        exchange: "교환",
+        return: "반품",
+        general: "일반문의",
+        viewAsCustomer: "고객 화면 보기",
+        approveNext: "확인·다음 단계",
+        stepsTitle: "현재 어디까지 진행되었나요?",
+        stepsSub: "주황색 단계가 현재 진행 중이며, 배송·채널 변화가 감지되면 자동으로 다음 단계로 넘어갑니다.",
+        refreshBtn: "상태 새로고침",
+        autoRuleLabel: "자동 감지 규칙",
+        timelineTitle: "현재까지 처리 기록",
+        helpTitle: "코쿠 공식 CS 안내",
+        contactTitle: "추가 문의가 필요하신가요?",
+        contactDesc: "단계가 멈췄거나 사진/주소를 수정하려면 아래 채널로 접수번호를 남겨 주세요.",
+        intakeTitle: "코쿠(COCU) 온라인 CS 접수",
+        intakeDesc: "불량·교환·반품·일반 문의를 남겨 주시면 즉시 자동 분류되어 전용 추적 링크가 발급됩니다.",
+        submitIntake: "접수하고 추적 화면 바로 보기",
+        deployTitle: "🚀 고객에게 실제 링크(?token=...)를 보내고 싶으신가요?",
+        deployDesc: "이 구조 그대로 코쿠 Supabase + Vercel에 올려 공개 URL로 바로 배포할 수 있어요.",
+        deployBtn: "외부 고객 웹 배포 요청하기",
+        origLabel: "원문",
+        koTransLabel: "🇰🇷 한국어 번역",
+        solTitle: "💡 고객님을 위한 맞춤 해결 방법",
+        solSub: "원하시는 처리 방법을 선택하시면 즉시 다음 단계로 자동 진행됩니다.",
+        solChosen: "선택된 처리 방법",
+        steps: [
+          "접수 완료",
+          "AI 자동 분류·검수",
+          "수거·반송 안내",
+          "회수·입고 확인",
+          "교환출고 / 환불승인",
+          "처리 완료"
+        ],
+        faqs: [
+          { q: "📘 코쿠 교환·반품 기준 안내", a: "속옷 제품 특성상 택 제거·착용·세탁 흔적이 없는 미개봉/시착 전 상품에 한해 수령 후 7일 이내 교환·반품이 가능합니다. 불량·오배송은 코쿠가 배송비 전액 부담합니다." },
+          { q: "🧺 은 도금 원사 기능성 팬티 세탁법", a: "미지근한 물에 중성세제로 가볍게 손세탁하거나 세탁망 사용을 권장합니다. 건조기·표백제·섬유유연제는 기능성 원사 손상 원인이 될 수 있어 피해 주세요." },
+          { q: "📦 회수 송장 등록 후 자동 진행 안내", a: "반품/교환 수거가 완료되면 제이엠물류(3PL) 입고 확인과 동시에 다음 단계로 자동 전환됩니다." },
+          { q: "🌏 해외 주문(Qoo10·US) CS 안내", a: "해외 주문 건은 영어·일본어 실시간 상태 확인 및 재발송·부분환불 기준으로 처리됩니다." }
+        ]
+      },
+      en: {
+        brandTitle: "COCU CS Center",
+        modeAdmin: "Dashboard",
+        modeCustomer: "Customer Track",
+        modeIntake: "New CS Request",
+        kpiTotal: "Total Cases",
+        kpiAction: "Needs Approval",
+        kpiAuto: "Auto-Tracking",
+        kpiDone: "Completed",
+        kpiActionSub: "Awaiting approval",
+        kpiAutoSub: "Auto-sync",
+        all: "All",
+        defect: "Defect",
+        exchange: "Exchange",
+        return: "Return",
+        general: "Inquiry",
+        viewAsCustomer: "Customer View",
+        approveNext: "Approve & Advance",
+        stepsTitle: "Where is your request now?",
+        stepsSub: "The highlighted step is active. Stages advance automatically when carrier or channel updates are detected.",
+        refreshBtn: "Refresh Status",
+        autoRuleLabel: "Auto-Detection Rule",
+        timelineTitle: "Activity Timeline",
+        helpTitle: "COCU Official CS Guide",
+        contactTitle: "Need to update your request?",
+        contactDesc: "Share your case ID via our official channel if you need to change an address or add photos.",
+        intakeTitle: "COCU Online CS Application",
+        intakeDesc: "Submit a defect, exchange, return, or inquiry. Your case is auto-classified with an instant tracking page.",
+        submitIntake: "Submit & Open Tracking Page",
+        deployTitle: "🚀 Ready to send live ?token=... links to customers?",
+        deployDesc: "We can deploy this exact flow to COCU's Supabase + Vercel with automatic channel & carrier sync.",
+        deployBtn: "Request Live Web Deployment",
+        origLabel: "Original",
+        koTransLabel: "🇰🇷 Korean Translation",
+        solTitle: "💡 Recommended Solutions for You",
+        solSub: "Choose an option below to advance your request automatically.",
+        solChosen: "Selected Option",
+        steps: [
+          "Submitted",
+          "Auto-Triage",
+          "Return Pickup",
+          "Warehouse Check",
+          "Reship / Refund",
+          "Completed"
+        ],
+        faqs: [
+          { q: "📘 COCU Exchange & Return Policy", a: "Due to hygiene standards for underwear, exchanges/returns are accepted within 7 days if unworn, unwashed, and tags intact. Defective/wrong items ship free." },
+          { q: "🧺 Care Guide for Silver-Plated Yarn", a: "Hand-wash gently in lukewarm water with mild detergent (or use a laundry bag). Avoid dryers, bleach, and fabric softeners." },
+          { q: "📦 Automatic Carrier Tracking", a: "Once return pickup is delivered to our 3PL warehouse, your case automatically advances to inspection and resolution." },
+          { q: "🌏 International Orders (Qoo10 / US)", a: "International orders support KR/EN/JA tracking and direct reshipment or refund updates." }
+        ]
+      },
+      ja: {
+        brandTitle: "COCU CS 統合センター",
+        modeAdmin: "管理画面",
+        modeCustomer: "お客様追跡画面",
+        modeIntake: "新規CS受付",
+        kpiTotal: "全CS件数",
+        kpiAction: "承認待ち",
+        kpiAuto: "自動進行中",
+        kpiDone: "処理完了",
+        kpiActionSub: "出荷・返金承認待ち",
+        kpiAutoSub: "配送・チャネル自動連携",
+        all: "すべて",
+        defect: "不良品",
+        exchange: "交換",
+        return: "返品",
+        general: "一般お問合せ",
+        viewAsCustomer: "お客様画面を見る",
+        approveNext: "承認して次へ",
+        stepsTitle: "現在の進捗状況",
+        stepsSub: "オレンジ色の段階が現在進行中です。配送やショップ状況が更新されると自動で次の段階へ進みます。",
+        refreshBtn: "最新状態に更新",
+        autoRuleLabel: "自動検知ルール",
+        timelineTitle: "対応履歴",
+        helpTitle: "COCU 公式CSガイド",
+        contactTitle: "追加のお問い合わせが必要ですか？",
+        contactDesc: "進行が止まっている場合や住所・写真の変更は、受付番号をご連絡ください。",
+        intakeTitle: "COCU オンラインCS受付",
+        intakeDesc: "不良・交換・返品・一般のお問い合わせを送信すると、自動分類され専用の追跡ページが発行されます。",
+        submitIntake: "送信して追跡ページを開く",
+        deployTitle: "🚀 お客様へ実際のリンク(?token=...)を送信しますか？",
+        deployDesc: "この構成のままCOCUのSupabase + Vercelへ公開URLとしてデプロイできます。",
+        deployBtn: "外部公開Webデプロイを依頼",
+        origLabel: "原文",
+        koTransLabel: "🇰🇷 韓国語翻訳",
+        solTitle: "💡 お客様向けの解決ソリューション",
+        solSub: "ご希望の方法を選択すると、自動で次の段階へ進みます。",
+        solChosen: "選択された対応方法",
+        steps: [
+          "受付完了",
+          "AI自動分類・検品",
+          "回収・返送案内",
+          "返送到着・検品完了",
+          "交換発送 / 返金承認",
+          "対応完了"
+        ],
+        faqs: [
+          { q: "📘 COCU 交換・返品基準のご案内", a: "下着の衛生特性上、タグ付き・未着用・未洗濯の商品に限り到着後7日以内の交換・返品が可能です。初期不良・誤配送は弊社負担で対応いたします。" },
+          { q: "🧺 銀めっき機能性生地のお洗濯方法", a: "ぬるま湯に中性洗剤で優しく手洗い、または洗濯ネットをご使用ください。乾燥機・漂白剤・柔軟剤のご使用はお控えください。" },
+          { q: "📦 返送伝票の自動追跡について", a: "返送荷物が物流センターへ到着すると、配送状況を確認し自動で次の段階へ更新されます。" },
+          { q: "🌏 海外注文（Qoo10・US）CS案内", a: "日本語・英語・韓国語でのリアルタイム追跡と、再発送・一部返金の手続きに対応しています。" }
+        ]
+      }
+    };
+
+    const DEFAULT_CASES = [
+      {
+        id: "COCU-20261204-A01",
+        isSample: true,
+        origLang: "ko",
+        channel: "스마트스토어",
+        type: "defect",
+        customer: "김서연",
+        productKo: "코쿠 여성 탕가 팬티 · 바닐라베이지 M (단품)",
+        productEn: "COCU Women's Tanga · Vanilla Beige M",
+        productJa: "COCU レディース タンガ · バニラベージュ M",
+        issueOrig: "[샘플/불량] 허리 밴드 마감 실밥 풀림 사진 첨부",
+        issueKo: "[샘플/불량] 허리 밴드 마감 실밥 풀림 사진 첨부",
+        issueEn: "[Sample/Defect] Loose stitching on waistband (photo attached)",
+        issueJa: "[サンプル/不良] ウエストバンドのほつれ（写真添付）",
+        step: 5,
+        needsApproval: true,
+        autoNoteKo: "🤖 회수 송장 배송완료 자동 감지(4단계) → 재발송 출고 승인 대기 중",
+        autoNoteEn: "🤖 Return carrier delivery detected → Awaiting reshipment approval",
+        autoNoteJa: "🤖 返送荷物の到着を自動検知 → 再発送の承認待ち",
+        logs: [
+          { time: "12/04 10:12", titleKo: "불량 교환 접수 및 사진 자동 검수 완료", titleEn: "Defect exchange submitted & photo triaged", titleJa: "不良交換受付・写真自動確認完了", descKo: "초기 불량으로 분류되어 무료 회수 송장이 자동 안내되었습니다.", descEn: "Classified as initial defect; free return pickup scheduled.", descJa: "初期不良と判定され、着払い返送案内が自動送信されました。" },
+          { time: "12/04 14:40", titleKo: "회수 택배 입고 자동 확인 (제이엠물류)", titleEn: "Return delivery confirmed automatically", titleJa: "物流センターへの返送到着を自動確認", descKo: "송장 추적 결과 창고 도착이 확인되어 단계가 자동 전환되었습니다.", descEn: "Carrier tracking confirmed warehouse arrival; stage auto-advanced.", descJa: "伝票追跡により倉庫到着が確認され、自動で次の段階へ進みました。" }
+        ]
+      },
+      {
+        id: "COCU-20261204-B02",
+        isSample: true,
+        origLang: "ja",
+        channel: "큐텐JP",
+        type: "exchange",
+        customer: "Yuki Tanaka",
+        productKo: "코쿠 여성 치키 팬티 · 화이트 M → L 교환",
+        productEn: "COCU Women's Cheeky · White M → L",
+        productJa: "COCU レディース チーキー · ホワイト M → L交換",
+        issueOrig: "サイズが思ったより小さかったので、未開封のままLサイズに交換したいです。可能でしょうか？",
+        issueKo: "생각보다 사이즈가 작아서, 미개봉 상태로 L 사이즈로 교환하고 싶습니다. 가능할까요?",
+        issueEn: "It runs smaller than expected. Can I exchange the unopened M for L?",
+        issueJa: "サイズが思ったより小さかったので、未開封のままLサイズに交換したいです。可能でしょうか？",
+        step: 3,
+        needsApproval: false,
+        autoNoteKo: "🤖 일본어 문의 자동 번역 + '미개봉 L 교환' 감지 → 반송 안내 자동 전환",
+        autoNoteEn: "🤖 Japanese inquiry auto-translated + exchange detected → Return guide sent",
+        autoNoteJa: "🤖 未開封・Lサイズ交換を自動検知 → 返送案内へ自動更新",
+        logs: [
+          { time: "12/04 15:20", titleKo: "QSM 일본어 교환 문의 자동 수집 및 번역", titleEn: "QSM Japanese exchange inquiry synced", titleJa: "QSMより交換お問合せを自動受付", descKo: "미개봉 교환 조건 확인 후 일본어 반송 가이드가 자동 연결되었습니다.", descEn: "Unopened condition matched; Japanese return guide attached.", descJa: "未開封交換条件を確認し、日本語返送ガイドを案内しました。" }
+        ]
+      },
+      {
+        id: "COCU-20261204-C03",
+        isSample: true,
+        origLang: "en",
+        channel: "자사몰(카페24)",
+        type: "general",
+        customer: "Emily Park",
+        productKo: "코쿠 여성 텅 팬티 · 블랙 M",
+        productEn: "COCU Women's Thong · Black M",
+        productJa: "COCU レディース ソング · ブラック M",
+        issueOrig: "Can I put the silver-plated underwear in a dryer, or should I hand wash only?",
+        issueKo: "은 도금 원사 속옷을 건조기에 돌려도 되나요, 아니면 손세탁만 해야 하나요?",
+        issueEn: "Can I put the silver-plated underwear in a dryer, or should I hand wash only?",
+        issueJa: "銀めっき生地の下着は乾燥機を使えますか？手洗いのみでしょうか？",
+        step: 2,
+        needsApproval: false,
+        autoNoteKo: "🤖 영어 문의 자동 번역 + 세탁 가이드 자동 매칭",
+        autoNoteEn: "🤖 English inquiry detected → Care guide matched automatically",
+        autoNoteJa: "🤖 英語お問合せを自動翻訳 → 洗濯ガイドを自動連携",
+        logs: [
+          { time: "12/04 15:45", titleKo: "영문 세탁 문의 자동 접수 및 번역 완료", titleEn: "English care inquiry logged", titleJa: "英語のお問合せを自動受付", descKo: "세탁법 FAQ 카드가 고객 추적 화면에 자동 연결되었습니다.", descEn: "Care FAQ card attached to customer tracking page.", descJa: "洗濯ガイドFAQが追跡ページに自動連携されました。" }
+        ]
+      }
+    ];
+
+    let state = {
+      mode: "admin",
+      lang: "ko",
+      filter: "all",
+      selectedId: DEFAULT_CASES[0].id,
+      cases: []
+    };
+
+    function loadCases() {
+      const saved = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith("cocu_cs_v2_")) {
+          try { saved.push(JSON.parse(localStorage.getItem(k))); } catch {}
+        }
+      }
+      if (saved.length > 0) {
+        state.cases = saved.sort((a, b) => (b.id > a.id ? 1 : -1));
+      } else {
+        state.cases = JSON.parse(JSON.stringify(DEFAULT_CASES));
+      }
+      if (!state.cases.find(c => c.id === state.selectedId) && state.cases[0]) {
+        state.selectedId = state.cases[0].id;
+      }
+    }
+
+    function saveCase(c) {
+      localStorage.setItem("cocu_cs_v2_" + c.id, JSON.stringify(c));
+    }
+
+    function ensureAllSavedOnce() {
+      state.cases.forEach(c => {
+        if (!localStorage.getItem("cocu_cs_v2_" + c.id)) saveCase(c);
+      });
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => { el.style.display = "none"; }, 2200);
+    }
+
+    function setMode(m) {
+      state.mode = m;
+      document.getElementById("mode-admin").classList.toggle("active", m === "admin");
+      document.getElementById("mode-customer").classList.toggle("active", m === "customer");
+      document.getElementById("mode-intake").classList.toggle("active", m === "intake");
+      document.getElementById("view-admin").style.display = m === "admin" ? "block" : "none";
+      document.getElementById("view-customer").style.display = m === "customer" ? "block" : "none";
+      document.getElementById("view-intake").style.display = m === "intake" ? "block" : "none";
+      render();
+    }
+
+    function setLang(l) {
+      state.lang = l;
+      document.getElementById("lang-ko").classList.toggle("active", l === "ko");
+      document.getElementById("lang-en").classList.toggle("active", l === "en");
+      document.getElementById("lang-ja").classList.toggle("active", l === "ja");
+      render();
+    }
+
+    function setFilter(f) {
+      state.filter = f;
+      renderAdmin();
+    }
+
+    function openCustomerCase(id) {
+      state.selectedId = id;
+      setMode("customer");
+    }
+
+    function advanceCase(id) {
+      ensureAllSavedOnce();
+      const c = state.cases.find(x => x.id === id);
+      if (!c) return;
+      if (c.step < 6) {
+        c.step += 1;
+        c.needsApproval = false;
+        const now = new Date();
+        const t = `${String(now.getMonth()+1).padStart(2,"0")}/${String(now.getDate()).padStart(2,"0")} ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
+        const stepKo = I18N.ko.steps[c.step - 1];
+        const stepEn = I18N.en.steps[c.step - 1];
+        const stepJa = I18N.ja.steps[c.step - 1];
+        c.logs.unshift({
+          time: t,
+          titleKo: `${stepKo} 단계로 전환됨`,
+          titleEn: `Advanced to ${stepEn}`,
+          titleJa: `「${stepJa}」へ更新されました`,
+          descKo: "대표님 확인 후 다음 단계로 업데이트되었습니다.",
+          descEn: "Updated to the next stage after manager review.",
+          descJa: "確認後、次の段階へ更新されました。"
+        });
+        c.autoNoteKo = `✅ '${stepKo}' 반영 완료`;
+        c.autoNoteEn = `✅ Updated to '${stepEn}'`;
+        c.autoNoteJa = `✅ 「${stepJa}」更新完了`;
+        saveCase(c);
+        const toastStep = state.lang === "ko" ? stepKo : (state.lang === "en" ? stepEn : stepJa);
+        showToast(`${c.id} → ${toastStep}`);
+        render();
+      }
+    }
+
+    function typeLabel(type) {
+      const t = I18N[state.lang];
+      return { defect: t.defect, exchange: t.exchange, return: t.return, general: t.general }[type] || type;
+    }
+
+    function pickLangField(c, base) {
+      if (state.lang === "en") return c[base + "En"] || c[base + "Ko"];
+      if (state.lang === "ja") return c[base + "Ja"] || c[base + "Ko"];
+      return c[base + "Ko"];
+    }
+
+    function renderIssueBlock(c) {
+      const isForeign = c.origLang && c.origLang !== "ko";
+      const origTag = c.origLang === "ja" ? "🇯🇵 日本語 원문" : (c.origLang === "en" ? "🇺🇸 English 원문" : "");
+      if (isForeign && c.issueOrig) {
+        return `
+          <div class="case-meta"><strong>${origTag}:</strong> ${c.issueOrig}</div>
+          <div class="trans-box">
+            <div class="trans-label">🇰🇷 한국어 번역</div>
+            <div>${c.issueKo}</div>
+          </div>
+        `;
+      }
+      return `<div class="case-meta">${pickLangField(c, "issue")}</div>`;
+    }
+
+    function renderAdmin() {
+      const t = I18N[state.lang];
+      const total = state.cases.length;
+      const actionNeeded = state.cases.filter(c => c.needsApproval && c.step < 6).length;
+      const autoCount = state.cases.filter(c => !c.needsApproval && c.step < 6).length;
+      const doneCount = state.cases.filter(c => c.step >= 6).length;
+
+      document.getElementById("kpi-grid").innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t.kpiTotal}</div><div class="kpi-val">${total}</div><div class="kpi-sub">COCU CS</div></div>
+        <div class="kpi"><div class="kpi-label">${t.kpiAction}</div><div class="kpi-val" style="color:var(--accent)">${actionNeeded}</div><div class="kpi-sub">${t.kpiActionSub}</div></div>
+        <div class="kpi"><div class="kpi-label">${t.kpiAuto}</div><div class="kpi-val" style="color:var(--blue)">${autoCount}</div><div class="kpi-sub">${t.kpiAutoSub}</div></div>
+        <div class="kpi"><div class="kpi-label">${t.kpiDone}</div><div class="kpi-val" style="color:var(--green)">${doneCount}</div><div class="kpi-sub">100%</div></div>
+      `;
+
+      const filters = [
+        ["all", t.all],
+        ["approval", t.kpiAction],
+        ["defect", t.defect],
+        ["exchange", t.exchange],
+        ["return", t.return],
+        ["general", t.general]
+      ];
+      document.getElementById("filter-bar").innerHTML = filters.map(([k, label]) =>
+        `<button class="chip ${state.filter===k?'active':''}" onclick="setFilter('${k}')">${label}</button>`
+      ).join("");
+
+      const list = state.cases.filter(c => {
+        if (state.filter === "all") return true;
+        if (state.filter === "approval") return c.needsApproval && c.step < 6;
+        return c.type === state.filter;
+      });
+
+      document.getElementById("admin-grid").innerHTML = list.map(c => {
+        const stepLabel = t.steps[c.step - 1];
+        const prod = pickLangField(c, "product");
+        const note = pickLangField(c, "autoNote");
+        const langBadge = c.origLang && c.origLang !== "ko" ? `<span class="badge b-muted">${c.origLang.toUpperCase()}→KO</span>` : "";
+        return `
+          <div class="card">
+            <div class="card-head">
+              <div class="badges">
+                <span class="badge b-blue">${c.channel}</span>
+                <span class="badge b-purple">${typeLabel(c.type)}</span>
+                ${langBadge}
+                <span class="badge ${c.step>=6?'b-green':(c.needsApproval?'b-accent':'b-amber')}">${c.step}/6 · ${stepLabel}</span>
+              </div>
+              <span class="case-id">${c.id}</span>
+            </div>
+            <div class="case-title">${c.customer} · ${prod}</div>
+            ${renderIssueBlock(c)}
+            <div class="auto-box"><span>${note}</span></div>
+            <div class="card-actions">
+              <button class="btn btn-dark" onclick="openCustomerCase('${c.id}')">${t.viewAsCustomer}</button>
+              ${c.step < 6 ? `<button class="btn btn-primary" onclick="advanceCase('${c.id}')">${t.approveNext}</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function chooseSolution(id, labelKo, labelEn, labelJa, targetStep) {
+      ensureAllSavedOnce();
+      const c = state.cases.find(x => x.id === id);
+      if (!c) return;
+      c.chosenSolutionKo = labelKo;
+      c.chosenSolutionEn = labelEn;
+      c.chosenSolutionJa = labelJa;
+      if (targetStep && c.step < targetStep) {
+        c.step = targetStep;
+      } else if (c.step < 6) {
+        c.step += 1;
+      }
+      c.needsApproval = c.step === 5;
+      const now = new Date();
+      const t = `${String(now.getMonth()+1).padStart(2,"0")}/${String(now.getDate()).padStart(2,"0")} ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
+      c.logs.unshift({
+        time: t,
+        titleKo: `고객 선택 완료: ${labelKo}`,
+        titleEn: `Customer Selected: ${labelEn}`,
+        titleJa: `お客様選択完了：${labelJa}`,
+        descKo: "고객님의 선택에 따라 자동으로 다음 단계로 전환되었습니다.",
+        descEn: "Automatically advanced based on your selection.",
+        descJa: "ご選択内容に基づき、自動で次の段階へ進みました。"
+      });
+      c.autoNoteKo = `🤖 고객 직접 선택(${labelKo}) → 자동 단계 전환 완료`;
+      c.autoNoteEn = `🤖 Customer selected (${labelEn}) → Auto-advanced`;
+      c.autoNoteJa = `🤖 お客様選択（${labelJa}）→ 自動更新完了`;
+      saveCase(c);
+      const msg = state.lang === "ko" ? labelKo : (state.lang === "en" ? labelEn : labelJa);
+      showToast(`✓ ${msg}`);
+      render();
+    }
+
+    function renderSolutionBox(c) {
+      const t = I18N[state.lang];
+      const l = state.lang;
+      if (c.step >= 6) return "";
+      const chosen = c.chosenSolutionKo ? pickLangField(c, "chosenSolution") : "";
+      const chosenBadge = chosen ? `<div class="trans-box" style="margin-bottom:10px;"><div class="trans-label">${t.solChosen}</div><div><strong>${chosen}</strong></div></div>` : "";
+      let btns = "";
+      if (c.type === "defect") {
+        btns = `
+          <button class="btn btn-primary" onclick="chooseSolution('${c.id}','새 상품 바로 재발송','Free Replacement Reship','新品をすぐ再発送',4)">📦 ${l==='ko'?'새 상품 바로 재발송 받기':(l==='ja'?'新品をすぐ再発送してもらう':'Request Free Replacement')}</button>
+          <button class="btn" onclick="chooseSolution('${c.id}','전액 환불 진행','Full Refund','全額返金を希望',5)">💳 ${l==='ko'?'전액 환불 받기':(l==='ja'?'全額返金を希望する':'Request Full Refund')}</button>
+        `;
+      } else if (c.type === "exchange") {
+        btns = `
+          <button class="btn btn-primary" onclick="chooseSolution('${c.id}','미개봉 조건 확인·교환 신청','Unopened Exchange Confirmed','未開封交換を申請',4)">🔄 ${l==='ko'?'미개봉 확인 · 교환 신청하기':(l==='ja'?'未開封確認・交換を申請':'Confirm Unopened & Exchange')}</button>
+          <button class="btn" onclick="chooseSolution('${c.id}','반품(환불)으로 변경','Switch to Return & Refund','返品・返金へ変更',4)">↩️ ${l==='ko'?'반품(환불)으로 변경':(l==='ja'?'返品（返金）に変更':'Switch to Refund')}</button>
+        `;
+      } else if (c.type === "return") {
+        btns = `
+          <button class="btn btn-primary" onclick="chooseSolution('${c.id}','수거 신청 완료','Return Pickup Requested','回収依頼完了',4)">🚚 ${l==='ko'?'회수 기사 방문 신청':(l==='ja'?'回収集荷を申し込む':'Schedule Return Pickup')}</button>
+        `;
+      } else {
+        btns = `
+          <button class="btn btn-primary" onclick="chooseSolution('${c.id}','안내 확인 및 해결 완료','Resolved via Self-Guide','ガイドで解決済み',6)">✅ ${l==='ko'?'안내로 해결됐어요 (완료)':(l==='ja'?'ガイドで解決しました（完了）':'Resolved! Mark Complete')}</button>
+        `;
+      }
+      return `
+        <div class="card" style="margin-bottom:12px; border-color:rgba(255,107,44,0.35);">
+          <div style="font-size:15px; font-weight:800;">${t.solTitle}</div>
+          <div style="font-size:12px; color:var(--muted); margin:3px 0 10px;">${t.solSub}</div>
+          ${chosenBadge}
+          <div class="card-actions" style="margin-top:0;">${btns}</div>
+        </div>
+      `;
+    }
+
+    function renderCustomer() {
+      const t = I18N[state.lang];
+      const c = state.cases.find(x => x.id === state.selectedId) || state.cases[0];
+      if (!c) return;
+      const stepLabel = t.steps[c.step - 1];
+      const prod = pickLangField(c, "product");
+      const note = pickLangField(c, "autoNote");
+      const nowStr = new Date().toTimeString().slice(0, 8);
+      const heroTitle = state.lang === "ko"
+        ? `${c.customer} 고객님의 CS 현황`
+        : (state.lang === "ja" ? `${c.customer} 様のCS状況` : `${c.customer}'s CS Status`);
+
+      document.getElementById("view-customer").innerHTML = `
+        <div class="hero-card">
+          <div class="hero-pill">⏱ ${stepLabel} (${c.step}/6)</div>
+          <div class="hero-id">${c.id} · ${c.channel}</div>
+          <div class="hero-title">${heroTitle}</div>
+          <p class="hero-sub">${prod}</p>
+        </div>
+
+        <div class="card" style="margin-bottom:12px;">
+          <div style="font-size:12px; color:var(--muted); font-weight:700; margin-bottom:4px;">${typeLabel(c.type)}</div>
+          ${renderIssueBlock(c)}
+          <div class="auto-box">
+            <div>
+              <div style="font-weight:700; font-size:11px; color:var(--accent);">${t.autoRuleLabel}</div>
+              <div>${note}</div>
+            </div>
+          </div>
+        </div>
+
+        ${renderSolutionBox(c)}
+
+        <div class="card" style="margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <div>
+              <div style="font-size:16px; font-weight:800;">${t.stepsTitle}</div>
+              <div style="font-size:12px; color:var(--muted); margin-top:2px;">${t.stepsSub}</div>
+            </div>
+            <button class="btn" onclick="showToast('${nowStr}')">🔄 ${t.refreshBtn}</button>
+          </div>
+          <div class="steps-grid">
+            ${t.steps.map((s, idx) => {
+              const num = idx + 1;
+              const cls = num < c.step ? "done" : (num === c.step ? "current" : "");
+              return `<div class="step-box ${cls}"><span class="step-num">${num < c.step ? "✓" : num}</span><span>${s}</span></div>`;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:12px;">
+          <div style="font-size:15px; font-weight:800;">${t.timelineTitle}</div>
+          <ul class="timeline">
+            ${c.logs.map((l, idx) => `
+              <li class="${idx===0?'latest':''}">
+                <div class="t-time">${l.time}</div>
+                <div class="t-title">${pickLangField(l, "title")}</div>
+                <div class="t-desc">${pickLangField(l, "desc")}</div>
+              </li>
+            `).join("")}
+          </ul>
+        </div>
+
+        <div class="card" style="margin-bottom:12px;">
+          <div style="font-size:15px; font-weight:800; margin-bottom:4px;">${t.helpTitle}</div>
+          ${t.faqs.map((f, idx) => `
+            <div class="faq-item" id="faq-${idx}">
+              <button class="faq-btn" onclick="document.getElementById('faq-${idx}').classList.toggle('open')">
+                <span>${f.q}</span><span>▾</span>
+              </button>
+              <div class="faq-body">${f.a}</div>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="card">
+          <div style="font-size:15px; font-weight:800;">💬 ${t.contactTitle}</div>
+          <div style="font-size:12px; color:var(--muted); margin-top:4px;">${t.contactDesc}</div>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="https://pf.kakao.com/_dDxoxls/chat" target="_blank">💬 ${state.lang==='ko'?'코쿠 카톡 채널 문의':(state.lang==='ja'?'COCU カカオトーク相談':'COCU KakaoTalk Chat')}</a>
+            <a class="btn btn-dark" href="https://www.cocu.me" target="_blank">COCU</a>
+            <button class="btn" onclick="setMode('admin')">← ${t.modeAdmin}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderIntake() {
+      const t = I18N[state.lang];
+      const l = state.lang;
+      const lbl = {
+        ch: l==="ko"?"구매 채널":(l==="ja"?"購入チャネル":"Purchase Channel"),
+        ty: l==="ko"?"문의 유형 (자동 분류)":(l==="ja"?"お問い合わせ種別":"Request Type"),
+        nm: l==="ko"?"고객 성함":(l==="ja"?"お名前":"Customer Name"),
+        pr: l==="ko"?"상품 및 옵션":(l==="ja"?"商品名・オプション":"Product & Option"),
+        dt: l==="ko"?"상세 내용":(l==="ja"?"詳細内容":"Details"),
+        ph: l==="ko"?"사진 첨부 (선택)":(l==="ja"?"写真添付（任意）":"Photo Attachment (Optional)"),
+        nmPh: l==="ko"?"예: 홍길동":(l==="ja"?"例：山田花子":"e.g. Jane Doe"),
+        prPh: l==="ko"?"예: 코쿠 여성 치키 팬티 블랙 M":(l==="ja"?"例：COCU チーキー ブラック M":"e.g. COCU Cheeky Black M"),
+        dtPh: l==="ko"?"불량 부위나 교환/반품 사유를 적어 주세요.":(l==="ja"?"不良箇所や交換・返品理由をご記入ください。":"Describe the issue or request.")
+      };
+      document.getElementById("view-intake").innerHTML = `
+        <div class="card">
+          <div style="font-size:18px; font-weight:800;">${t.intakeTitle}</div>
+          <div style="font-size:12px; color:var(--muted); margin:4px 0 14px;">${t.intakeDesc}</div>
+          <form class="form-grid" onsubmit="submitNewCase(event)">
+            <label class="field">${lbl.ch}
+              <select id="in-channel">
+                <option value="자사몰(카페24)">자사몰 (cocu.me)</option>
+                <option value="스마트스토어">네이버 스마트스토어</option>
+                <option value="쿠팡">쿠팡</option>
+                <option value="롯데ON">롯데ON</option>
+                <option value="큐텐JP">Qoo10 Japan</option>
+              </select>
+            </label>
+            <label class="field">${lbl.ty}
+              <select id="in-type">
+                <option value="defect">${t.defect}</option>
+                <option value="exchange">${t.exchange}</option>
+                <option value="return">${t.return}</option>
+                <option value="general">${t.general}</option>
+              </select>
+            </label>
+            <label class="field">${lbl.nm}<input id="in-name" required placeholder="${lbl.nmPh}" /></label>
+            <label class="field">${lbl.pr}<input id="in-product" required placeholder="${lbl.prPh}" /></label>
+            <label class="field">${lbl.dt}<textarea id="in-issue" required placeholder="${lbl.dtPh}"></textarea></label>
+            <label class="field">${lbl.ph}
+              <input type="file" accept="image/*" onchange="previewPhoto(this)" />
+              <img id="in-preview" class="photo-preview" alt="preview" />
+            </label>
+            <button type="submit" class="btn btn-primary" style="justify-content:center; padding:12px;">${t.submitIntake}</button>
+          </form>
+        </div>
+      `;
+    }
+
+    function previewPhoto(input) {
+      const img = document.getElementById("in-preview");
+      if (input.files && input.files[0]) {
+        const r = new FileReader();
+        r.onload = e => { img.src = e.target.result; img.style.display = "block"; };
+        r.readAsDataURL(input.files[0]);
+      }
+    }
+
+    function detectLang(text) {
+      if (/[\u3040-\u30ff\u4e00-\u9faf]/.test(text) && !/[\uac00-\ud7af]/.test(text)) return "ja";
+      if (!/[\uac00-\ud7af]/.test(text) && /[a-zA-Z]/.test(text)) return "en";
+      return "ko";
+    }
+
+    function submitNewCase(e) {
+      e.preventDefault();
+      ensureAllSavedOnce();
+      const ch = document.getElementById("in-channel").value;
+      const type = document.getElementById("in-type").value;
+      const name = document.getElementById("in-name").value.trim();
+      const prod = document.getElementById("in-product").value.trim();
+      const issue = document.getElementById("in-issue").value.trim();
+      const origLang = detectLang(issue);
+      const rand = Math.random().toString(36).slice(2, 5).toUpperCase();
+      const now = new Date();
+      const id = `COCU-${now.getFullYear()}${String(now.getMonth()+1).padStart(2,"0")}${String(now.getDate()).padStart(2,"0")}-${rand}`;
+      const tStr = `${String(now.getMonth()+1).padStart(2,"0")}/${String(now.getDate()).padStart(2,"0")} ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
+
+      const autoStep = type === "defect" ? 2 : 1;
+      const koIssue = origLang === "ko" ? issue : `[원문 접수] ${issue} (실제 웹 연동 시 자동 한국어 번역이 생성됩니다)`;
+      const newCase = {
+        id,
+        isSample: false,
+        origLang,
+        channel: ch,
+        type,
+        customer: name,
+        productKo: prod,
+        productEn: prod,
+        productJa: prod,
+        issueOrig: issue,
+        issueKo: koIssue,
+        issueEn: issue,
+        issueJa: issue,
+        step: autoStep,
+        needsApproval: false,
+        autoNoteKo: type === "defect" ? "🤖 불량 접수 자동 감지 → AI 검수 단계로 즉시 전환됨" : "🤖 접수 완료 → 채널 주문 확인 자동 대기 중",
+        autoNoteEn: type === "defect" ? "🤖 Defect detected → Auto-advanced to AI triage" : "🤖 Submitted → Auto-matching order details",
+        autoNoteJa: type === "defect" ? "🤖 不良受付を自動検知 → AI検品段階へ更新" : "🤖 受付完了 → 注文照合待ち",
+        logs: [{
+          time: tStr,
+          titleKo: "CS 접수 및 자동 분류 완료",
+          titleEn: "CS Submitted & Auto-Classified",
+          titleJa: "CS受付・自動分類完了",
+          descKo: `${ch} · ${I18N.ko.steps[autoStep - 1]} 단계로 자동 배정되었습니다.`,
+          descEn: `${ch} · Automatically assigned to ${I18N.en.steps[autoStep - 1]}.`,
+          descJa: `${ch} · 「${I18N.ja.steps[autoStep - 1]}」に自動割り当てされました。`
+        }]
+      };
+      state.cases.unshift(newCase);
+      saveCase(newCase);
+      state.selectedId = id;
+      showToast(`${id}`);
+      setMode("customer");
+    }
+
+    function render() {
+      const t = I18N[state.lang];
+      document.getElementById("ui-brand-title").textContent = t.brandTitle;
+      document.getElementById("mode-admin").textContent = t.modeAdmin;
+      document.getElementById("mode-customer").textContent = t.modeCustomer;
+      document.getElementById("mode-intake").textContent = t.modeIntake;
+      document.getElementById("deploy-title").textContent = t.deployTitle;
+      document.getElementById("deploy-desc").textContent = t.deployDesc;
+      document.getElementById("deploy-btn").textContent = t.deployBtn;
+
+      if (state.mode === "admin") renderAdmin();
+      if (state.mode === "customer") renderCustomer();
+      if (state.mode === "intake") renderIntake();
+    }
+
+    loadCases();
+    render();
+  </script>
+
+<nav class="cocu-nav" aria-label="코쿠 포털 이동">
+  <a href="../" title="코쿠 포털로 돌아가기">← 포털</a>
+  <button type="button" id="cocuLockBtn" title="지금 잠그기" aria-label="지금 잠그기">🔒</button>
+</nav>
+
+<script>window.COCU_SHELL={key:'cocu.portal.lock.v1',passHash:'f4a70af7eedf89fd07fdb58dee6cc8e99a210a887b809a77788f1e499bcd1e49',mode:'app'};</script>
+<script>
+/* ============================================================
+   COCU 미니앱 포털 — 공통 셸 (비밀번호 잠금 · 포털 이동 · 토스트)
+   · 평문 비밀번호는 파일에 넣지 않습니다. SHA-256 해시만 비교합니다.
+   · 해제 상태는 sessionStorage(같은 origin = elly-ceo.github.io)에만 남습니다.
+     → 포털에서 한 번 풀면 /war-room/ /office/ … 모두 그대로 열립니다.
+   ⚠ 화면 가림용 잠금입니다. 소스를 열면 누구나 볼 수 있으니
+     진짜 비밀(고객 개인정보·API 키)은 이 페이지에 넣지 마세요.
+   ============================================================ */
+(function () {
+  'use strict';
+  var C = window.COCU_SHELL || {};
+  var SESSION_KEY = C.key || 'cocu.portal.lock.v1';
+  var PASS_SHA256 = C.passHash || '';
+  var MODE = C.mode || 'app';      // 'portal' | 'app'
+  var root = document.documentElement;
+  var els = null;
+
+  function el(id) { return document.getElementById(id); }
+
+  function refs() {
+    if (!els) {
+      els = {
+        card: document.querySelector('.cocu-lock-card'),
+        form: el('cocuLockForm'),
+        input: el('cocuLockInput'),
+        err: el('cocuLockErr'),
+        btn: el('cocuLockSubmit'),
+        eye: el('cocuLockEye')
+      };
+    }
+    return els;
+  }
+
+  function readUnlocked() {
+    try { return sessionStorage.getItem(SESSION_KEY) === 'ok'; } catch (e) { return false; }
+  }
+  function writeUnlocked(on) {
+    try {
+      if (on) sessionStorage.setItem(SESSION_KEY, 'ok');
+      else sessionStorage.removeItem(SESSION_KEY);
+    } catch (e) { /* 저장이 막힌 화면에서는 새로 고칠 때마다 다시 잠깁니다 */ }
+  }
+
+  /* ---------- SHA-256 ---------- */
+  var K = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+  ];
+  function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
+
+  function utf8Bytes(str) {
+    if (typeof TextEncoder !== 'undefined') return new TextEncoder().encode(str);
+    var out = [], i, c, c2, cp;
+    for (i = 0; i < str.length; i++) {
+      c = str.charCodeAt(i);
+      if (c < 0x80) out.push(c);
+      else if (c < 0x800) out.push(0xc0 | (c >> 6), 0x80 | (c & 63));
+      else if (c >= 0xd800 && c <= 0xdbff && i + 1 < str.length) {
+        c2 = str.charCodeAt(++i);
+        cp = 0x10000 + ((c - 0xd800) << 10) + (c2 - 0xdc00);
+        out.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+      } else out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+    }
+    return out;
+  }
+
+  function sha256BytesFallback(msg) {
+    var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    var l = msg.length;
+    var total = (((l + 8) >> 6) + 1) << 6;
+    var m = new Uint8Array(total);
+    var i, t, w, a, b, c, d, e, f, g, h, s0, s1, ch, maj, t1, t2;
+    for (i = 0; i < l; i++) m[i] = msg[i];
+    m[l] = 0x80;
+    var bitsHi = Math.floor((l * 8) / 4294967296);
+    var bitsLo = (l * 8) >>> 0;
+    m[total - 8] = (bitsHi >>> 24) & 255; m[total - 7] = (bitsHi >>> 16) & 255;
+    m[total - 6] = (bitsHi >>> 8) & 255; m[total - 5] = bitsHi & 255;
+    m[total - 4] = (bitsLo >>> 24) & 255; m[total - 3] = (bitsLo >>> 16) & 255;
+    m[total - 2] = (bitsLo >>> 8) & 255; m[total - 1] = bitsLo & 255;
+
+    w = new Array(64);
+    for (i = 0; i < total; i += 64) {
+      for (t = 0; t < 16; t++) {
+        w[t] = (m[i + t * 4] << 24) | (m[i + t * 4 + 1] << 16) | (m[i + t * 4 + 2] << 8) | m[i + t * 4 + 3];
+      }
+      for (t = 16; t < 64; t++) {
+        s0 = rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3);
+        s1 = rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10);
+        w[t] = (w[t - 16] + s0 + w[t - 7] + s1) | 0;
+      }
+      a = H[0]; b = H[1]; c = H[2]; d = H[3]; e = H[4]; f = H[5]; g = H[6]; h = H[7];
+      for (t = 0; t < 64; t++) {
+        s1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        ch = (e & f) ^ (~e & g);
+        t1 = (h + s1 + ch + K[t] + w[t]) | 0;
+        s0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        maj = (a & b) ^ (a & c) ^ (b & c);
+        t2 = (s0 + maj) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    var hex = '';
+    for (i = 0; i < 8; i++) hex += ('00000000' + (H[i] >>> 0).toString(16)).slice(-8);
+    return hex;
+  }
+
+  function sha256Hex(text) {
+    var bytes = utf8Bytes(String(text));
+    if (window.crypto && window.crypto.subtle && window.crypto.subtle.digest) {
+      return window.crypto.subtle.digest('SHA-256', bytes).then(function (buf) {
+        var view = new Uint8Array(buf), out = '', i;
+        for (i = 0; i < view.length; i++) out += ('0' + view[i].toString(16)).slice(-2);
+        return out;
+      }).catch(function () { return sha256BytesFallback(bytes); });
+    }
+    return Promise.resolve(sha256BytesFallback(bytes));
+  }
+
+  /* ---------- 잠금 화면 ---------- */
+  var unlockListeners = [];
+
+  function showLock(focusInput) {
+    root.classList.add('cocu-locked');
+    var r = refs();
+    if (r.input) r.input.value = '';
+    if (r.err) { r.err.hidden = true; r.err.textContent = '비밀번호가 맞지 않습니다.'; }
+    if (r.btn) r.btn.disabled = false;
+    if (focusInput !== false) {
+      setTimeout(function () {
+        var i = refs().input;
+        if (!i) return;
+        try { i.focus({ preventScroll: true }); } catch (e) { try { i.focus(); } catch (e2) {} }
+      }, 80);
+    }
+  }
+
+  function hideLock() {
+    root.classList.remove('cocu-locked');
+    var r = refs();
+    if (r.input) r.input.value = '';
+    if (r.err) r.err.hidden = true;
+  }
+
+  function lockNow() {
+    writeUnlocked(false);
+    showLock(true);
+    try { document.dispatchEvent(new CustomEvent('cocu:locked')); } catch (e) {}
+  }
+
+  function unlockedOk() {
+    hideLock();
+    try { document.dispatchEvent(new CustomEvent('cocu:unlocked')); } catch (e) {}
+    for (var i = 0; i < unlockListeners.length; i++) {
+      try { unlockListeners[i](); } catch (e) {}
+    }
+  }
+
+  function fail(msg) {
+    var r = refs();
+    if (!r.err) return;
+    r.err.textContent = msg || '비밀번호가 맞지 않습니다. 다시 확인해 주세요.';
+    r.err.hidden = false;
+    if (r.card) {
+      r.card.classList.remove('shake');
+      void r.card.offsetWidth;
+      r.card.classList.add('shake');
+    }
+    if (r.input) {
+      try { r.input.focus({ preventScroll: true }); } catch (e) {}
+      try { r.input.select(); } catch (e) {}
+    }
+  }
+
+  function check(value) {
+    var raw = String(value || '').trim();
+    if (!raw) return Promise.resolve(false);
+    return sha256Hex(raw).then(function (h) {
+      if (h === PASS_SHA256) return true;
+      var lower = raw.toLowerCase();
+      if (lower === raw) return false;
+      return sha256Hex(lower).then(function (h2) { return h2 === PASS_SHA256; });
+    });
+  }
+
+  function submit() {
+    var r = refs();
+    if (!r.form || r.btn.disabled) return;
+    var value = r.input ? r.input.value : '';
+    if (!String(value).trim()) { fail('비밀번호를 입력해 주세요.'); return; }
+    r.btn.disabled = true;
+    if (r.err) r.err.hidden = true;
+    check(value).then(function (ok) {
+      if (r.btn) r.btn.disabled = false;
+      if (ok) { writeUnlocked(true); unlockedOk(); }
+      else { fail('비밀번호가 맞지 않습니다. 다시 확인해 주세요.'); }
+    }).catch(function () {
+      if (r.btn) r.btn.disabled = false;
+      fail('확인 중 문제가 생겼습니다. 다시 시도해 주세요.');
+    });
+  }
+
+  /* ---------- 토스트 ---------- */
+  var toastTimer = null;
+  function toast(msg) {
+    var t = el('cocuToast');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = 'cocuToast';
+      t.className = 'cocu-toast';
+      t.setAttribute('role', 'status');
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.classList.add('on');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('on'); }, 2600);
+  }
+
+  function bind() {
+    var r = refs();
+    if (r.form) r.form.addEventListener('submit', function (e) { e.preventDefault(); submit(); });
+    if (r.input) {
+      r.input.addEventListener('input', function () {
+        if (r.err && !r.err.hidden) r.err.hidden = true;
+      });
+    }
+    if (r.eye && r.input) {
+      r.eye.addEventListener('click', function () {
+        var show = r.input.type === 'password';
+        r.input.type = show ? 'text' : 'password';
+        r.eye.textContent = show ? '숨기기' : '보기';
+        r.eye.setAttribute('aria-pressed', show ? 'true' : 'false');
+        try { r.input.focus({ preventScroll: true }); } catch (e) {}
+      });
+    }
+    var btns = [el('cocuLockBtn'), el('portalLock')];
+    for (var i = 0; i < btns.length; i++) {
+      if (btns[i]) btns[i].addEventListener('click', function (e) { e.preventDefault(); lockNow(); });
+    }
+    /* 피클 앱 전용 딥링크(prompt:…)는 웹에서 동작하지 않습니다 → 안내만 */
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="prompt:"]') : null;
+      if (!a) return;
+      e.preventDefault();
+      toast('이 버튼은 피클 앱 안에서만 동작해요. 웹에서는 화면을 그대로 쓰시면 됩니다.');
+    });
+    /* 뒤로 가기 캐시로 돌아왔을 때 상태 재확인 */
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted && !readUnlocked()) showLock(false);
+    });
+  }
+
+  function boot() {
+    bind();
+    if (readUnlocked()) {
+      root.classList.remove('cocu-locked');
+      try { document.dispatchEvent(new CustomEvent('cocu:unlocked')); } catch (e) {}
+    } else {
+      var fine = window.matchMedia && window.matchMedia('(pointer:fine)').matches;
+      showLock(fine ? true : false);
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+
+  /* 테스트용 핸들 */
+  window.__COCU_SHELL__ = {
+    hash: sha256Hex,
+    isUnlocked: readUnlocked,
+    lock: lockNow,
+    unlock: function () { writeUnlocked(true); unlockedOk(); },
+    toast: toast,
+    key: SESSION_KEY,
+    mode: MODE,
+    passHash: PASS_SHA256
+  };
+})();
+</script>
+</body>
+</html>

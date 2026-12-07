@@ -1,0 +1,1129 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>노션 미니맵</title>
+<script>try{if(window.matchMedia('(min-width:760px)').matches)document.documentElement.setAttribute('data-wide','')}catch(e){}</script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+:root{
+  --bg:#f4f2ea;--panel:#fbfaf5;--panel2:#efece2;
+  --ink:#17191d;--ink2:#41444c;--muted:#888a90;
+  --line:#dcd7c9;--line2:#e9e5da;
+  --accent:#2748c8;--amber:#b07a18;
+  --grid:rgba(23,25,29,.055);--grid2:rgba(23,25,29,.028);
+  --mark:#ffe27f;--shadow:0 10px 30px rgba(23,25,29,.09);
+  --c1:#2b6d8c;--c2:#a8505c;--c3:#6554bd;--c4:#2f74bd;--c5:#a97a20;--c6:#2c8564;--c7:#82848b;--c8:#6b7280;
+  --pad:14px;--maxw:100%;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0d1116;--panel:#151a21;--panel2:#11161c;
+    --ink:#e8ecf2;--ink2:#b2bac5;--muted:#78818d;
+    --line:#252e38;--line2:#1b232b;
+    --accent:#8ea7ff;--amber:#dfa84e;
+    --grid:rgba(255,255,255,.045);--grid2:rgba(255,255,255,.02);
+    --mark:rgba(255,214,102,.26);--shadow:0 10px 30px rgba(0,0,0,.5);
+    --c1:#6fb6d4;--c2:#e08a94;--c3:#a695f0;--c4:#79b0ee;--c5:#e0b25c;--c6:#68c9a5;--c7:#9aa0aa;--c8:#8b93a1;
+  }
+}
+html[data-wide]{--pad:24px;--maxw:1040px}
+body{
+  color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  font-size:14px;line-height:1.4;
+  -webkit-text-size-adjust:100%;
+  background-color:var(--bg);
+  background-image:
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px),
+    linear-gradient(var(--grid2) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid2) 1px,transparent 1px);
+  background-size:96px 96px,96px 96px,24px 24px,24px 24px;
+  background-position:0 0,0 0,0 0,0 0;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums}
+.in{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+button{font-family:inherit}
+a{color:inherit}
+
+/* ---------- header ---------- */
+.hdr{padding-top:16px}
+.eyebrow{display:flex;align-items:center;gap:9px;font-size:9.5px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin:0}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--line)}
+h1{display:flex;align-items:center;gap:8px;margin:11px 0 5px;font-size:23px;line-height:1.15;letter-spacing:-.025em;font-weight:800}
+h1 .em{font-size:20px;line-height:1}
+.sub{margin:0;color:var(--ink2);font-size:12px;line-height:1.5}
+.sub b{font-weight:700;color:var(--ink)}
+.xapp{
+  display:inline-flex;align-items:center;gap:7px;margin-top:11px;
+  padding:7px 12px 7px 11px;border-radius:999px;
+  background:var(--panel);border:1px solid var(--line);
+  color:var(--ink);text-decoration:none;
+  font-size:11.5px;font-weight:700;letter-spacing:-.01em;
+  transition:border-color .16s ease,background .16s ease;
+}
+.xapp:active{border-color:var(--amber);background:var(--panel2)}
+.xapp .xa-i{font-size:13px;line-height:1}
+.xapp .xa-h{font-size:9.5px;font-weight:600;color:var(--muted);letter-spacing:0}
+.xapp .xa-a{font-size:11px;color:var(--muted);margin-left:1px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin:13px 0 0;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.stat{background:var(--panel);padding:8px 9px 9px;min-width:0}
+.stat .k{display:block;font-size:9px;letter-spacing:.07em;color:var(--muted);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat .v{display:block;font-size:19px;font-weight:600;letter-spacing:-.03em;line-height:1;color:var(--ink)}
+.stat .v small{font-size:10px;font-weight:600;color:var(--muted);letter-spacing:0;margin-left:1px}
+.stat.hot .v{color:var(--amber)}
+.dist{display:flex;height:4px;border-radius:99px;overflow:hidden;margin:9px 0 0;background:var(--line2)}
+.dist i{display:block;height:100%;opacity:.85}
+
+/* ---------- sticky tools ---------- */
+.tools{position:sticky;top:0;z-index:30;margin-top:13px;padding:9px 0 9px;background:var(--bg);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+@supports (backdrop-filter:blur(4px)){
+  .tools{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px) saturate(1.25)}
+}
+.qwrap{display:flex;align-items:center;gap:8px;height:42px;padding:0 11px;background:var(--panel);border:1px solid var(--line);border-radius:11px}
+.qwrap .qico{width:15px;height:15px;flex:none;color:var(--muted)}
+#q{flex:1;min-width:0;height:40px;border:0;background:transparent;color:var(--ink);font-family:inherit;font-size:14px;line-height:1.2;outline:none}
+#q::placeholder{color:var(--muted)}
+#q::-webkit-search-cancel-button,#q::-webkit-search-decoration{display:none}
+.qclear{flex:none;width:26px;height:26px;border:0;border-radius:50%;background:var(--panel2);color:var(--ink2);font-size:11px;line-height:1;cursor:pointer;display:none}
+.qclear.show{display:block}
+.hits{display:none;margin:7px 1px 0;font-size:10.5px;color:var(--muted);letter-spacing:.02em}
+.hits.show{display:block}
+.hits b{color:var(--accent);font-weight:600}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:9px calc(var(--pad) * -1) 0;padding:0 var(--pad) 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;height:29px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink2);font-size:11.5px;font-weight:600;white-space:nowrap;cursor:pointer}
+.chip .n{font-size:10px;font-weight:500;color:var(--muted)}
+.chip .sw{width:7px;height:7px;border-radius:2px;background:var(--c);opacity:.9}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip.on .n{color:var(--bg);opacity:.6}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px}
+.tabs{display:inline-flex;padding:2px;background:var(--panel2);border:1px solid var(--line);border-radius:10px}
+.tab{border:0;background:transparent;color:var(--muted);font-size:11.5px;font-weight:600;padding:6px 11px;border-radius:8px;cursor:pointer;line-height:1.2}
+.tab.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.07)}
+.acts{display:flex;gap:2px}
+.acts button{border:0;background:transparent;color:var(--ink2);font-size:11px;font-weight:600;letter-spacing:-.01em;padding:6px 6px;border-radius:7px;cursor:pointer}
+.acts button:active{background:var(--panel2)}
+
+/* ---------- tree ---------- */
+.wrap{padding-top:8px;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.tree{padding:2px 0 0}
+.node{--c:var(--line)}
+.row{position:relative;display:flex;align-items:center;gap:1px;min-height:44px;padding:0 2px 0 2px;border-radius:9px}
+.row:active{background:var(--panel2)}
+.chev{flex:none;width:26px;height:44px;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.chev svg{width:11px;height:11px;transition:transform .15s ease}
+.node.open>.row>.chev svg{transform:rotate(90deg)}
+.chev.none{visibility:hidden}
+.main{flex:1;min-width:0;display:flex;align-items:center;gap:6px;padding:7px 2px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.ico{flex:none;width:17px;text-align:center;font-size:13.5px;line-height:1}
+.ico.none{color:var(--muted);opacity:.55;font-size:15px}
+.ttl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13.5px;letter-spacing:-.012em;line-height:1.35}
+.tag{flex:none;font-size:8.5px;font-weight:700;letter-spacing:.07em;color:var(--accent);border:1px solid currentColor;border-radius:3px;padding:1px 3px;line-height:1.1;opacity:.75}
+.dotnew{flex:none;width:5px;height:5px;border-radius:50%;background:var(--amber)}
+.cnt{flex:none;font-size:9.5px;color:var(--muted);padding-right:1px}
+.star{flex:none;width:30px;height:44px;padding:0;border:0;background:transparent;color:var(--muted);opacity:.5;font-size:14px;line-height:1;cursor:pointer}
+.star.on{color:var(--amber);opacity:1}
+.kids{margin-left:13px;padding-left:11px;border-left:1px solid var(--line)}
+.node.hub>.row{box-shadow:inset 2px 0 0 var(--c);border-radius:2px 9px 9px 2px}
+.node.hub>.row>.main .ttl{font-weight:700}
+.node.hub>.kids{border-left-color:color-mix(in srgb,var(--c) 40%,var(--line))}
+.node.db>.row>.main .ttl{font-weight:600}
+.node.sel>.row{background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line)}
+mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
+
+/* ---------- inline detail ---------- */
+.detail{margin:1px 0 9px 2px;padding:11px 12px 12px;background:var(--panel);border:1px solid var(--line);border-left:2px solid var(--c);border-radius:3px 11px 11px 3px;box-shadow:var(--shadow)}
+.dpath{font-size:10px;line-height:1.55;color:var(--muted);word-break:break-word}
+.dtitle{margin:5px 0 9px;font-size:13px;font-weight:700;line-height:1.45;word-break:break-word;white-space:pre-wrap}
+.dmeta{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;margin:0;font-size:11.5px;line-height:1.4}
+.dmeta dt{color:var(--muted);white-space:nowrap}
+.dmeta dd{margin:0;color:var(--ink2);min-width:0;word-break:break-word}
+.dmeta dd .mut{color:var(--muted)}
+.dacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.b{display:inline-flex;align-items:center;gap:5px;height:31px;padding:0 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink2);font-size:11.5px;font-weight:600;text-decoration:none;cursor:pointer}
+.b.pri{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.b.on{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 45%,var(--line))}
+
+/* ---------- recent ---------- */
+.rg{display:flex;align-items:center;gap:9px;margin:14px 0 5px}
+.rg:first-child{margin-top:4px}
+.rg .h{font-size:9.5px;letter-spacing:.11em;color:var(--muted);white-space:nowrap}
+.rg .h b{color:var(--ink2);font-weight:600}
+.rg::after{content:"";flex:1;height:1px;background:var(--line2)}
+.rrow{display:flex;align-items:stretch;gap:8px;padding:9px 4px 9px 2px;border-radius:8px;cursor:pointer;border-bottom:1px solid var(--line2)}
+.rbar{flex:none;width:2px;border-radius:2px;opacity:.6;align-self:stretch}
+.rrow:active{background:var(--panel2)}
+.rt{flex:none;width:36px;padding-top:1px;font-size:10px;color:var(--muted);letter-spacing:-.02em}
+.rico{flex:none;width:16px;font-size:13px;line-height:1.4;text-align:center}
+.rmain{flex:1;min-width:0}
+.rtitle{font-size:13px;line-height:1.35;letter-spacing:-.012em;word-break:break-word}
+.rpath{margin-top:2px;font-size:9.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- misc ---------- */
+.empty{padding:44px 10px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7}
+.empty .eb{font-size:22px;display:block;margin-bottom:8px;opacity:.6}
+.empty button{margin-top:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink2);border-radius:9px;padding:8px 13px;font-size:12px;font-weight:600;cursor:pointer}
+.foot{margin-top:26px;padding-top:12px;border-top:1px solid var(--line2);font-size:10px;line-height:1.7;color:var(--muted);letter-spacing:.01em}
+.foot a{color:var(--ink2);text-decoration:underline;text-underline-offset:2px;text-decoration-color:var(--line)}
+.foot .scale{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.foot .scale .bar2{width:44px;height:5px;border:1px solid var(--line);border-top:0}
+html[data-wide] .wrap{padding-top:14px;padding-bottom:44px}
+html[data-wide] h1{font-size:26px}
+html[data-wide] .chips{flex-wrap:wrap;overflow:visible;margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+html[data-wide] .ttl{font-size:14px}
+html[data-wide] .stats{grid-template-columns:repeat(4,minmax(0,1fr));max-width:560px}
+html[data-wide] .row{min-height:40px}
+html[data-wide] .star,html[data-wide] .chev{height:40px}
+</style>
+<!-- cocu-shell:injected -->
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23A98544'/%3E%3Ctext x='50' y='70' font-size='58' font-family='system-ui' font-weight='700' text-anchor='middle' fill='%23fff'%3EC%3C/text%3E%3C/svg%3E">
+<style id="cocu-shell-style">
+/* ============================================================
+   COCU 미니앱 포털 — 공통 셸(잠금 화면 · 포털 이동 · 토스트)
+   모든 페이지에 build.py가 그대로 인라인 주입합니다.
+   테마 변수에 기대지 않고 고정 색을 씁니다(각 앱의 테마와 무관).
+   ============================================================ */
+
+/* 잠금 중에는 본문을 감춥니다. (잠금 화면만 다시 보이게) */
+html.cocu-locked body{visibility:hidden !important}
+html.cocu-locked .cocu-lock-screen{visibility:visible !important}
+html.cocu-locked .cocu-nav{display:none !important}
+
+.cocu-lock-screen{
+  position:fixed; inset:0; z-index:2147483000; display:none; place-items:center;
+  padding:24px; overflow:auto; visibility:visible;
+  background:
+    radial-gradient(760px 520px at 78% -8%, rgba(169,133,68,.16), transparent 62%),
+    radial-gradient(700px 520px at 8% 108%, rgba(47,211,180,.09), transparent 60%),
+    #FAF8F3;
+  color:#211E19; -webkit-font-smoothing:antialiased;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,"Segoe UI",Roboto,sans-serif;
+}
+html.cocu-locked .cocu-lock-screen{display:grid}
+
+.cocu-lock-card{
+  width:min(388px,100%); background:#FFFFFF; border:1px solid #E6DFD1; border-radius:22px;
+  padding:32px 28px 24px; text-align:center; margin:auto;
+  box-shadow:0 26px 70px rgba(64,48,24,.16), 0 2px 6px rgba(64,48,24,.06);
+  animation:cocuLockIn .34s cubic-bezier(.2,.8,.25,1) both;
+}
+@keyframes cocuLockIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.cocu-lock-card.shake{animation:cocuLockShake .5s}
+@keyframes cocuLockShake{
+  10%,90%{transform:translateX(-2px)} 20%,80%{transform:translateX(4px)}
+  30%,50%,70%{transform:translateX(-6px)} 40%,60%{transform:translateX(6px)}
+}
+
+.cocu-lock-mark{
+  width:54px; height:54px; margin:0 auto 14px; border-radius:16px; display:grid; place-items:center;
+  background:linear-gradient(145deg,#C9A45F,#A98544); color:#fff;
+  font-weight:800; font-size:23px; letter-spacing:.5px;
+  box-shadow:0 10px 24px rgba(169,133,68,.30);
+}
+.cocu-lock-title{margin:0; font-size:19px; font-weight:780; letter-spacing:-.4px; color:#211E19; line-height:1.3}
+.cocu-lock-sub{margin:6px 0 0; font-size:12px; color:#8B8375; letter-spacing:.02em; line-height:1.5}
+.cocu-lock-sub em{font-style:normal; color:#A98544; font-weight:650}
+
+.cocu-lock-field{
+  display:flex; align-items:center; gap:6px; margin:20px 0 0; padding:0 8px 0 15px; height:50px;
+  border:1px solid #E6DFD1; border-radius:13px; background:#FAF8F3; transition:.16s;
+}
+.cocu-lock-field:focus-within{border-color:#A98544; background:#fff; box-shadow:0 0 0 4px rgba(169,133,68,.13)}
+.cocu-lock-field input{
+  flex:1; min-width:0; height:100%; border:0; background:transparent; outline:none; padding:0;
+  font:inherit; font-size:16px; letter-spacing:.18em; color:#211E19;
+}
+.cocu-lock-field input::placeholder{color:#C4BCAD; letter-spacing:.18em}
+.cocu-lock-eye{
+  flex:0 0 auto; border:0; background:transparent; color:#8B8375; cursor:pointer;
+  font-family:inherit; font-size:11.5px; font-weight:650; padding:7px 9px; border-radius:9px; transition:.14s;
+}
+.cocu-lock-eye:hover{background:#F1ECE1; color:#4A453C}
+
+.cocu-lock-err{margin:9px 2px 0; min-height:17px; font-size:12.5px; line-height:1.45; color:#B9563B}
+
+.cocu-lock-submit{
+  margin-top:11px; width:100%; height:48px; border:0; border-radius:13px; color:#fff; cursor:pointer;
+  font-family:inherit; font-size:15px; font-weight:750; letter-spacing:-.1px;
+  background:linear-gradient(145deg,#C9A45F,#A98544);
+  box-shadow:0 10px 24px rgba(169,133,68,.26); transition:.15s;
+}
+.cocu-lock-submit:hover{filter:brightness(1.045)}
+.cocu-lock-submit:active{transform:translateY(1px)}
+.cocu-lock-submit:disabled{opacity:.6; cursor:progress}
+.cocu-lock-submit:focus-visible{outline:2px solid #A98544; outline-offset:3px}
+
+.cocu-lock-foot{margin:16px 0 0; font-size:11px; line-height:1.7; color:#9A9284}
+.cocu-lock-foot b{color:#6E675B; font-weight:650}
+.cocu-lock-back{
+  display:inline-block; margin-top:12px; font-size:11.5px; font-weight:700; color:#8A7346;
+  text-decoration:none; border-bottom:1px dotted #D9CDB4; padding-bottom:1px;
+}
+.cocu-lock-back:hover{color:#A98544; border-color:#A98544}
+
+/* ---------- 좌측 하단 포털 이동 · 잠금 ---------- */
+.cocu-nav{
+  position:fixed; left:10px; bottom:calc(10px + env(safe-area-inset-bottom, 0px));
+  z-index:2147482000; display:flex; gap:6px; opacity:.42; transition:opacity .18s;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,"Segoe UI",Roboto,sans-serif;
+}
+.cocu-nav:hover,.cocu-nav:focus-within{opacity:1}
+.cocu-nav a,.cocu-nav button{
+  display:inline-flex; align-items:center; gap:4px; height:30px; padding:0 10px; cursor:pointer;
+  border:1px solid #E6DFD1; border-radius:999px; background:rgba(255,255,255,.94); color:#5B5346;
+  font-family:inherit; font-size:11.5px; font-weight:700; text-decoration:none; line-height:1;
+  box-shadow:0 4px 14px rgba(64,48,24,.16); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  transition:.15s;
+}
+.cocu-nav a:hover,.cocu-nav button:hover{border-color:#C9A45F; color:#8A7346; background:#fff}
+.cocu-nav button{padding:0 9px}
+
+/* ---------- 토스트 ---------- */
+.cocu-toast{
+  position:fixed; left:50%; bottom:calc(52px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%) translateY(10px);
+  z-index:2147483600; max-width:min(420px,calc(100vw - 32px)); padding:11px 16px; border-radius:12px;
+  background:rgba(33,30,25,.94); color:#FBF8F2; font-size:12.5px; line-height:1.5; text-align:center;
+  box-shadow:0 14px 34px rgba(0,0,0,.28); opacity:0; pointer-events:none; transition:opacity .2s, transform .2s;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,"Segoe UI",Roboto,sans-serif;
+}
+.cocu-toast.on{opacity:1; transform:translateX(-50%) translateY(0)}
+
+@media (max-width:520px){
+  .cocu-lock-screen{padding:16px}
+  .cocu-lock-card{padding:27px 20px 20px; border-radius:20px}
+  .cocu-lock-title{font-size:18px}
+}
+@media (max-height:520px){
+  .cocu-lock-screen{align-items:start; padding-top:14px}
+  .cocu-lock-mark{width:44px;height:44px;font-size:19px;margin-bottom:10px}
+  .cocu-lock-card{padding:20px 20px 16px}
+}
+@media print{.cocu-nav,.cocu-lock-screen,.cocu-toast{display:none !important}}
+</style>
+<script>
+/* 첫 페인트 전에 잠금 상태를 반영 — 내용이 잠깐이라도 비치지 않게 */
+(function(){try{if(sessionStorage.getItem('cocu.portal.lock.v1')==='ok')return;}catch(e){}document.documentElement.classList.add('cocu-locked');})();
+</script>
+</head>
+<body>
+<!-- cocu-shell:injected -->
+<div class="cocu-lock-screen" id="cocuLockScreen" role="dialog" aria-modal="true" aria-labelledby="cocuLockTitle">
+  <form class="cocu-lock-card" id="cocuLockForm" autocomplete="off" novalidate>
+    <div class="cocu-lock-mark" aria-hidden="true">C</div>
+    <h1 class="cocu-lock-title" id="cocuLockTitle">노션 미니맵</h1>
+    <p class="cocu-lock-sub"><em>notion minimap</em> · 비밀번호를 입력해 주세요</p>
+    <div class="cocu-lock-field">
+      <input id="cocuLockInput" type="password" name="pw" inputmode="text" enterkeyhint="go"
+             autocomplete="current-password" autocapitalize="none" autocorrect="off"
+             spellcheck="false" maxlength="64" placeholder="••••"
+             aria-label="비밀번호" aria-describedby="cocuLockErr">
+      <button type="button" class="cocu-lock-eye" id="cocuLockEye" aria-pressed="false">보기</button>
+    </div>
+    <p class="cocu-lock-err" id="cocuLockErr" role="alert" hidden>비밀번호가 맞지 않습니다.</p>
+    <button type="submit" class="cocu-lock-submit" id="cocuLockSubmit">들어가기</button>
+    <p class="cocu-lock-foot">🔒 포털에서 한 번 풀면 <b>이 탭을 닫을 때까지</b> 모든 앱이 열립니다</p>
+    <a class="cocu-lock-back" href="../">← 코쿠 포털로 돌아가기</a>
+  </form>
+</div>
+
+
+<header class="hdr">
+  <div class="in">
+    <p class="eyebrow mono">WORKSPACE PLAN · SYNC <span id="stamp">—</span> KST</p>
+    <h1><span class="em">🧭</span>노션 미니맵</h1>
+    <p class="sub" id="sub">코쿠(COCU) 워크스페이스 도면</p>
+    <a class="xapp" href="prompt:코쿠 가상 오피스 열어줘" data-target="0fe52fa3-ed54-4934-a26c-55202e07e792"><span class="xa-i">🏢</span><span>코쿠 가상 오피스</span><span class="xa-h">노션 연동</span><span class="xa-a">&#8594;</span></a>
+    <div class="stats" id="stats"></div>
+    <div class="dist" id="dist" aria-hidden="true"></div>
+  </div>
+</header>
+
+<div class="tools">
+  <div class="in">
+    <div class="qwrap">
+      <svg class="qico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 10.6 L14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="제목이나 경로로 찾기" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="검색">
+      <button class="qclear" id="qclear" aria-label="검색 지우기">✕</button>
+    </div>
+    <div class="hits mono" id="hits"></div>
+    <div class="chips" id="chips"></div>
+    <div class="bar">
+      <div class="tabs" role="tablist">
+        <button class="tab on" data-view="tree" role="tab" aria-selected="true">트리</button>
+        <button class="tab" data-view="recent" role="tab" aria-selected="false">최근 수정</button>
+      </div>
+      <div class="acts">
+        <button id="expandAll">모두 펼치기</button>
+        <button id="collapseAll">모두 접기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="in">
+    <section id="tree" class="tree"></section>
+    <section id="recent" class="recent" hidden></section>
+    <div id="empty" class="empty" hidden></div>
+    <footer class="foot">
+      <div class="scale"><span class="bar2"></span><span class="mono" id="scaleTxt">SCALE 1 : —</span></div>
+      <div id="footTxt"></div>
+    </footer>
+  </div>
+</main>
+
+<script>
+const DATA = {"at":"2026-12-05T06:04:00+09:00","atms":1796418240000,"hubs":[{"id":"41baa39a-8a34-8194-8ac4-fba00bbc0494","label":"AI 허브","c":"c1"},{"id":"41eaa39a-8a34-81ba-9cdd-c02b0348220b","label":"법정 대응","c":"c2"},{"id":"423aa39a-8a34-81fb-b889-ca30ebe1ada5","label":"개인 기록","c":"c3"},{"id":"41faa39a-8a34-81be-b181-d9359b53a17c","label":"해외 일정","c":"c4"},{"id":"41faa39a-8a34-8128-8251-cc0f9f63e47c","label":"코쿠 활동","c":"c5"},{"id":"41eaa39a-8a34-8154-8b17-c97a98c14b49","label":"지원사업","c":"c6"},{"id":"__etc","label":"기타","c":"c7"}],"nodes":[{"id":"3b1a9a44-9847-4a31-b49f-c50f2e57aa96","p":null,"t":"팀 홈","u":"https://app.notion.com/p/3b1a9a4498474a31b49fc50f2e57aa96","e":1795583340000,"k":"p","i":"","h":"__etc","c":"c7"},{"id":"41baa39a-8a34-8194-8ac4-fba00bbc0494","p":"3b1a9a44-9847-4a31-b49f-c50f2e57aa96","t":"🤖 AI 협업 허브 (자비스 1 · 자비스 2 · 클로드 · GPT · 제미나이)","u":"https://app.notion.com/p/AI-1-2-GPT-41baa39a8a3481948ac4fba00bbc0494","e":1796274240000,"k":"p","i":"🤖","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"41baa39a-8a34-812b-8e60-dc0c5d0f3d7f","p":"41baa39a-8a34-8194-8ac4-fba00bbc0494","t":"📥 작업 요청 & 인수인계함","u":"https://app.notion.com/p/41baa39a8a34812b8e60dc0c5d0f3d7f","e":1796290080000,"k":"p","i":"📥","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"420aa39a-8a34-818b-bcba-febfdfb14003","p":"41baa39a-8a34-812b-8e60-dc0c5d0f3d7f","t":"[클로드 · 2026-11-22] 노션 첨부 PDF를 클로드가 열지 못하는 이유 · 해결 방법 (자비스용)","u":"https://app.notion.com/p/2026-11-22-PDF-420aa39a8a34818bbcbafebfdfb14003","e":1795329300000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"41eaa39a-8a34-8175-92d8-fb4e47d1ef39","p":"41baa39a-8a34-8194-8ac4-fba00bbc0494","t":"⚖️ 법률 대응 · 캐나다","u":"https://app.notion.com/p/41eaa39a8a34817592d8fb4e47d1ef39","e":1796274180000,"k":"p","i":"⚖️","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"41eaa39a-8a34-814f-ab30-eb438febcbb8","p":"41eaa39a-8a34-8175-92d8-fb4e47d1ef39","t":"2차 진술 · 문소영 경관 진술 (2025-08-28, North Vancouver RCMP)","u":"https://app.notion.com/p/2-2025-08-28-North-Vancouver-RCMP-41eaa39a8a34814fab30eb438febcbb8","e":1795206120000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"41eaa39a-8a34-8142-bb49-ca9618681fcc","p":"41eaa39a-8a34-8175-92d8-fb4e47d1ef39","t":"1차 진술 · 최초 진술 (2025-08-01, 덴튼 경관)","u":"https://app.notion.com/p/1-2025-08-01-41eaa39a8a348142bb49ca9618681fcc","e":1795206120000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"423aa39a-8a34-81ae-9a06-f7b300cc6c39","p":"41baa39a-8a34-8194-8ac4-fba00bbc0494","t":"코쿠(COCU)","u":"https://app.notion.com/p/COCU-423aa39a8a3481ae9a06f7b300cc6c39","e":1796215320000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"41eaa39a-8a34-8158-9a71-ee70c5f532b6","p":"423aa39a-8a34-81ae-9a06-f7b300cc6c39","t":"🎨 코쿠(COCU) 이미지·영상 제작 프로젝트","u":"https://app.notion.com/p/COCU-41eaa39a8a3481589a71ee70c5f532b6","e":1796417700000,"k":"p","i":"🎨","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"42aaa39a-8a34-812f-b849-e32c74c229f8","p":"41eaa39a-8a34-8158-9a71-ee70c5f532b6","t":"🎬 [클로드 코드 · Remotion] 코쿠 숏츠 영상 자동 제작 템플릿 & 프롬프트","u":"https://app.notion.com/p/Remotion-42aaa39a8a34812fb849e32c74c229f8","e":1796217240000,"k":"p","i":"🎬","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"41eaa39a-8a34-8156-a030-e93b16cf101a","p":"41eaa39a-8a34-8158-9a71-ee70c5f532b6","t":"🎬 영상 제작","u":"https://app.notion.com/p/41eaa39a8a348156a030e93b16cf101a","e":1795320960000,"k":"p","i":"🎬","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"41eaa39a-8a34-8149-b4e5-c29793a2d02a","p":"41eaa39a-8a34-8158-9a71-ee70c5f532b6","t":"🖼️ 이미지 제작","u":"https://app.notion.com/p/41eaa39a8a348149b4e5c29793a2d02a","e":1795316760000,"k":"p","i":"🖼️","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"428aa39a-8a34-816e-9f8c-f5efd7cc32a0","p":"423aa39a-8a34-81ae-9a06-f7b300cc6c39","t":"📄 코쿠(COCU) 국내 상세페이지 리뉴얼","u":"https://app.notion.com/p/COCU-428aa39a8a34816e9f8cf5efd7cc32a0","e":1796370480000,"k":"p","i":"📄","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"42caa39a-8a34-8170-adb6-f0bb9720f638","p":"428aa39a-8a34-816e-9f8c-f5efd7cc32a0","t":"[피클 · 2026-12-04] 홀릭디자인 사전 문답지(Q1~Q42) — 클로드 작성 요청 (미제출)","u":"https://app.notion.com/p/2026-12-04-Q1-Q42-42caa39a8a348170adb6f0bb9720f638","e":1796370480000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"42baa39a-8a34-8177-88d8-e10094236c54","p":"428aa39a-8a34-816e-9f8c-f5efd7cc32a0","t":"[클로드 · 2026-12-03] 홀릭디자인 전달용 최종 가이드 · 메일 문구 (파이널 체크 3건 포함)","u":"https://app.notion.com/p/2026-12-03-3-42baa39a8a34817788d8e10094236c54","e":1796290080000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"42baa39a-8a34-81e5-9621-d690360376a2","p":"428aa39a-8a34-816e-9f8c-f5efd7cc32a0","t":"[피클 · 2026-12-03] 홀릭디자인 리뉴얼 변경점 및 클로드 작업 요청","u":"https://app.notion.com/p/2026-12-03-42baa39a8a3481e59621d690360376a2","e":1796289840000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"42baa39a-8a34-8145-b4eb-e004ce1c036b","p":"428aa39a-8a34-816e-9f8c-f5efd7cc32a0","t":"[클로드 · 2026-12-03] 2021년 대비 2026년 상세페이지 변경점 총정리","u":"https://app.notion.com/p/2026-12-03-2021-2026-42baa39a8a348145b4ebe004ce1c036b","e":1796276340000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"429aa39a-8a34-8187-bfc5-e1daa511659b","p":"428aa39a-8a34-816e-9f8c-f5efd7cc32a0","t":"[클로드 · 2026-12-01] 제품 원단 구조 정정 + 상품 고시 '소재' 교체안 (4개 채널)","u":"https://app.notion.com/p/2026-12-01-4-429aa39a8a348187bfc5e1daa511659b","e":1796230680000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"429aa39a-8a34-81fd-b4c9-d6cf00705dd3","p":"428aa39a-8a34-816e-9f8c-f5efd7cc32a0","t":"[클로드 · 2026-12-01] 국민신문고 질의서 법령 근거 검증 + 수정본 (GPT 교차검증 요청)","u":"https://app.notion.com/p/2026-12-01-GPT-429aa39a8a3481fdb4c9d6cf00705dd3","e":1796108280000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"429aa39a-8a34-8181-8d75-eddf6fe43da8","p":"428aa39a-8a34-816e-9f8c-f5efd7cc32a0","t":"[피클 · 2026-12-01] 살생물제 상담센터 통화 결과 · 안전 문구안 (항균 제거 · 방취·쾌적·통기 중심)","u":"https://app.notion.com/p/2026-12-01-429aa39a8a3481818d75eddf6fe43da8","e":1796087940000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"428aa39a-8a34-819a-a477-fb8f22091cbd","p":"428aa39a-8a34-816e-9f8c-f5efd7cc32a0","t":"[피클 · 2026-11-30] 키프리스 항균 원단 등록특허 공보 분석 (상세페이지·고시 연결)","u":"https://app.notion.com/p/2026-11-30-428aa39a8a34819aa477fb8f22091cbd","e":1796028420000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"428aa39a-8a34-8180-8608-dbdc631d32f7","p":"428aa39a-8a34-816e-9f8c-f5efd7cc32a0","t":"[클로드 · 2026-11-30] 국내 상세페이지 수정 문구 초안 (상품명·고시·상세 카피)","u":"https://app.notion.com/p/2026-11-30-428aa39a8a3481808608dbdc631d32f7","e":1796028120000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"428aa39a-8a34-816d-8cd4-f72eb5318f9c","p":"428aa39a-8a34-816e-9f8c-f5efd7cc32a0","t":"[피클 · 2026-11-30] 피클·클로드·GPT 공통 문제점 및 수정안 종합","u":"https://app.notion.com/p/2026-11-30-GPT-428aa39a8a34816d8cd4f72eb5318f9c","e":1796027940000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"428aa39a-8a34-8154-838a-daea606c283b","p":"428aa39a-8a34-816e-9f8c-f5efd7cc32a0","t":"[피클 · 2026-11-30] 국내 상세페이지 현황·이미지 구성·문제점 전체 감사 (클로드·GPT 논의용)","u":"https://app.notion.com/p/2026-11-30-GPT-428aa39a8a348154838adaea606c283b","e":1796026740000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"428aa39a-8a34-819a-a205-ca9b18c95559","p":"428aa39a-8a34-816e-9f8c-f5efd7cc32a0","t":"[GPT · 2026-11-30] 국내 상세페이지 문제점 진단 및 수정 의견","u":"https://app.notion.com/p/GPT-2026-11-30-428aa39a8a34819aa205ca9b18c95559","e":1796026680000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"428aa39a-8a34-81f7-b728-d8e50a2c878b","p":"428aa39a-8a34-816e-9f8c-f5efd7cc32a0","t":"[클로드 · 2026-11-30] 국내 상세페이지 문제점 진단 및 수정 의견","u":"https://app.notion.com/p/2026-11-30-428aa39a8a3481f7b728d8e50a2c878b","e":1796026620000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"423aa39a-8a34-8116-9e08-fe8494e64a5d","p":"423aa39a-8a34-81ae-9a06-f7b300cc6c39","t":"🌍 코쿠(COCU) 수출 · 바이어 · 상담","u":"https://app.notion.com/p/COCU-423aa39a8a3481169e08fe8494e64a5d","e":1796294460000,"k":"p","i":"🌍","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"42baa39a-8a34-810f-a67b-dca0bf44b5f3","p":"423aa39a-8a34-8116-9e08-fe8494e64a5d","t":"[피클 · 2026-12-03] 국내 원단·심리스 생산 공장 전국 조사 (TOP 후보·연락처)","u":"https://app.notion.com/p/2026-12-03-TOP-42baa39a8a34810fa67bdca0bf44b5f3","e":1796351520000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"42baa39a-8a34-812d-94ec-c3b5020a3b39","p":"423aa39a-8a34-8116-9e08-fe8494e64a5d","t":"📊 최성영 수출전문위원 상담자료 — 항균 의류 미국·동남아 오프라인 수출 전략 (코쿠, 2026-12-03)","u":"https://app.notion.com/p/2026-12-03-42baa39a8a34812d94ecc3b5020a3b39","e":1796263380000,"k":"p","i":"📊","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"42aaa39a-8a34-816b-8211-d49bd3dfc349","p":"423aa39a-8a34-8116-9e08-fe8494e64a5d","t":"💰 [북미 가격·손익·카피 전략] 후하(Huha) 벤치마킹 마스터 보고서 (제미나이 원안)","u":"https://app.notion.com/p/Huha-42aaa39a8a34816b8211d49bd3dfc349","e":1796224560000,"k":"p","i":"💰","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"42aaa39a-8a34-81e3-b120-d299c9df0839","p":"423aa39a-8a34-8116-9e08-fe8494e64a5d","t":"🔍 [경쟁사 분석] 북미 항균 언더웨어 '후하(Huha)' vs 코쿠(COCU) 필승 전략","u":"https://app.notion.com/p/Huha-vs-COCU-42aaa39a8a3481e3b120d299c9df0839","e":1796224500000,"k":"p","i":"🔍","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"429aa39a-8a34-8105-944d-ff32027dcb58","p":"423aa39a-8a34-8116-9e08-fe8494e64a5d","t":"[클로드 · 2026-12-01] 이왕우 대표(한양에리카 컨설팅) 통화 — 요약 · 교정 녹취록","u":"https://app.notion.com/p/2026-12-01-429aa39a8a348105944dff32027dcb58","e":1796116320000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"424aa39a-8a34-814e-b6a6-ed3f21ef1daa","p":"423aa39a-8a34-8116-9e08-fe8494e64a5d","t":"11/25 코엑스 수출상담회 3건 — 대표님용 쉬운 정리 (무슨 얘기였나)","u":"https://app.notion.com/p/11-25-3-424aa39a8a34814eb6a6ed3f21ef1daa","e":1795676700000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"424aa39a-8a34-8108-9bc1-e9bd1fa05886","p":"423aa39a-8a34-8116-9e08-fe8494e64a5d","t":"📊 최성영 수출전문위원 상담자료 — 아마존(미국) 입점 고려사항 (코쿠.pptx)","u":"https://app.notion.com/p/pptx-424aa39a8a3481089bc1e9bd1fa05886","e":1795665900000,"k":"p","i":"📊","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"423aa39a-8a34-8116-9c24-cb3f3cec4188","p":"423aa39a-8a34-8116-9e08-fe8494e64a5d","t":"📄 2026-11-25 코엑스 수출상담회 스크립트 및 핵심 정리","u":"https://app.notion.com/p/2026-11-25-423aa39a8a3481169c24cb3f3cec4188","e":1795600620000,"k":"p","i":"📄","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"423aa39a-8a34-81ed-903c-cd846d96a08d","p":"423aa39a-8a34-8116-9c24-cb3f3cec4188","t":"🗂 원문(음성인식 그대로) — 2026-11-25 코엑스 수출상담회","u":"https://app.notion.com/p/2026-11-25-423aa39a8a3481ed903ccd846d96a08d","e":1795600620000,"k":"p","i":"🗂","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"41eaa39a-8a34-8149-87d2-ec762aa2dbdc","p":"423aa39a-8a34-81ae-9a06-f7b300cc6c39","t":"지원사업","u":"https://app.notion.com/p/41eaa39a8a34814987d2ec762aa2dbdc","e":1796271960000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"42baa39a-8a34-81e0-b6f6-dc56fb29468b","p":"41eaa39a-8a34-8149-87d2-ec762aa2dbdc","t":"📁 2026년 지원사업","u":"https://app.notion.com/p/2026-42baa39a8a3481e0b6f6dc56fb29468b","e":1796271960000,"k":"p","i":"📁","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"42baa39a-8a34-81ab-aec0-dd1f72401480","p":"42baa39a-8a34-81e0-b6f6-dc56fb29468b","t":"📝 [2026 · 소진공 5차] 해외 온라인 플랫폼 활용지원사업 (큐텐재팬) 신청서 초안","u":"https://app.notion.com/p/2026-5-42baa39a8a3481abaec0dd1f72401480","e":1796271960000,"k":"p","i":"📝","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"42baa39a-8a34-817a-ac08-db0e0a3b0920","p":"41eaa39a-8a34-8149-87d2-ec762aa2dbdc","t":"📝 시흥산업진흥원 기업 애로 해결 현장 기동반 신청서 (초안 · 클로드 작업방)","u":"https://app.notion.com/p/42baa39a8a34817aac08db0e0a3b0920","e":1796266800000,"k":"p","i":"📝","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"41eaa39a-8a34-81f3-9a2f-c6309ed0a91c","p":"41eaa39a-8a34-8149-87d2-ec762aa2dbdc","t":"소진공 해외 온라인 플랫폼 판로지원 · 월요일 공단 전화 문의 (피클 담당)","u":"https://app.notion.com/p/41eaa39a8a3481f39a2fc6309ed0a91c","e":1795393980000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"42aaa39a-8a34-81ba-9481-ca4b22d1e757","p":"423aa39a-8a34-81ae-9a06-f7b300cc6c39","t":"🎓 강의 · 교육 정리 (고비즈 · 실무)","u":"https://app.notion.com/p/42aaa39a8a3481ba9481ca4b22d1e757","e":1796223480000,"k":"p","i":"🎓","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"42aaa39a-8a34-813b-b067-de720a7b8d3c","p":"42aaa39a-8a34-81ba-9481-ca4b22d1e757","t":"[클로드 · 2026-12-02] 고비즈 온라인수출 특화교육 9·10회차 — AI 마케팅·매체 선정 · 해외 세일즈 실무 (원본 PDF · 요약)","u":"https://app.notion.com/p/2026-12-02-9-10-AI-PDF-42aaa39a8a34813bb067de720a7b8d3c","e":1796225280000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"42aaa39a-8a34-81f9-b4f9-fe58b8420194","p":"42aaa39a-8a34-81ba-9481-ca4b22d1e757","t":"[클로드 · 2026-12-02] 고비즈 온라인수출 특화교육 11회차 — 수출 대상국 인증·규제 · HS · FTA · 환급 (원본 PDF · 요약)","u":"https://app.notion.com/p/2026-12-02-11-HS-FTA-PDF-42aaa39a8a3481f9b4f9fe58b8420194","e":1796225280000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"42aaa39a-8a34-8141-9e61-ff63008ef03c","p":"42aaa39a-8a34-81ba-9481-ca4b22d1e757","t":"[클로드 · 2026-12-02] 고비즈 온라인수출 특화교육 8회차 — 쇼핑몰 연동 광고 · 상세페이지 전략 (원본 PDF · 요약)","u":"https://app.notion.com/p/2026-12-02-8-PDF-42aaa39a8a3481419e61ff63008ef03c","e":1796225220000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"42aaa39a-8a34-8124-9df0-fee4f5039236","p":"42aaa39a-8a34-81ba-9481-ca4b22d1e757","t":"[클로드 · 2026-12-02] 고비즈 온라인수출 특화교육 5회차 — 패션·라이프스타일 수출 브랜딩 (원본 PDF · 요약)","u":"https://app.notion.com/p/2026-12-02-5-PDF-42aaa39a8a3481249df0fee4f5039236","e":1796225220000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"42aaa39a-8a34-81dd-aca1-d486932d92ed","p":"42aaa39a-8a34-81ba-9481-ca4b22d1e757","t":"[클로드 · 2026-12-02] 고비즈 온라인수출 특화교육 3·4회차 — 가격·포지셔닝 · 경쟁상품 분석 (원본 PDF · 요약)","u":"https://app.notion.com/p/2026-12-02-3-4-PDF-42aaa39a8a3481ddaca1d486932d92ed","e":1796225220000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"42aaa39a-8a34-8150-bdfe-f34279ca0c48","p":"42aaa39a-8a34-81ba-9481-ca4b22d1e757","t":"[클로드 · 2026-12-02] 고비즈 온라인수출 특화교육 1·2회차 — 온라인수출 구조 · 자사 시장·상품 분석 (원본 PDF · 요약)","u":"https://app.notion.com/p/2026-12-02-1-2-PDF-42aaa39a8a348150bdfef34279ca0c48","e":1796225220000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"42aaa39a-8a34-816e-94f2-e647b8b1a9d9","p":"42aaa39a-8a34-81ba-9481-ca4b22d1e757","t":"[피클 · 2026-12-02] 고비즈 12차 강의 — 해외플랫폼·세무 (클로바노트 전체 교정본)","u":"https://app.notion.com/p/2026-12-02-12-42aaa39a8a34816e94f2e647b8b1a9d9","e":1796208960000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"42aaa39a-8a34-819d-b59a-e5d62b1c0dcd","p":"42aaa39a-8a34-81ba-9481-ca4b22d1e757","t":"[피클 · 2026-12-02] 고비즈 12차 강의 — 해외플랫폼·세무 (요약 · 핵심 스크립트)","u":"https://app.notion.com/p/2026-12-02-12-42aaa39a8a34819db59ae5d62b1c0dcd","e":1796208960000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"42aaa39a-8a34-81a2-b2eb-f75d05cdcc82","p":"423aa39a-8a34-81ae-9a06-f7b300cc6c39","t":"🌐 코쿠(COCU) 글로벌 홈페이지 (cocuofficial.com) 개선 · 관리","u":"https://app.notion.com/p/COCU-cocuofficial-com-42aaa39a8a3481a2b2ebf75d05cdcc82","e":1796215320000,"k":"p","i":"🌐","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"42aaa39a-8a34-811f-b6a9-cd36f2812438","p":"423aa39a-8a34-81ae-9a06-f7b300cc6c39","t":"📄 코쿠(COCU) 브랜드 소개서 2023~2026 최신화 자료 (클로드 작업방)","u":"https://app.notion.com/p/COCU-2023-2026-42aaa39a8a34811fb6a9cd36f2812438","e":1796213460000,"k":"p","i":"📄","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"41daa39a-8a34-81b0-83f8-c3678c17a503","p":"423aa39a-8a34-81ae-9a06-f7b300cc6c39","t":"📦 코쿠 미국 패키지 프로젝트","u":"https://app.notion.com/p/41daa39a8a3481b083f8c3678c17a503","e":1796196840000,"k":"p","i":"📦","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"42aaa39a-8a34-81cf-ba81-dfec7935c7b1","p":"41daa39a-8a34-81b0-83f8-c3678c17a503","t":"[클로드 · 2026-12-02] 프리트리 2차 시안 피드백 최종본 (전달용)","u":"https://app.notion.com/p/2026-12-02-2-42aaa39a8a3481cfba81dfec7935c7b1","e":1796196840000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"423aa39a-8a34-8154-872f-eefbec976b59","p":"41daa39a-8a34-81b0-83f8-c3678c17a503","t":"[피클 · 2026-11-25] 프리트리 회신 및 답변서 정리 (클로드 검토용)","u":"https://app.notion.com/p/2026-11-25-423aa39a8a348154872feefbec976b59","e":1795615560000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"421aa39a-8a34-81eb-b59b-e586040886fc","p":"41daa39a-8a34-81b0-83f8-c3678c17a503","t":"[클로드 · 2026-11-23] 프리트리 과업지시서·메일 최종본 (자비스 체크 요청)","u":"https://app.notion.com/p/2026-11-23-421aa39a8a3481ebb59be586040886fc","e":1795426140000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"421aa39a-8a34-81b5-942b-fa6248891252","p":"41daa39a-8a34-81b0-83f8-c3678c17a503","t":"[피클 · 2026-11-23] 프리트리 과업지시서·메일 초안 (클로드 협업용)","u":"https://app.notion.com/p/2026-11-23-421aa39a8a3481b5942bfa6248891252","e":1795425240000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"41daa39a-8a34-81fc-b22c-d9aeb8b517e8","p":"41daa39a-8a34-81b0-83f8-c3678c17a503","t":"[클로드 · 2026-11-19] 프리트리 과업지시서 최종본 + 작성 배경 정리 (피클용)","u":"https://app.notion.com/p/2026-11-19-41daa39a8a3481fcb22cd9aeb8b517e8","e":1795073880000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"41daa39a-8a34-8168-b72a-cd785c6898c4","p":"41daa39a-8a34-81b0-83f8-c3678c17a503","t":"[클로드 · 2026-11-19] 코쿠 미국 패키지 프로젝트 전체 상황 종합 브리핑 (피클용)","u":"https://app.notion.com/p/2026-11-19-41daa39a8a348168b72acd785c6898c4","e":1795066020000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"41daa39a-8a34-8190-a1d3-dfac25616cd6","p":"41daa39a-8a34-81b0-83f8-c3678c17a503","t":"[클로드 · 2026-11-19] 프리트리 전달용 패키지 디자인 수정 요청서 (초안)","u":"https://app.notion.com/p/2026-11-19-41daa39a8a348190a1d3dfac25616cd6","e":1795059540000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"41daa39a-8a34-8117-8058-efe928a8f8cd","p":"41daa39a-8a34-81b0-83f8-c3678c17a503","t":"[클로드 · 2026-11-19] 코쿠 패키지 디자인 선호·시안 피드백 종합 (피클 학습용)","u":"https://app.notion.com/p/2026-11-19-41daa39a8a3481178058efe928a8f8cd","e":1795057380000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"41eaa39a-8a34-81d6-8949-d3153631a6c7","p":"423aa39a-8a34-81ae-9a06-f7b300cc6c39","t":"특허 · 상표 (지식재산권 · 사랑특허)","u":"https://app.notion.com/p/41eaa39a8a3481d68949d3153631a6c7","e":1796129760000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"429aa39a-8a34-8126-9b86-e700ef5cde4d","p":"41eaa39a-8a34-81d6-8949-d3153631a6c7","t":"🇺🇸 미국 특허(POA-1167-us) 총집합 (비용 서류 제외)","u":"https://app.notion.com/p/POA-1167-us-429aa39a8a3481269b86e700ef5cde4d","e":1796129760000,"k":"p","i":"🇺🇸","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"41eaa39a-8a34-811c-a2be-faaca2614227","p":"41eaa39a-8a34-81d6-8949-d3153631a6c7","t":"국내 (특허 · 상표 · 분쟁)","u":"https://app.notion.com/p/41eaa39a8a34811ca2befaaca2614227","e":1796087640000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"41eaa39a-8a34-8169-b5e3-e4b28bfc31de","p":"41eaa39a-8a34-81d6-8949-d3153631a6c7","t":"해외 (특허 · 상표 · 분쟁 · 모니터링)","u":"https://app.notion.com/p/41eaa39a8a348169b5e3e4b28bfc31de","e":1795588500000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"428aa39a-8a34-81f7-bf07-e8f890bf01e3","p":"423aa39a-8a34-81ae-9a06-f7b300cc6c39","t":"🔬 코쿠(COCU) 2027년 R&D 프로젝트","u":"https://app.notion.com/p/COCU-2027-R-D-428aa39a8a3481f7bf07e8f890bf01e3","e":1796028480000,"k":"p","i":"🔬","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"428aa39a-8a34-81d0-bc1d-ff669cc2cebb","p":"428aa39a-8a34-81f7-bf07-e8f890bf01e3","t":"[피클 · 2026-11-30] 2027 R&D 단계 개편 해부 & 창업 6년 차 필수 정부지원 총정리","u":"https://app.notion.com/p/2026-11-30-2027-R-D-6-428aa39a8a3481d0bc1dff669cc2cebb","e":1796029140000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"428aa39a-8a34-81f0-967c-cbabfb9f7faa","p":"428aa39a-8a34-81f7-bf07-e8f890bf01e3","t":"[GPT · 2026-11-30] 2027년 6년 차 정부지원사업 누락 보완 의견","u":"https://app.notion.com/p/GPT-2026-11-30-2027-6-428aa39a8a3481f0967ccbabfb9f7faa","e":1796028480000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"428aa39a-8a34-817e-b7cd-e2f8707e9ba3","p":"428aa39a-8a34-81f7-bf07-e8f890bf01e3","t":"[피클 · 2026-11-30] 키프리스 항균 원단 등록특허 공보 분석 (임상·R&D 연계)","u":"https://app.notion.com/p/2026-11-30-R-D-428aa39a8a34817eb7cde2f8707e9ba3","e":1796028420000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"428aa39a-8a34-81f6-a8a1-cf0a3de1b4e4","p":"428aa39a-8a34-81f7-bf07-e8f890bf01e3","t":"[GPT · 2026-11-30] 디딤돌 R&D 승산 냉정 평가 (비로그인 GPT, 2차 재평가)","u":"https://app.notion.com/p/GPT-2026-11-30-R-D-GPT-2-428aa39a8a3481f6a8a1cf0a3de1b4e4","e":1796028420000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"428aa39a-8a34-81b8-b6f6-ce528f062aae","p":"428aa39a-8a34-81f7-bf07-e8f890bf01e3","t":"[피클 · 2026-11-30] 여성기업 디딤돌 3년 분석 & 속옷 항균 임상 적합성","u":"https://app.notion.com/p/2026-11-30-3-428aa39a8a3481b8b6f6ce528f062aae","e":1796027520000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"428aa39a-8a34-8155-9d69-c6af6817d3c7","p":"428aa39a-8a34-81f7-bf07-e8f890bf01e3","t":"[피클 · 2026-11-30] 2024·2025 섬유·제품개발 R&D 지원사업 전체 비교","u":"https://app.notion.com/p/2026-11-30-2024-2025-R-D-428aa39a8a3481559d69c6af6817d3c7","e":1796027460000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"425aa39a-8a34-8135-8271-fbea9dffad8f","p":"423aa39a-8a34-81ae-9a06-f7b300cc6c39","t":"🛒 아마존(US) 운영 · 강의","u":"https://app.notion.com/p/US-425aa39a8a3481358271fbea9dffad8f","e":1796023980000,"k":"p","i":"🛒","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"428aa39a-8a34-81a5-a7cc-de537ffc1b78","p":"425aa39a-8a34-8135-8271-fbea9dffad8f","t":"[피클 · 2026-11-30] 아마존 플랫폼 시딩 타임라인 및 콘텐츠 질문지 (김연재 담당자)","u":"https://app.notion.com/p/2026-11-30-428aa39a8a3481a5a7ccde537ffc1b78","e":1796024460000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"425aa39a-8a34-816f-bf7f-f933a4abe8a0","p":"425aa39a-8a34-8135-8271-fbea9dffad8f","t":"[클로드 · 2026-11-27] A10 알고리즘 쉬운 설명 + 강의 핵심 5가지","u":"https://app.notion.com/p/2026-11-27-A10-5-425aa39a8a34816fbf7ff933a4abe8a0","e":1795772400000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"425aa39a-8a34-81ed-806e-f44e084532a8","p":"425aa39a-8a34-8135-8271-fbea9dffad8f","t":"[클로드 · 2026-11-27] 아마존 강의 검토 요약 — 코쿠 적용 전략 · 액션 아이템","u":"https://app.notion.com/p/2026-11-27-425aa39a8a3481ed806ef44e084532a8","e":1795771800000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"425aa39a-8a34-8180-aa51-f27e0fb45d48","p":"425aa39a-8a34-8135-8271-fbea9dffad8f","t":"[피클 · 2026-11-27] 아마존 셀링·광고 실전 강의 (클로바노트 교정본)","u":"https://app.notion.com/p/2026-11-27-425aa39a8a348180aa51f27e0fb45d48","e":1795771440000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"420aa39a-8a34-81dc-9a8f-e348f88fddf1","p":"423aa39a-8a34-81ae-9a06-f7b300cc6c39","t":"코쿠 기존 정보","u":"https://app.notion.com/p/420aa39a8a3481dc9a8fe348f88fddf1","e":1795992540000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"420aa39a-8a34-81a7-8153-c28a79eb5c37","p":"420aa39a-8a34-81dc-9a8f-e348f88fddf1","t":"코쿠 원단 혼용률","u":"https://app.notion.com/p/420aa39a8a3481a78153c28a79eb5c37","e":1796194560000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"420aa39a-8a34-8195-9fc7-f0fcccc56723","p":"420aa39a-8a34-81dc-9a8f-e348f88fddf1","t":"코쿠 지식재산권 모음 (26.11.22)","u":"https://app.notion.com/p/26-11-22-420aa39a8a3481959fc7f0fcccc56723","e":1795332540000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"420aa39a-8a34-811e-927d-db1b97aae187","p":"420aa39a-8a34-81dc-9a8f-e348f88fddf1","t":"미국","u":"https://app.notion.com/p/420aa39a8a34811e927ddb1b97aae187","e":1795326540000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"424aa39a-8a34-811e-bf7a-e71ef73ee272","p":"423aa39a-8a34-81ae-9a06-f7b300cc6c39","t":"📋 2026 시흥창업센터 결과보고서 · 클로드 작업방","u":"https://app.notion.com/p/2026-424aa39a8a34811ebf7ae71ef73ee272","e":1795767660000,"k":"p","i":"📋","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"424aa39a-8a34-8119-b9ac-e66a9425ebd8","p":"424aa39a-8a34-811e-bf7a-e71ef73ee272","t":"[클로드 · 2026-11-26] 결과보고서 A·B·C — 문구 · 쟁점 권고안 · .hwp 수정 지시서","u":"https://app.notion.com/p/2026-11-26-A-B-C-hwp-424aa39a8a348119b9ace66a9425ebd8","e":1795696020000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"41caa39a-8a34-8161-8df5-d15adc0ee09c","p":"423aa39a-8a34-81ae-9a06-f7b300cc6c39","t":"⚖️ 미국 특허(POA-1167-us) 2차 보정안 검토 · 클로드 논의방","u":"https://app.notion.com/p/POA-1167-us-2-41caa39a8a3481618df5d15adc0ee09c","e":1795588440000,"k":"p","i":"⚖️","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"423aa39a-8a34-813b-9d27-dbfabdf58fdf","p":"41caa39a-8a34-8161-8df5-d15adc0ee09c","t":"📄 2026-11-25 사랑특허 3차 초안(DRAFT3) 전문 · 클로드 파이널 검토 요청","u":"https://app.notion.com/p/2026-11-25-3-DRAFT3-423aa39a8a34813b9d27dbfabdf58fdf","e":1795598040000,"k":"p","i":"📄","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"423aa39a-8a34-8166-a594-c7ca9834f41e","p":"423aa39a-8a34-813b-9d27-dbfabdf58fdf","t":"[클로드 · 2026-11-25] 미국 특허 DRAFT3 최종 처리 지시서 (자비스 실행용)","u":"https://app.notion.com/p/2026-11-25-DRAFT3-423aa39a8a348166a594c7ca9834f41e","e":1795615500000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"423aa39a-8a34-8133-804b-f9e8e8fbdf61","p":"423aa39a-8a34-813b-9d27-dbfabdf58fdf","t":"📄 [첨부 3] 660-041_Amendment_OA1R_DRAFT3 — 영문 원문 전문","u":"https://app.notion.com/p/3-660-041_Amendment_OA1R_DRAFT3-423aa39a8a348133804bf9e8e8fbdf61","e":1795598040000,"k":"p","i":"📄","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"41eaa39a-8a34-8154-b16d-c77d422d1915","p":"423aa39a-8a34-81ae-9a06-f7b300cc6c39","t":"물류","u":"https://app.notion.com/p/41eaa39a8a348154b16dc77d422d1915","e":1795244580000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"41faa39a-8a34-81b1-ae8c-e492aa04d581","p":"41eaa39a-8a34-8154-b16d-c77d422d1915","t":"🚚 코쿠 3PL 물류 이전 프로젝트","u":"https://app.notion.com/p/3PL-41faa39a8a3481b1ae8ce492aa04d581","e":1796288700000,"k":"p","i":"🚚","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"41eaa39a-8a34-812d-95bb-db9239bf0c7c","p":"41eaa39a-8a34-8154-b16d-c77d422d1915","t":"국내","u":"https://app.notion.com/p/41eaa39a8a34812d95bbdb9239bf0c7c","e":1795244580000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"41eaa39a-8a34-81a0-8370-f87f164ffb1d","p":"41eaa39a-8a34-8154-b16d-c77d422d1915","t":"해외","u":"https://app.notion.com/p/41eaa39a8a3481a08370f87f164ffb1d","e":1795190640000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"41eaa39a-8a34-81f1-abf7-e4b22a02d3b1","p":"423aa39a-8a34-81ae-9a06-f7b300cc6c39","t":"제작","u":"https://app.notion.com/p/41eaa39a8a3481f1abf7e4b22a02d3b1","e":1795190640000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"41eaa39a-8a34-8107-8b33-f5769fd12546","p":"41eaa39a-8a34-81f1-abf7-e4b22a02d3b1","t":"원단","u":"https://app.notion.com/p/41eaa39a8a3481078b33f5769fd12546","e":1796351820000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"42caa39a-8a34-8157-abbe-d69e93a9d5e8","p":"41eaa39a-8a34-8107-8b33-f5769fd12546","t":"[피클 · 2026-12-04] 원단·심리스 공장 4곳 문의 메일 초안 — 클로드 검토 요청 (미발송)","u":"https://app.notion.com/p/2026-12-04-4-42caa39a8a348157abbed69e93a9d5e8","e":1796351760000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"429aa39a-8a34-81ee-bf17-c30eb7796294","p":"41eaa39a-8a34-8107-8b33-f5769fd12546","t":"[클로드 · 2026-12-01] 국내 생산 공장 재세팅 — 원단·봉제 공장 찾기 · 문의처 · 메일 초안","u":"https://app.notion.com/p/2026-12-01-429aa39a8a3481eebf17c30eb7796294","e":1796351760000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"429aa39a-8a34-8114-8951-d9b218f57400","p":"41eaa39a-8a34-8107-8b33-f5769fd12546","t":"[클로드 · 2026-12-01] 원단 종류 쉽게 이해하기 — 직조·우븐·편직·다이마루 차이와 특허 문구 문제","u":"https://app.notion.com/p/2026-12-01-429aa39a8a3481148951d9b218f57400","e":1796127300000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"41eaa39a-8a34-814d-870c-ca88df225ad8","p":"41eaa39a-8a34-81f1-abf7-e4b22a02d3b1","t":"제품","u":"https://app.notion.com/p/41eaa39a8a34814d870cca88df225ad8","e":1796196840000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"41baa39a-8a34-81ec-815e-e5b8b49d7a9c","p":"423aa39a-8a34-81ae-9a06-f7b300cc6c39","t":"💬 굿먼데이 콘텐츠 사전 질문지 논의방 (피클1 · 피클2 · 클로드)","u":"https://app.notion.com/p/1-2-41baa39a8a3481ec815ee5b8b49d7a9c","e":1794911400000,"k":"p","i":"💬","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"41baa39a-8a34-819f-9ffa-e2d2d83ac68b","p":"41baa39a-8a34-8194-8ac4-fba00bbc0494","t":"📝 초안 & 산출물 보관함","u":"https://app.notion.com/p/41baa39a8a34819f9ffae2d2d83ac68b","e":1796016540000,"k":"p","i":"📝","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"428aa39a-8a34-8141-80f3-d6d4d5f7ac0b","p":"41baa39a-8a34-819f-9ffa-e2d2d83ac68b","t":"[피클 · 2026-11-30] 멕시코시티 한 달 항공권 최적화 결과 및 교차검증 요청 (GPT 논의용)","u":"https://app.notion.com/p/2026-11-30-GPT-428aa39a8a34814180f3d6d4d5f7ac0b","e":1796025120000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"426aa39a-8a34-8144-b769-cae9caf352d1","p":"41baa39a-8a34-819f-9ffa-e2d2d83ac68b","t":"[피클 · 2026-11-28] 서울고법 메타 항소심(2026나202686) 기일변경신청서 초안 (클로드 검토용)","u":"https://app.notion.com/p/2026-11-28-2026-202686-426aa39a8a348144b769cae9caf352d1","e":1795846080000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"41eaa39a-8a34-811c-b5f0-c1a2d38b7fda","p":"41baa39a-8a34-819f-9ffa-e2d2d83ac68b","t":"[클로드 · 2026-11-21] 코쿠 커스텀 스킬 초안 4종 (SKILL.md)","u":"https://app.notion.com/p/2026-11-21-4-SKILL-md-41eaa39a8a34811cb5f0c1a2d38b7fda","e":1795206540000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"41eaa39a-8a34-8162-be2e-d7a7a7442d19","p":"41eaa39a-8a34-811c-b5f0-c1a2d38b7fda","t":"cocu-detail-page","u":"https://app.notion.com/p/cocu-detail-page-41eaa39a8a348162be2ed7a7a7442d19","e":1795206600000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"41eaa39a-8a34-81a9-a23a-d4d36c788726","p":"41eaa39a-8a34-811c-b5f0-c1a2d38b7fda","t":"cocu-cs-reply","u":"https://app.notion.com/p/cocu-cs-reply-41eaa39a8a3481a9a23ad4d36c788726","e":1795206600000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"41eaa39a-8a34-8143-a01a-c91deb2bfa8d","p":"41eaa39a-8a34-811c-b5f0-c1a2d38b7fda","t":"cocu-brand-kit","u":"https://app.notion.com/p/cocu-brand-kit-41eaa39a8a348143a01ac91deb2bfa8d","e":1795206600000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"41eaa39a-8a34-8146-8dd4-c6d392779e49","p":"41eaa39a-8a34-811c-b5f0-c1a2d38b7fda","t":"cocu-amazon-seeding","u":"https://app.notion.com/p/cocu-amazon-seeding-41eaa39a8a3481468dd4c6d392779e49","e":1795206600000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"41caa39a-8a34-81f0-865f-c52882d789b0","p":"41baa39a-8a34-819f-9ffa-e2d2d83ac68b","t":"[클로드 · 2026-11-18] 사랑특허 송부용 최종 검토 의견 (국문·영문) — US 19/324,587","u":"https://app.notion.com/p/2026-11-18-US-19-324-587-41caa39a8a3481f0865fc52882d789b0","e":1795012620000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"41baa39a-8a34-8151-869f-ea1fc43bf184","p":"41baa39a-8a34-8194-8ac4-fba00bbc0494","t":"📅 운영 일지 & 완료 기록","u":"https://app.notion.com/p/41baa39a8a348151869fea1fc43bf184","e":1795841760000,"k":"p","i":"📅","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"429aa39a-8a34-814c-80b3-d74e6766cd01","p":"41baa39a-8a34-8151-869f-ea1fc43bf184","t":"2026-12-01 업무 일지 (클로드 대화 기준)","u":"https://app.notion.com/p/2026-12-01-429aa39a8a34814c80b3d74e6766cd01","e":1796134080000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"426aa39a-8a34-81cb-ace2-c1451b62f2f0","p":"41baa39a-8a34-8151-869f-ea1fc43bf184","t":"📝 2026-11-14 ~ 11-28 업무 일지 (구글 캘린더 반영본)","u":"https://app.notion.com/p/2026-11-14-11-28-426aa39a8a3481cbace2c1451b62f2f0","e":1795841760000,"k":"p","i":"📝","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"423aa39a-8a34-8151-88c5-f15b47a5820b","p":"41baa39a-8a34-8194-8ac4-fba00bbc0494","t":"K 뷰티 플랫폼 - 홍콩","u":"https://app.notion.com/p/K-423aa39a8a34815188c5f15b47a5820b","e":1795614780000,"k":"p","i":"","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"41faa39a-8a34-813e-9063-d497c5a74c4a","p":"41baa39a-8a34-8194-8ac4-fba00bbc0494","t":"🧰 앤트로픽 공식 직무별 플러그인 (코쿠 적용 정리)","u":"https://app.notion.com/p/41faa39a8a34813e9063d497c5a74c4a","e":1795265040000,"k":"p","i":"🧰","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"41eaa39a-8a34-81f5-a708-e67e716b9e14","p":"41baa39a-8a34-8194-8ac4-fba00bbc0494","t":"🧩 클로드 업무 자동화 스킬 7가지 세팅 요청 (Claude용)","u":"https://app.notion.com/p/7-Claude-41eaa39a8a3481f5a708e67e716b9e14","e":1795265040000,"k":"p","i":"🧩","h":"41baa39a-8a34-8194-8ac4-fba00bbc0494","c":"c1"},{"id":"41eaa39a-8a34-81ba-9cdd-c02b0348220b","p":"3b1a9a44-9847-4a31-b49f-c50f2e57aa96","t":"법정 대응","u":"https://app.notion.com/p/41eaa39a8a3481ba9cddc02b0348220b","e":1796274120000,"k":"p","i":"","h":"41eaa39a-8a34-81ba-9cdd-c02b0348220b","c":"c2"},{"id":"41eaa39a-8a34-8157-a10a-c8d0fefde027","p":"41eaa39a-8a34-81ba-9cdd-c02b0348220b","t":"국내","u":"https://app.notion.com/p/41eaa39a8a348157a10ac8d0fefde027","e":1796274180000,"k":"p","i":"","h":"41eaa39a-8a34-81ba-9cdd-c02b0348220b","c":"c2"},{"id":"41eaa39a-8a34-813b-883e-c5386e2b8d62","p":"41eaa39a-8a34-81ba-9cdd-c02b0348220b","t":"해외","u":"https://app.notion.com/p/41eaa39a8a34813b883ec5386e2b8d62","e":1796274120000,"k":"p","i":"","h":"41eaa39a-8a34-81ba-9cdd-c02b0348220b","c":"c2"},{"id":"41eaa39a-8a34-81b0-aacb-f861fcd2c7bf","p":"41eaa39a-8a34-813b-883e-c5386e2b8d62","t":"캐나다 — 트래비스 사건 법률 대응 (2024~)","u":"https://app.notion.com/p/2024-41eaa39a8a3481b0aacbf861fcd2c7bf","e":1796274180000,"k":"p","i":"","h":"41eaa39a-8a34-81ba-9cdd-c02b0348220b","c":"c2"},{"id":"41eaa39a-8a34-81bd-ad49-ec45662852f2","p":"41eaa39a-8a34-81b0-aacb-f861fcd2c7bf","t":"2차 진술 · 문소영 경관 진술 (2025-08-28, 노스밴쿠버 RCMP) — 전문 정리본","u":"https://app.notion.com/p/2-2025-08-28-RCMP-41eaa39a8a3481bdad49ec45662852f2","e":1795206720000,"k":"p","i":"","h":"41eaa39a-8a34-81ba-9cdd-c02b0348220b","c":"c2"},{"id":"41eaa39a-8a34-814f-90fc-f1831d915f90","p":"41eaa39a-8a34-81b0-aacb-f861fcd2c7bf","t":"1차 진술 · 최초 진술 (2025-08-01, 덴튼 경관) — 전문 정리본","u":"https://app.notion.com/p/1-2025-08-01-41eaa39a8a34814f90fcf1831d915f90","e":1795206720000,"k":"p","i":"","h":"41eaa39a-8a34-81ba-9cdd-c02b0348220b","c":"c2"},{"id":"423aa39a-8a34-81fb-b889-ca30ebe1ada5","p":"3b1a9a44-9847-4a31-b49f-c50f2e57aa96","t":"👤 정유정 개인 — 기록·금융 (클로드 공유)","u":"https://app.notion.com/p/423aa39a8a3481fbb889ca30ebe1ada5","e":1796273520000,"k":"p","i":"👤","h":"423aa39a-8a34-81fb-b889-ca30ebe1ada5","c":"c3"},{"id":"429aa39a-8a34-81bc-b253-e007912845c9","p":"423aa39a-8a34-81fb-b889-ca30ebe1ada5","t":"📚 자기계발","u":"https://app.notion.com/p/429aa39a8a3481bcb253e007912845c9","e":1796417760000,"k":"p","i":"📚","h":"423aa39a-8a34-81fb-b889-ca30ebe1ada5","c":"c3"},{"id":"42caa39a-8a34-81cb-96de-deda09c8bd4a","p":"429aa39a-8a34-81bc-b253-e007912845c9","t":"🤖 아마존 첫 오픈웨이트 모델 '에르고(Ergo)' 1.1조 · 코딩 에이전트용 (@jamdeunsai.kr)","u":"https://app.notion.com/p/Ergo-1-1-jamdeunsai-kr-42caa39a8a3481cb96dededa09c8bd4a","e":1796417760000,"k":"p","i":"🤖","h":"423aa39a-8a34-81fb-b889-ca30ebe1ada5","c":"c3"},{"id":"42caa39a-8a34-81a8-82d9-ead915364001","p":"429aa39a-8a34-81bc-b253-e007912845c9","t":"🎓 헬싱키대 'Elements of AI' 무료 강의 · 26개 언어·200만 명 (@sci_cut)","u":"https://app.notion.com/p/Elements-of-AI-26-200-sci_cut-42caa39a8a3481a882d9ead915364001","e":1796417760000,"k":"p","i":"🎓","h":"423aa39a-8a34-81fb-b889-ca30ebe1ada5","c":"c3"},{"id":"42caa39a-8a34-8179-8185-dca21b98da23","p":"429aa39a-8a34-81bc-b253-e007912845c9","t":"🎓 하버드·MIT·스탠퍼드 AI 강의 무료 정리 · 48분 특강+한국어 시청법 (@daily_takealook2)","u":"https://app.notion.com/p/MIT-AI-48-daily_takealook2-42caa39a8a3481798185dca21b98da23","e":1796417760000,"k":"p","i":"🎓","h":"423aa39a-8a34-81fb-b889-ca30ebe1ada5","c":"c3"},{"id":"42baa39a-8a34-811e-91d5-fd2849804926","p":"429aa39a-8a34-81bc-b253-e007912845c9","t":"🎓 스탠퍼드·하버드·MIT 무료 AI 강의 5개 · 수료증 팩트체크 (@dailyprompter)","u":"https://app.notion.com/p/MIT-AI-5-dailyprompter-42baa39a8a34811e91d5fd2849804926","e":1796267280000,"k":"p","i":"🎓","h":"423aa39a-8a34-81fb-b889-ca30ebe1ada5","c":"c3"},{"id":"42baa39a-8a34-818b-9941-ee49c524662b","p":"429aa39a-8a34-81bc-b253-e007912845c9","t":"🧠 Meta Muse 국내 상륙 · 초대코드 10억 토큰 (@hun8.31)","u":"https://app.notion.com/p/Meta-Muse-10-hun8-31-42baa39a8a34818b9941ee49c524662b","e":1796267220000,"k":"p","i":"🧠","h":"423aa39a-8a34-81fb-b889-ca30ebe1ada5","c":"c3"},{"id":"42baa39a-8a34-81a7-b177-c2c2eb68c373","p":"429aa39a-8a34-81bc-b253-e007912845c9","t":"🤖 14개 AI를 한 방에 모으는 '옥상' · 멀티 에이전트 방 (@midamfactoryy)","u":"https://app.notion.com/p/14-AI-midamfactoryy-42baa39a8a3481a7b177c2c2eb68c373","e":1796267220000,"k":"p","i":"🤖","h":"423aa39a-8a34-81fb-b889-ca30ebe1ada5","c":"c3"},{"id":"42baa39a-8a34-817c-bfe5-d079d411e21d","p":"429aa39a-8a34-81bc-b253-e007912845c9","t":"🎁 피클AI 실전 자동화 가이드 (115p·61프롬프트) · 스레드 배포 자료 (@yourdemian)","u":"https://app.notion.com/p/AI-115p-61-yourdemian-42baa39a8a34817cbfe5d079d411e21d","e":1796267220000,"k":"p","i":"🎁","h":"423aa39a-8a34-81fb-b889-ca30ebe1ada5","c":"c3"},{"id":"429aa39a-8a34-816a-bed9-ff87a34b114d","p":"429aa39a-8a34-81bc-b253-e007912845c9","t":"🩺 건강 메모 · '20대 폐암 4기' 보도 팩트체크와 건강검진의 한계","u":"https://app.notion.com/p/20-4-429aa39a8a34816abed9ff87a34b114d","e":1796132100000,"k":"p","i":"🩺","h":"423aa39a-8a34-81fb-b889-ca30ebe1ada5","c":"c3"},{"id":"429aa39a-8a34-8177-8223-cb721cf1effe","p":"429aa39a-8a34-81bc-b253-e007912845c9","t":"🏛️ 소상공인 AI 도우미 (중기부) · 정부지원사업·상권 대화형 조회","u":"https://app.notion.com/p/AI-429aa39a8a3481778223cb721cf1effe","e":1796132100000,"k":"p","i":"🏛️","h":"423aa39a-8a34-81fb-b889-ca30ebe1ada5","c":"c3"},{"id":"429aa39a-8a34-8169-89d3-e98493b956a7","p":"429aa39a-8a34-81bc-b253-e007912845c9","t":"🗣️ Nuance Labs (Emma / Nora) · 실시간 AI 영상통화 영어회화","u":"https://app.notion.com/p/Nuance-Labs-Emma-Nora-AI-429aa39a8a34816989d3e98493b956a7","e":1796121060000,"k":"p","i":"🗣️","h":"423aa39a-8a34-81fb-b889-ca30ebe1ada5","c":"c3"},{"id":"42baa39a-8a34-818f-b317-cd0640d290ba","p":"423aa39a-8a34-81fb-b889-ca30ebe1ada5","t":"⚖️ 법적 대응","u":"https://app.notion.com/p/42baa39a8a34818fb317cd0640d290ba","e":1796368500000,"k":"p","i":"⚖️","h":"423aa39a-8a34-81fb-b889-ca30ebe1ada5","c":"c3"},{"id":"42baa39a-8a34-816a-bd00-fb2e376e00b1","p":"42baa39a-8a34-818f-b317-cd0640d290ba","t":"[🇰🇷 국내] 메타 항소심 (2026나202686) · 언론 제보","u":"https://app.notion.com/p/2026-202686-42baa39a8a34816abd00fb2e376e00b1","e":1796369460000,"k":"p","i":"","h":"423aa39a-8a34-81fb-b889-ca30ebe1ada5","c":"c3"},{"id":"42baa39a-8a34-81c8-a3fe-c6c418a43c5d","p":"42baa39a-8a34-818f-b317-cd0640d290ba","t":"[🌍 해외] 캐나다 CRCC · RCMP 사건 (2026-2392)","u":"https://app.notion.com/p/CRCC-RCMP-2026-2392-42baa39a8a3481c8a3fec6c418a43c5d","e":1796274180000,"k":"p","i":"","h":"423aa39a-8a34-81fb-b889-ca30ebe1ada5","c":"c3"},{"id":"42baa39a-8a34-8155-8461-c4345d206885","p":"42baa39a-8a34-81c8-a3fe-c6c418a43c5d","t":"📜 사건 상세 기록 (2024~2026) — 구 캐나다 사건 페이지 통합본","u":"https://app.notion.com/p/2024-2026-42baa39a8a3481558461c4345d206885","e":1796274180000,"k":"p","i":"📜","h":"423aa39a-8a34-81fb-b889-ca30ebe1ada5","c":"c3"},{"id":"42baa39a-8a34-8157-9ecb-cce078a2b16d","p":"42baa39a-8a34-81c8-a3fe-c6c418a43c5d","t":"🎙 2차 진술 · 문소영 경관 진술 (2025-08-28, 노스밴쿠버 RCMP) — 전문 정리본","u":"https://app.notion.com/p/2-2025-08-28-RCMP-42baa39a8a3481579ecbcce078a2b16d","e":1796274060000,"k":"p","i":"🎙","h":"423aa39a-8a34-81fb-b889-ca30ebe1ada5","c":"c3"},{"id":"42baa39a-8a34-81de-ba63-e909f4a90cd8","p":"42baa39a-8a34-81c8-a3fe-c6c418a43c5d","t":"🎙 1차 진술 · 최초 진술 (2025-08-01, 덴튼 경관) — 전문 정리본","u":"https://app.notion.com/p/1-2025-08-01-42baa39a8a3481deba63e909f4a90cd8","e":1796274000000,"k":"p","i":"🎙","h":"423aa39a-8a34-81fb-b889-ca30ebe1ada5","c":"c3"},{"id":"429aa39a-8a34-81c5-9bbb-eda1a131dfae","p":"423aa39a-8a34-81fb-b889-ca30ebe1ada5","t":"🪪 개인정보 · 여권","u":"https://app.notion.com/p/429aa39a8a3481c59bbbeda1a131dfae","e":1796102760000,"k":"p","i":"🪪","h":"423aa39a-8a34-81fb-b889-ca30ebe1ada5","c":"c3"},{"id":"423aa39a-8a34-81c6-84c2-f3a25370e3e7","p":"423aa39a-8a34-81fb-b889-ca30ebe1ada5","t":"🗂 개인 기록","u":"https://app.notion.com/p/423aa39a8a3481c684c2f3a25370e3e7","e":1795583880000,"k":"p","i":"🗂","h":"423aa39a-8a34-81fb-b889-ca30ebe1ada5","c":"c3"},{"id":"423aa39a-8a34-8143-8b08-d5eb7e703143","p":"423aa39a-8a34-81c6-84c2-f3a25370e3e7","t":"🌍 국내·해외 방문 기록 (2011~2026)","u":"https://app.notion.com/p/2011-2026-423aa39a8a3481438b08d5eb7e703143","e":1796352540000,"k":"p","i":"🌍","h":"423aa39a-8a34-81fb-b889-ca30ebe1ada5","c":"c3"},{"id":"423aa39a-8a34-81d4-82fe-f81745db03e0","p":"423aa39a-8a34-81fb-b889-ca30ebe1ada5","t":"💰 금융","u":"https://app.notion.com/p/423aa39a8a3481d482fef81745db03e0","e":1795583880000,"k":"p","i":"💰","h":"423aa39a-8a34-81fb-b889-ca30ebe1ada5","c":"c3"},{"id":"423aa39a-8a34-8104-aff9-ea32a91aff6b","p":"423aa39a-8a34-81d4-82fe-f81745db03e0","t":"📑 새출발기금·캠코 경위서 (개인 보관용 원본)","u":"https://app.notion.com/p/423aa39a8a348104aff9ea32a91aff6b","e":1795584300000,"k":"p","i":"📑","h":"423aa39a-8a34-81fb-b889-ca30ebe1ada5","c":"c3"},{"id":"423aa39a-8a34-817d-bfde-c7f58f3a9867","p":"423aa39a-8a34-81d4-82fe-f81745db03e0","t":"🔒 새출발기금·캠코 경위서 (기자 전달용 마스킹본)","u":"https://app.notion.com/p/423aa39a8a34817dbfdec7f58f3a9867","e":1795584120000,"k":"p","i":"🔒","h":"423aa39a-8a34-81fb-b889-ca30ebe1ada5","c":"c3"},{"id":"41faa39a-8a34-81be-b181-d9359b53a17c","p":"3b1a9a44-9847-4a31-b49f-c50f2e57aa96","t":"✈️ 해외 일정","u":"https://app.notion.com/p/41faa39a8a3481beb181d9359b53a17c","e":1796121900000,"k":"p","i":"✈️","h":"41faa39a-8a34-81be-b181-d9359b53a17c","c":"c4"},{"id":"41faa39a-8a34-8128-8251-cc0f9f63e47c","p":"3b1a9a44-9847-4a31-b49f-c50f2e57aa96","t":"🗓️ 코쿠(COCU) 오프라인 활동 · 미팅 아카이브 (2020~2026)","u":"https://app.notion.com/p/COCU-2020-2026-41faa39a8a3481288251cc0f9f63e47c","e":1795233000000,"k":"p","i":"🗓️","h":"41faa39a-8a34-8128-8251-cc0f9f63e47c","c":"c5"},{"id":"41faa39a-8a34-812a-81ba-fd7df6c2c625","p":"41faa39a-8a34-8128-8251-cc0f9f63e47c","t":"2026년 · 코쿠 활동 기록 (890건 / 1~11월)","u":"https://app.notion.com/p/2026-890-1-11-41faa39a8a34812a81bafd7df6c2c625","e":1795233000000,"k":"p","i":"","h":"41faa39a-8a34-8128-8251-cc0f9f63e47c","c":"c5"},{"id":"41faa39a-8a34-815b-9aa1-fb70f087d900","p":"41faa39a-8a34-8128-8251-cc0f9f63e47c","t":"2025년 · 코쿠 활동 기록 (771건)","u":"https://app.notion.com/p/2025-771-41faa39a8a34815b9aa1fb70f087d900","e":1795233000000,"k":"p","i":"","h":"41faa39a-8a34-8128-8251-cc0f9f63e47c","c":"c5"},{"id":"41faa39a-8a34-810d-b320-e25f56a93061","p":"41faa39a-8a34-8128-8251-cc0f9f63e47c","t":"2024년 · 코쿠 활동 기록 (890건)","u":"https://app.notion.com/p/2024-890-41faa39a8a34810db320e25f56a93061","e":1795233000000,"k":"p","i":"","h":"41faa39a-8a34-8128-8251-cc0f9f63e47c","c":"c5"},{"id":"41faa39a-8a34-810f-9559-ea5aa2211b79","p":"41faa39a-8a34-8128-8251-cc0f9f63e47c","t":"2023년 · 코쿠 활동 기록 (667건)","u":"https://app.notion.com/p/2023-667-41faa39a8a34810f9559ea5aa2211b79","e":1795233000000,"k":"p","i":"","h":"41faa39a-8a34-8128-8251-cc0f9f63e47c","c":"c5"},{"id":"41faa39a-8a34-81c7-bcbb-f78cacddaa3f","p":"41faa39a-8a34-8128-8251-cc0f9f63e47c","t":"2022년 · 코쿠 활동 기록 (451건)","u":"https://app.notion.com/p/2022-451-41faa39a8a3481c7bcbbf78cacddaa3f","e":1795233000000,"k":"p","i":"","h":"41faa39a-8a34-8128-8251-cc0f9f63e47c","c":"c5"},{"id":"41faa39a-8a34-819f-a89d-cf39fb51833f","p":"41faa39a-8a34-8128-8251-cc0f9f63e47c","t":"2021년 · 코쿠 활동 기록 (540건)","u":"https://app.notion.com/p/2021-540-41faa39a8a34819fa89dcf39fb51833f","e":1795233000000,"k":"p","i":"","h":"41faa39a-8a34-8128-8251-cc0f9f63e47c","c":"c5"},{"id":"41faa39a-8a34-81fc-b593-ef7c505c8dbc","p":"41faa39a-8a34-8128-8251-cc0f9f63e47c","t":"2020년 · 코쿠 활동 기록 (575건)","u":"https://app.notion.com/p/2020-575-41faa39a8a3481fcb593ef7c505c8dbc","e":1795233000000,"k":"p","i":"","h":"41faa39a-8a34-8128-8251-cc0f9f63e47c","c":"c5"},{"id":"41eaa39a-8a34-8154-8b17-c97a98c14b49","p":"3b1a9a44-9847-4a31-b49f-c50f2e57aa96","t":"지원사업","u":"https://app.notion.com/p/41eaa39a8a3481548b17c97a98c14b49","e":1795188180000,"k":"p","i":"","h":"41eaa39a-8a34-8154-8b17-c97a98c14b49","c":"c6"},{"id":"234aa39a-8a34-8087-809f-ca02edcfb71a","p":null,"t":"AI 노트 체험하기2025-07-19T03:05:00.000+09:00","u":"https://app.notion.com/p/AI-234aa39a8a348087809fca02edcfb71a","e":1794894480000,"k":"p","i":"","h":"__etc","c":"c7"},{"id":"0e53c08c-bd1d-4956-ac4f-f3c4502463d7","p":null,"t":"모바일에서 시작하기","u":"https://app.notion.com/p/0e53c08cbd1d4956ac4ff3c4502463d7","e":1794639840000,"k":"p","i":"","h":"__etc","c":"c7"},{"id":"212c5a51-86be-4ced-981a-80db171d874e","p":null,"t":"작업 목록","u":"https://app.notion.com/p/39cae22561964d3a84345adcc1996045","e":1794639840000,"k":"d","i":"","h":"__db","c":"c8"},{"id":"42811da7-2a35-469c-9794-0f7836b44031","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"사이트 하나, 두개 도메인 가능한지","u":"https://app.notion.com/p/42811da72a35469c97940f7836b44031","e":1653467760000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"f567c4a3-2029-4d62-a532-584231f25440","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"카페24 영문버전 알아보기","u":"https://app.notion.com/p/24-f567c4a320294d62a532584231f25440","e":1649849640000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"819c3155-41bd-4aad-9db3-ad22f8eaf58b","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"쇼디자인 템플릿 해외 라이센스 문의","u":"https://app.notion.com/p/819c315541bd4aad9db3ad22f8eaf58b","e":1649849640000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"015704a7-d967-47fa-b496-5a5bf9ff7793","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"롯데on 입점신청 및 상품등록","u":"https://app.notion.com/p/on-015704a7d96747fab4965a5bf9ff7793","e":1649315520000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"0c37bad6-0f80-4384-bf30-cc4fc0f85580","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"페북 비즈니스 계정연동하고 결제등록 진행","u":"https://app.notion.com/p/0c37bad60f804384bf30cc4fc0f85580","e":1649310900000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"7ef928a5-c25c-4767-99b8-f5f733b1d28e","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"베트남 계약서 첨삭 내용들 감안하여 최대한 내용을 정리하기. ","u":"https://app.notion.com/p/7ef928a5c25c476799b8f5f733b1d28e","e":1649310840000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"c3be7bc1-21a2-4965-a097-81bf44058592","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"한국에서 LA로 ems 택배 보낼때의 가격, 운송 시간 (배, 항공)","u":"https://app.notion.com/p/LA-ems-c3be7bc121a24965a09781bf44058592","e":1649148480000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"a7390ad4-b3d0-4a5e-bd67-32c89959add1","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"코쿠 플친 프로필 배경사진 채우기 (X)","u":"https://app.notion.com/p/X-a7390ad4b3d04a5ebd6732c89959add1","e":1649148180000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"8b5b044d-b337-4688-8ace-9cc4a58ac72b","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"근태관리기록 및 업무지시현황 작성 (구글드라이브)","u":"https://app.notion.com/p/8b5b044db33746888ace9cc4a58ac72b","e":1649148180000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"28339ce3-880a-4a87-98ef-edf6de7f78ec","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"ftp 뭔지 알아보고 연장 결정하기 > 6개월 결제","u":"https://app.notion.com/p/ftp-6-28339ce3880a4a8798efedf6de7f78ec","e":1649131260000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"329ec109-c315-4faf-85fb-9286ce19542b","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"컨버젼x 발신프로필 등록","u":"https://app.notion.com/p/x-329ec109c3154faf85fb9286ce19542b","e":1649130480000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"ee0a54d9-d1ff-41f1-a84b-c5b62953a7d5","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"에디봇 등 AI 기능 알아보기","u":"https://app.notion.com/p/AI-ee0a54d9d1ff41f1a84bc5b62953a7d5","e":1649128980000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"6d762ae6-b623-473a-a8cf-1c6920e69868","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"나이스 기업정보 등록","u":"https://app.notion.com/p/6d762ae6b623473aa8cf1c6920e69868","e":1648808220000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"bde43bd7-1760-4863-bb36-1b5d9fe0a1b3","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"업체 설명서 러프","u":"https://app.notion.com/p/bde43bd717604863bb361b5d9fe0a1b3","e":1648137480000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"d1ba5cef-d92b-4754-9354-cb9073e1ff2f","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"법카 사용 문자 언니한테 가게하기 (X)","u":"https://app.notion.com/p/X-d1ba5cefd92b47549354cb9073e1ff2f","e":1648137360000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"24d6c645-6a15-450a-9447-be1764096f40","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"김민욱님 드로즈 XXL재생산 후 3개 추가발송","u":"https://app.notion.com/p/XXL-3-24d6c6456a15450a9447be1764096f40","e":1648137360000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"de0f7f26-e2a7-47c4-87ed-02bd5ed9153c","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"교환고객 빠르게 응대","u":"https://app.notion.com/p/de0f7f26e2a747c487ed02bd5ed9153c","e":1647956940000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"6d2ba625-fb86-419e-aa49-c9a6bdd80f9e","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"포켓컴퍼니에 어떤 자료 필요한지 물어보기","u":"https://app.notion.com/p/6d2ba625fb86419eaa49c9a6bdd80f9e","e":1647954240000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"b0155314-d408-4f96-a4ad-fd1571235d5a","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"손빨래 쑥소쿰 다시 연락해보기 (담당자 휴가라서 월요일에 다시 연락하기)","u":"https://app.notion.com/p/b0155314d4084f96a4adfd1571235d5a","e":1647954240000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"5662370f-cc3b-421b-9578-fda6ffb075d0","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"도매꾹에서 줄자 서칭","u":"https://app.notion.com/p/5662370fcc3b421b9578fda6ffb075d0","e":1647532620000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"cb7995e5-a25c-4c12-97ea-96ba49df460f","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"교환/반품된 상품들 입고지시서 작성할 때 [메모란]에 고객 성함 작성하기","u":"https://app.notion.com/p/cb7995e5a25c4c1297ea96ba49df460f","e":1647420420000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"d37a5883-5b37-4e38-a4cc-cbe09343aabc","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"<재고 없을 때 대처법>\n1. 모달일 경우\n고객에게 a) 색상 교체 b) 항균 교체 선택지를 준다\n2. 항균일 경우\n우선은 색상만 다른 제품으로 제공 안내를 드린다.\n만약 색상 다른 항균 제품도 재고가 없을 시에는\n원래 주문한 제품에서 클러치만 모달로 제공하고 적립금을(4000원) 드린다","u":"https://app.notion.com/p/1-a-b-2--d37a58835b374e38a4cccbe09343aabc","e":1647419940000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"3918e9ec-5232-48f6-bd7a-e1cb09e60fff","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"카페24 문의하기 (이메일 수정, 적립금 초과)","u":"https://app.notion.com/p/24-3918e9ec523248f6bd7ae1cb09e60fff","e":1647416160000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"4f8f13e9-9111-4031-a0c9-8054ca2478f5","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"플친 톡 배경화면 설정 (제휴업체만 가능)","u":"https://app.notion.com/p/4f8f13e991114031a0c98054ca2478f5","e":1647414900000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"6ca25c8f-4949-4ef9-b5a7-3ff834e8593d","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"검로드 상품 등록","u":"https://app.notion.com/p/6ca25c8f49494ef9b5a73ff834e8593d","e":1647407640000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"67b51781-4c76-4ada-a6d9-0c049f26c2fc","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"10만원 이상 증정품(세탁망2개) 사이트 기능 알아보기","u":"https://app.notion.com/p/10-2-67b517814c764adaa6d90c049f26c2fc","e":1647353700000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"76126730-a239-4db9-a155-caedfb3bfada","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"스토어에 쌓인 후기들 24와 본홈에도 복붙","u":"https://app.notion.com/p/24-76126730a2394db9a155caedfb3bfada","e":1647347880000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"b039a0cd-8565-4af3-9948-1bd4212304ad","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"홈페이지썸네일","u":"https://app.notion.com/p/b039a0cd85654af399481bd4212304ad","e":1647330900000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"ef1c67b6-4db7-49eb-9886-4c32053eba83","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"하단배너 교체 (pc도)","u":"https://app.notion.com/p/pc-ef1c67b64db749eb98864c32053eba83","e":1647330900000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"0d708a0a-3c68-45bc-bc2a-4ce249e4efd8","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"월요일(3/14) 발송 이후 현재고 엑셀","u":"https://app.notion.com/p/3-14-0d708a0a3c6845bcbc2a4ce249e4efd8","e":1647326280000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"dc4111ea-fd79-43ac-875b-6cdcba0cf679","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"예슬\n1. 코쿠 달력 후기 이미지 제작\n2. 코쿠 인스타 샵 링크 전부 24로 수정\n3. 네이버 구글 검색시 코쿠 24홈 상단에 나오게 하기\n4. 코쿠 속옷 후기 인스타에 업로드\n(제품 인물 사진 + 이미지 사진 + 예슬이 만든 밑줄 후기 사진)\n5. 인스타 카드뉴스 업체 정보 전달용 ppt _대충해도 됨","u":"https://app.notion.com/p/1-2-24-3-24-4--dc4111eafd7943ac875b6cdcba0cf679","e":1646995620000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"aad68403-58b0-43ea-bf5c-41e94c82dfdf","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"24 둘째홈 주문과정 사이트 오류 문의\n1, 메일주소 수정\n2. 결제금액 적용","u":"https://app.notion.com/p/24-1-2-aad6840358b043eabf5c41e94c82dfdf","e":1646995560000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"d0fb118b-4be0-4534-b168-467f62fbb25d","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"빨래망 상세페이지 4500 > 2900","u":"https://app.notion.com/p/4500-2900-d0fb118b4be04534b168467f62fbb25d","e":1646742780000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"2bbce8db-e8b0-47d7-8ffb-36887d103296","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"달력 후기 가공","u":"https://app.notion.com/p/2bbce8dbe8b047d78ffb36887d103296","e":1646742780000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"fae5b3ce-0625-4894-886f-b4f67d05b0b2","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"수출관련 알아볼 것 ","u":"https://app.notion.com/p/fae5b3ce06254894886fb4f67d05b0b2","e":1646366100000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"f411b88b-a6c0-448d-896d-cfc2092f0eae","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"도매꾹 건조대 비슷한 것 찾기","u":"https://app.notion.com/p/f411b88ba6c0448d896dcfc2092f0eae","e":1646366100000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"3a8922a2-de3f-455c-a763-8c7996b98002","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"텅치탕 소개멘트 다시 써보기","u":"https://app.notion.com/p/3a8922a2de3f455ca7638c7996b98002","e":1646322600000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"e99f40a1-2f99-4f09-ba05-fd8ae1fadb0b","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"대면 인스타 카드 제작 기간 알기 > 예전 메일문의 찾아서 문의 (포켓컴퍼니)","u":"https://app.notion.com/p/e99f40a12f994f09ba05fd8ae1fadb0b","e":1646322120000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"259a0a49-1cc2-4aac-b146-76d42d450191","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"인스타 쇼핑과 연동된 링크가 첫째홈인데 모든 링크 둘째 연동으로 주소변경","u":"https://app.notion.com/p/259a0a491cc24aacb14676d42d450191","e":1646320740000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"d4303c92-fb07-448f-87e4-fd521331567f","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"체험단 사이즈 입력","u":"https://app.notion.com/p/d4303c92fb07448f87e4fd521331567f","e":1646286960000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"c1608dff-93ac-4711-b3f4-c40d0b010721","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"카페24 항균소개페이지 추가 / 본험 수정","u":"https://app.notion.com/p/24-c1608dff93ac4711b3f4c40d0b010721","e":1646213700000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"85b532c9-71f6-4c9d-b17d-7ac09ad3eafc","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"도매꾹에서 서칭\n1. 속옷 양말 건조대\n2. 손빨래 세제","u":"https://app.notion.com/p/1-2-85b532c971f64c9db17d7ac09ad3eafc","e":1646124900000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"dc4af47b-30fc-4a83-bafe-9e0a3d952810","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"카페24 코쿠 검색했을 때 노출되도록","u":"https://app.notion.com/p/24-dc4af47b30fc4a83bafe9e0a3d952810","e":1646031720000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"39722023-cf3b-4bb5-8058-64a75395f4ed","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"카페24 캘린더 초과금액 적립금 지급 및 안내","u":"https://app.notion.com/p/24-39722023cf3b4bb5805864a75395f4ed","e":1646026740000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"d84ef7b5-ab7b-4556-9322-fed46edccf2b","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"세탁망 제품 상세페이지를 그대로 우리 홈 상세에 올려서 판매하는것에 문제 없는지 문의, 그 밖에 가격 책정 등도 문제 없는지","u":"https://app.notion.com/p/d84ef7b5ab7b45569322fed46edccf2b","e":1646025660000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"885bffd5-5bef-4844-8c36-02f85aeaf34f","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"유튜브 게시판 문의하기","u":"https://app.notion.com/p/885bffd55bef48448c3602f85aeaf34f","e":1645818840000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"a40273ae-b8bd-4ff3-ae01-53ddda856018","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"세탁망 100개 구매, 입고지시,  etc에 등록","u":"https://app.notion.com/p/100-etc-a40273aeb8bd4ff3ae0153ddda856018","e":1645818840000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"b169059e-03f8-4153-beae-f8f468c6a9af","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"영상 게시판 수정하기","u":"https://app.notion.com/p/b169059e03f84153beaef8f468c6a9af","e":1645818600000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"f9298d43-becb-4c91-9530-848c4e600794","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"카톡플친 수정하기","u":"https://app.notion.com/p/f9298d43becb4c919530848c4e600794","e":1645616700000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"c2706965-de47-46c6-bf90-37f557479ebb","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"카페24 브랜드소개/대표소개 구분","u":"https://app.notion.com/p/24-c2706965de4746c6bf9037f557479ebb","e":1645616040000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"a7de9fd4-03f9-4b45-b3c8-7ba3f393102a","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"주소 마곡 수정","u":"https://app.notion.com/p/a7de9fd403f94b45b3c87ba3f393102a","e":1645603560000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"056da9f1-4fb0-4ad5-8982-c1e0ea5e0174","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"베스트리뷰 이벤트","u":"https://app.notion.com/p/056da9f14fb04ad58982c1e0ea5e0174","e":1645603560000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"041137ae-50ef-4bd6-93a1-0bea8357a63c","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"도매꾹 이라는 사이트에서 속옷 빨래망 적합한거 몇개 찾아서 알려주세요\n(가격, 최소수량, 사이즈 정리)","u":"https://app.notion.com/p/041137ae50ef4bd693a10bea8357a63c","e":1645595520000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"9633a76c-f82c-40ee-b09d-bf22245f6617","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"후기들은 이런 식으로 가공(밑줄, 아이디 가림)해서 이미지로 쌓아주세요","u":"https://app.notion.com/p/9633a76cf82c40eeb09dbf22245f6617","e":1645594740000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"c00b10a4-2f62-474e-8a05-21a60274d810","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"본홈 사진들 텍스트 달기","u":"https://app.notion.com/p/c00b10a42f62474e8a0521a60274d810","e":1645594740000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"152cb7bd-57a9-4dc6-83d2-bbb7763a3bc5","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"카페24 리뷰 작성시 자동 적립금 지급?","u":"https://app.notion.com/p/24-152cb7bd57a94dc683d2bbb7763a3bc5","e":1645420980000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"b133fd98-af30-4281-a023-a74c179bcdab","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"카페24 구매금애 차등 등급 변경 기능 요청","u":"https://app.notion.com/p/24-b133fd98af304281a023a74c179bcdab","e":1645420980000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"26fedfcb-43e8-4046-81f8-0a7e00772abe","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"얼리버드 공지 내리고 회원가입 하면 무료배송 공지로 띄우기","u":"https://app.notion.com/p/26fedfcb43e8404681f80a7e00772abe","e":1645420860000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"1f5c2536-9a1e-46fb-806c-962aba629935","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"쇼핑몰 회원 자동 등급 변경 가이드","u":"https://app.notion.com/p/1f5c25369a1e46fb806c962aba629935","e":1645420380000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"4b676908-8201-4335-ae43-43602434f44b","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"[Daily] 재고 업뎃","u":"https://app.notion.com/p/Daily-4b67690882014335ae4343602434f44b","e":1645420380000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"7c6f9e2e-f032-4936-bd7d-d578f8a13f83","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"[Daily] 리뷰 적립금 주기","u":"https://app.notion.com/p/Daily-7c6f9e2ef0324936bd7dd578f8a13f83","e":1645420380000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"0e3f4aa9-7a4e-4389-85cc-5a841da9c1ee","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"플친 상담원 연결 기능 만들기","u":"https://app.notion.com/p/0e3f4aa97a4e438985cc5a841da9c1ee","e":1645418760000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"36d16e59-af21-4a86-a444-08ed40efac9e","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"카페24 모바일 뱅크인포 변경, 회원가입(join us)에 +2000P 수정하기","u":"https://app.notion.com/p/24-join-us-2000P-36d16e59af214a86a44408ed40efac9e","e":1645418700000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"2ce4b107-d8d5-448e-b968-69507db25632","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"교환환불지 세탁안내 종이 리뉴얼할 때 수정 사항","u":"https://app.notion.com/p/2ce4b107d8d5448eb96869507db25632","e":1645418220000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"74a3f81a-6947-414b-9f3b-2deef0feb84b","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"카페24 유튜브 영상 게시판 문의","u":"https://app.notion.com/p/24-74a3f81a6947414b9f3b2deef0feb84b","e":1645417620000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"c7b6039a-d8dc-457a-bfac-d853224f62f0","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"상세페이지 하단에 카톡 안내 넣기","u":"https://app.notion.com/p/c7b6039ad8dc457abfacd853224f62f0","e":1645415940000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"ab0c2152-4607-4ff2-b95d-e126d5461107","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"[교환/환불] 가이드","u":"https://app.notion.com/p/ab0c215246074ff2b95de126d5461107","e":1645181040000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"96d27da3-6e8e-4069-8ecc-224dfd376f33","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"부탁 / 선택 제안 시에는 고객님 성함을 넣어서 안내할 것 !","u":"https://app.notion.com/p/96d27da36e8e40698ecc224dfd376f33","e":1645168500000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"1b94f80b-6b8d-47c2-8d3f-a1b0f07b90c9","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"카톡 싱크 완료하기","u":"https://app.notion.com/p/1b94f80b6b8d47c28d3fa1b0f07b90c9","e":1644982740000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"984e3c24-890c-4f7e-b3f5-41d3a7ddc04f","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"카페24, 네이버 더보기 버튼 > 카페24 코딩 시도해보기, 네이버 없음","u":"https://app.notion.com/p/24-24-984e3c24890c4f7eb3f541d3a7ddc04f","e":1644904980000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"e32824b1-d9a5-4103-b286-a0d56bb68eae","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"코쿠플친 채널 소식에 네이버스토어 개설, 찜, 소식 쿠폰 발행 등 소식 (네이버 페이 등 간편한 결제 원하시면 여기 이용해라 +예쁜사진)","u":"https://app.notion.com/p/e32824b1d9a54103b286a0d56bb68eae","e":1644904920000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"ad072d43-ce44-4925-a6cc-90f881981df1","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"카페24 카톡알림 5,7,8 삭제하고시픈ㄷㅔ...안대나..","u":"https://app.notion.com/p/24-5-7-8-ad072d43ce444925a6cc90f881981df1","e":1644904920000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"ef556efb-5157-4566-9d50-0cbd39ebb193","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"카페24 상세정보/상품후기/상품문의 탭 구분 구현할수있는지?","u":"https://app.notion.com/p/24-ef556efb515745669d500cbd39ebb193","e":1644904920000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"02a78a42-d37f-43b0-b64f-1d8a18894277","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"본홈 메일로 후기 써달라하기 기능 활성화","u":"https://app.notion.com/p/02a78a42d37f43b0b64f1d8a18894277","e":1644904920000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"87613d30-0805-4d4e-b560-26a6af2281b9","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"카페24 커플상품에 aaa bbb ccc 옵션 넣기","u":"https://app.notion.com/p/24-aaa-bbb-ccc-87613d3008054d4eb56026a6af2281b9","e":1644904860000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"6ef0b554-2cff-4d00-a539-4c7c8f984b8f","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"카페24 인스타그램 쇼핑챗봇? 활성화","u":"https://app.notion.com/p/24-6ef0b5542cff4d00a5394c7c8f984b8f","e":1644904860000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"747347ea-5410-41b9-8af3-fb193be51142","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"카페24 알림톡 배송조회 버튼","u":"https://app.notion.com/p/24-747347ea541041b98af3fb193be51142","e":1644904860000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"d114579b-8981-4fd9-aa1a-0fa27484b4b8","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"카페24 sns 로그인 연동","u":"https://app.notion.com/p/24-sns-d114579b89814fd9aa1a0fa27484b4b8","e":1644904860000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"0cba2719-4746-4344-8a9c-eab8e3f5fb38","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"볼트론 연락해서 샘플이랑 가격표 물어보기","u":"https://app.notion.com/p/0cba2719474643448a9ceab8e3f5fb38","e":1644904860000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"ad71e62d-6560-49b5-a6e0-41ba757565d1","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"카페24 카톡플친 관련해서 언니가 결제하란거 결제하기","u":"https://app.notion.com/p/24-ad71e62d656049b5a6e041ba757565d1","e":1644904800000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"e84a3c73-1e23-4e48-8e2e-7321007ecfcb","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"텅치탕 디자인 비교표 ?","u":"https://app.notion.com/p/e84a3c731e234e488e2e7321007ecfcb","e":1644904260000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"89d2409f-d4a3-475b-b94b-c9b6ef76e560","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"체험단 뽑기","u":"https://app.notion.com/p/89d2409fd4a3475bb94bc9b6ef76e560","e":1644904260000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"0fedf225-28ad-4c2a-84f4-b3b1b464b4d2","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"항균 원단 설명 추가하기, 템프업 자료 업데이트","u":"https://app.notion.com/p/0fedf22528ad4c2a84f4b3b1b464b4d2","e":1644904200000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"bd9d31d5-4e06-4f9d-9f97-dd2973173333","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"카페24 리뷰 4개밖에 안보여요ㅠ 메인 노출될 베스트4개 말고도 나머지들도 리뷰 게시판에서 좌르륵 (가능하면 이미지 갤러리 형식으로) 보고싶어요","u":"https://app.notion.com/p/24-4-4-bd9d31d54e064f9d9f97dd2973173333","e":1644904200000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"f6591f7a-3701-4f2b-be54-15e782167dd9","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"이철준님 드로즈 하나 더해서 보내기!!!(네이버로 3세트랑 달력 사심)","u":"https://app.notion.com/p/3-f6591f7a37014f2bbe5415e782167dd9","e":1644904200000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"05be8d36-700b-449b-b419-8fc9152119ee","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"얼리버드 끝나고 카페24 상페 상단배너(당일배송) 다시 살리기","u":"https://app.notion.com/p/24-05be8d36700b449bb4198fc9152119ee","e":1644904200000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"15416d30-54f0-431b-9424-927b8b02ad62","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"카페24 썸넬 추가 완료","u":"https://app.notion.com/p/24-15416d3054f0431b9424927b8b02ad62","e":1644904140000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"6adfeb5e-a22b-42f1-a80c-d7f0f3d7b417","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"지인들 달력 배송 완료 ","u":"https://app.notion.com/p/6adfeb5ea22b42f1a80cd7f0f3d7b417","e":1644904140000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"f5230a3a-4d4e-40f0-a692-79a1a1fd22b5","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"자동물류시스템(월15만원짜리)\n부분취소 : 질문 내용 까먹어서 질문몬함\n홈페이지간 재고연동 : 안되는듯합니다..\n배송완료 처리 자동으로 안넘어감","u":"https://app.notion.com/p/15-f5230a3a4d4e40f0a69279a1a1fd22b5","e":1644221160000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"15a0cecd-3fdc-4c4b-a0c8-64e4d0f732d1","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"네이버 37세트 비공개로 바꾸기 @","u":"https://app.notion.com/p/37-15a0cecd3fdc4c4ba0c864e4d0f732d1","e":1644220140000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"181cdfcb-c609-4a93-8708-158434e47619","p":"212c5a51-86be-4ced-981a-80db171d874e","t":" (2/6 자정에 얼리버드 페이지 닫기)","u":"https://app.notion.com/p/2-6-181cdfcbc6094a938708158434e47619","e":1644220140000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"82bd7056-0683-4314-a7d0-c5ca5c8ae1b5","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"카페24 푸터 사무실 주소 변경 @","u":"https://app.notion.com/p/24-82bd705606834314a7d0c5ca5c8ae1b5","e":1644220080000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"9069cf23-e2c5-422e-b9be-7b1c0177ed9f","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"카페24 김소영님 드로즈 2개 보내기 @","u":"https://app.notion.com/p/24-2-9069cf23e2c5422eb9be7b1c0177ed9f","e":1644220080000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"0a705a75-2bb4-4d30-804f-c5e2bf8854a7","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"달력 플친 전송하기 @","u":"https://app.notion.com/p/0a705a752bb44d30804fc5e2bf8854a7","e":1644220080000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"e969ce7d-a9d6-4fa0-87b3-417de664abe1","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"달력 중복배송비 쿠폰 뿌리기 @","u":"https://app.notion.com/p/e969ce7da9d64fa087b3417de664abe1","e":1644220080000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"3fb4feef-c89e-4cfb-b4a8-ec64e6060367","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"New Task","u":"https://app.notion.com/p/New-Task-3fb4feefc89e4cfbb4a8ec64e6060367","e":1643076120000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"c388b250-dce1-442a-bbb5-7f398604f3ea","p":"212c5a51-86be-4ced-981a-80db171d874e","t":"","u":"https://app.notion.com/p/c388b250dce1442abbb57f398604f3ea","e":1643076120000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"60ca8998-0978-4ece-8979-80c758843936","p":null,"t":"회의록","u":"https://app.notion.com/p/753ebf589af840368bdd70b55d1a9877","e":1794639840000,"k":"d","i":"","h":"__db","c":"c8"},{"id":"2d6f5fb4-850c-4482-bd7e-121a53df2f0c","p":"60ca8998-0978-4ece-8979-80c758843936","t":"베트남 수출 판매","u":"https://app.notion.com/p/2d6f5fb4850c4482bd7e121a53df2f0c","e":1644224340000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"e13a0cbc-880f-4c75-b3cc-6ddae3869046","p":"2d6f5fb4-850c-4482-bd7e-121a53df2f0c","t":"베트남 협업사 스토어 _ 리엔몰","u":"https://app.notion.com/p/_-e13a0cbc880f4c75b3cc6ddae3869046","e":1644224280000,"k":"p","i":"","h":"__db","c":"c8"},{"id":"769ef3a9-2a4c-4adc-957b-bba9dceb9526","p":"2d6f5fb4-850c-4482-bd7e-121a53df2f0c","t":"베트남 전송 물량 ","u":"https://app.notion.com/p/769ef3a92a4c4adc957bbba9dceb9526","e":1644224280000,"k":"p","i":"","h":"__db","c":"c8"},{"id":"e4ad40db-14ed-44f3-ac73-96eae49f063f","p":"60ca8998-0978-4ece-8979-80c758843936","t":"코쿠 해결 과제 ","u":"https://app.notion.com/p/e4ad40db14ed44f3ac7396eae49f063f","e":1644172260000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"cf113cef-5290-40a2-b11e-fe42ef73507e","p":"60ca8998-0978-4ece-8979-80c758843936","t":"Weekly Sync","u":"https://app.notion.com/p/Weekly-Sync-cf113cef529040a2b11efe42ef73507e","e":1643076120000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"ba7059f2-e595-415c-aab3-d89ca0c617ad","p":"60ca8998-0978-4ece-8979-80c758843936","t":"Project Kickoff","u":"https://app.notion.com/p/Project-Kickoff-ba7059f2e595415caab3d89ca0c617ad","e":1643076120000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"9e8e08b4-8c5a-4738-9b06-475eacb8ea23","p":"60ca8998-0978-4ece-8979-80c758843936","t":"Daily Standup","u":"https://app.notion.com/p/Daily-Standup-9e8e08b48c5a47389b06475eacb8ea23","e":1643076120000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"44e45821-f264-4a86-bc76-d56cfb4c6b86","p":"60ca8998-0978-4ece-8979-80c758843936","t":"Ad Hoc","u":"https://app.notion.com/p/Ad-Hoc-44e45821f2644a86bc76d56cfb4c6b86","e":1643076120000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"5e9d3958-780a-49d0-bcfc-ff3edf97aeb1","p":null,"t":"팀 작업","u":"https://app.notion.com/p/e97c31bf525b4aad94dc33813fe5c756","e":1794639840000,"k":"d","i":"","h":"__db","c":"c8"},{"id":"1852badc-0495-4c60-a28b-83b9831aa81d","p":"5e9d3958-780a-49d0-bcfc-ff3edf97aeb1","t":"\n달력 들어오면 언니 지인 리스트에서 보내기\n카페24 썸넬 추가하기\n카페24 카톡플친 관련해서 언니가 결제하란거 결제하기\n얼리버드 끝나고 카페24 상페 상단배너(당일배송) 다시 살리기\n얼리버드 공지 내리고 회원가입 하면 무료배송 공지로 띄우기\n본홈 사진들 텍스트 달기\n드로즈,달력 재고 업뎃\n이철준님 드로즈 하나 더해서 보내기!!!(네이버로 3세트랑 달력 사심)\n볼트론 연락해서 샘플이랑 가격표 물어보기\n자동물류시스템(월15만원짜리) 어떤 기능까지 가능한가? 부분취소, 홈페이지간 재고연동, 배송완료 처리 자동으로 넘어가는지 등등\n카페24 커플상품에 aaa bbb ccc 옵션 넣기\n카페24 sns 로그인 연동\n카페24 리뷰 4개밖에 안보여요ㅠ 메인 노출될 베스트4개 말고도 나머지들도 리뷰 게시판에서 좌르륵 (가능하면 이미지 갤러리 형식으로) 보고싶어요\n카페24 모바일 뱅크인포 변경, 회원가입(join us)에 +2000P 수정하기\n카페24 알림톡 배송조회 버튼\n항균 원단 설명 추가하기, 템프업 자료 업데이트\n카페24 인스타그램 쇼핑챗봇? 활성화\n코쿠플친 채널 소식에 네이버스토어 개설, 찜, 소식 쿠폰 발행 등 소식 (네이버 페이 등 간편한 결제 원하시면 여기 이용해라 +예쁜사진)\n카페24 상세정보/상품후기/상품문의 탭 구분 구현할수있는지?\n본홈 메일로 후기 써달라하기 기능 활성화\n카페24 카톡알림 5,7,8 삭제하고시픈ㄷㅔ...안대나..\n카페24, 네이버 더보기 버튼 > 카페24 코딩 시도해보기, 네이버 없음\n체험단 뽑기","u":"https://app.notion.com/p/24-24-24--1852badc04954c60a28b83b9831aa81d","e":1644220260000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"598942ea-0ef9-40f2-bc3e-a48c4ab98790","p":"5e9d3958-780a-49d0-bcfc-ff3edf97aeb1","t":"","u":"https://app.notion.com/p/598942ea0ef940f2bc3ea48c4ab98790","e":1644172200000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"b0cae4bf-280f-451e-9aee-77f70f23c292","p":"5e9d3958-780a-49d0-bcfc-ff3edf97aeb1","t":"Task","u":"https://app.notion.com/p/Task-b0cae4bf280f451e9aee77f70f23c292","e":1643076120000,"k":"r","i":"","h":"__db","c":"c8"},{"id":"c98bd89d-761e-4945-b209-50c29e9b9558","p":null,"t":"하위 페이지 예시","u":"https://app.notion.com/p/c98bd89d761e4945b20950c29e9b9558","e":1643076120000,"k":"p","i":"","h":"__etc","c":"c7"}]};
+(function(){
+'use strict';
+
+const SNAP = DATA.atms || Date.parse(DATA.at);
+const CUT = SNAP - 48*3600*1000;
+
+const byId = new Map();
+const kidsOf = new Map();
+const roots = [];
+const HUB = new Map();
+DATA.hubs.forEach(h => HUB.set(h.id, h));
+
+DATA.nodes.forEach(n => { n.dt = n.t.trim() ? n.t : '(제목 없음)'; n.tl = n.t.toLowerCase(); byId.set(n.id, n); });
+DATA.nodes.forEach(n => {
+  if (n.p && byId.has(n.p)) {
+    if (!kidsOf.has(n.p)) kidsOf.set(n.p, []);
+    kidsOf.get(n.p).push(n);
+  } else {
+    roots.push(n);
+  }
+});
+
+kidsOf.forEach(list => list.sort((a, b) => {
+  const ar = a.k === 'r', br = b.k === 'r';
+  if (ar !== br) return ar ? 1 : -1;
+  if (ar) return a.t.localeCompare(b.t, 'ko');
+  return b.e - a.e;
+}));
+
+function pathOf(n){ const p = []; let c = n; while (c) { p.unshift(c.dt); c = c.p ? byId.get(c.p) : null; } return p; }
+DATA.nodes.forEach(n => {
+  n.pathArr = pathOf(n);
+  n.path = n.pathArr.join(' › ');
+  n.pathl = n.path.toLowerCase();
+});
+
+const sub = new Map();
+(function countAll(){
+  const walk = n => { let c = 1; (kidsOf.get(n.id) || []).forEach(k => { c += walk(k); }); sub.set(n.id, c); return c; };
+  roots.forEach(walk);
+  roots.sort((a, b) => (sub.get(b.id) || 0) - (sub.get(a.id) || 0));
+})();
+
+const FAV = new Set();
+DATA.nodes.forEach(n => { try { if (localStorage.getItem('fav:' + n.id) === '1') FAV.add(n.id); } catch (e) {} });
+
+const SS = window.sessionStorage;
+const state = { view:'tree', chip:'all', q:'', sel:null, open:new Set(), shut:new Set(), fresh:true };
+try {
+  const s = JSON.parse(SS.getItem('nm:ui') || 'null');
+  if (s) {
+    if (s.view === 'tree' || s.view === 'recent') state.view = s.view;
+    if (typeof s.chip === 'string') state.chip = s.chip;
+    if (Array.isArray(s.open)) state.open = new Set(s.open);
+    if (Array.isArray(s.shut)) state.shut = new Set(s.shut);
+    if (s.sel && byId.has(s.sel)) state.sel = s.sel;
+    state.fresh = false;
+  }
+} catch (e) {}
+if (state.sel) { let c = byId.get(state.sel).p ? byId.get(byId.get(state.sel).p) : null; while (c) { state.open.add(c.id); state.shut.delete(c.id); c = c.p ? byId.get(c.p) : null; } }
+if (state.fresh) {
+  // 첫 화면은 워크스페이스의 최상위 층만: 팀 홈 + 허브/DB/기타가 한눈에 들어오게.
+  roots.forEach(r => { if (r.k !== 'd') state.open.add(r.id); });
+}
+function saveUI(){
+  try { SS.setItem('nm:ui', JSON.stringify({ view:state.view, chip:state.chip, open:[...state.open], shut:[...state.shut], sel:state.sel })); } catch (e) {}
+}
+
+/* ---------- helpers ---------- */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function hl(text, q){
+  if (!q) return esc(text);
+  const low = text.toLowerCase();
+  let out = '', pos = 0, i = low.indexOf(q);
+  while (i >= 0) {
+    out += esc(text.slice(pos, i)) + '<mark>' + esc(text.slice(i, i + q.length)) + '</mark>';
+    pos = i + q.length; i = low.indexOf(q, pos);
+  }
+  return out + esc(text.slice(pos));
+}
+const KSTF = new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Seoul', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23' });
+function kst(ms){
+  const p = KSTF.formatToParts(new Date(ms));
+  const g = t => (p.find(x => x.type === t) || {}).value || '00';
+  return g('year') + '-' + g('month') + '-' + g('day') + ' ' + g('hour') + ':' + g('minute');
+}
+const KDF = new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Seoul', month:'2-digit', day:'2-digit' });
+const KWF = new Intl.DateTimeFormat('ko-KR', { timeZone:'Asia/Seoul', weekday:'short' });
+const KTF = new Intl.DateTimeFormat('en-GB', { timeZone:'Asia/Seoul', hour:'2-digit', minute:'2-digit', hourCycle:'h23' });
+function hhmm(ms){ return KTF.format(new Date(ms)); }
+const YMDF = new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Seoul', year:'numeric', month:'2-digit', day:'2-digit' });
+function dayKey(ms){ return YMDF.format(new Date(ms)); }
+function ago(ms){
+  const d = SNAP - ms;
+  if (d < 60e3) return '방금';
+  if (d < 3600e3) return Math.floor(d / 60e3) + '분 전';
+  if (d < 86400e3) return Math.floor(d / 3600e3) + '시간 전';
+  const days = Math.floor(d / 86400e3);
+  if (days < 31) return days + '일 전';
+  const m = Math.floor(days / 30);
+  if (m < 12) return m + '개월 전';
+  return Math.floor(days / 365) + '년 전';
+}
+function promptFor(n){
+  let t = n.dt.replace(/\s+/g, ' ').replace(/["'<>#?%\\]/g, ' ').replace(/\s+/g, ' ').trim();
+  if (t.length > 46) t = t.slice(0, 46) + '…';
+  const kind = n.k === 'd' ? '데이터베이스' : '페이지';
+  return '노션 미니맵에서 「' + t + '」 ' + kind + ' 내용 알려줘';
+}
+
+/* ---------- filter ---------- */
+const isRecent = n => n.e >= CUT;
+const inHub = (n, id) => id === '__etc' ? n.h === '__etc' : n.h === id;
+function passes(n){
+  switch (state.chip) {
+    case 'all': return true;
+    case 'recent': return isRecent(n);
+    case 'fav': return FAV.has(n.id);
+    case 'db': return n.k === 'd';
+    default: return inHub(n, state.chip);
+  }
+}
+function collect(q){
+  const keep = new Set(), hit = [];
+  const visit = n => {
+    const ok = (!q || n.tl.indexOf(q) >= 0 || n.pathl.indexOf(q) >= 0) && passes(n);
+    if (ok) hit.push(n);
+    let kid = false;
+    (kidsOf.get(n.id) || []).forEach(c => { if (visit(c)) kid = true; });
+    if (ok || kid) { keep.add(n.id); return true; }
+    return false;
+  };
+  roots.forEach(visit);
+  return { keep, hit };
+}
+
+/* ---------- stats & chips ---------- */
+const TOTAL = DATA.nodes.length;
+const PAGES = DATA.nodes.filter(n => n.k !== 'd').length;
+const DBS = DATA.nodes.filter(n => n.k === 'd').length;
+const RECENT_N = DATA.nodes.filter(isRecent).length;
+
+function renderHeader(){
+  document.getElementById('stamp').textContent = kst(SNAP).replace(' ', ' ');
+  const HUBCOUNT = DATA.hubs.filter(h => h.id !== '__etc').length;
+  document.getElementById('sub').innerHTML = '코쿠(COCU) 워크스페이스 · 루트 허브 <b>' + HUBCOUNT + '개</b> · 공유된 <b>' + TOTAL + '개 항목</b>을 한 장의 도면으로';
+  document.getElementById('stats').innerHTML = [
+    ['전체', TOTAL, ''], ['페이지', PAGES, ''], ['DB', DBS, ''], ['최근 48시간', RECENT_N, 'hot']
+  ].map(([k, v, c]) => '<div class="stat ' + c + '"><span class="k">' + k + '</span><span class="v mono">' + v + '</span></div>').join('');
+  const segs = DATA.hubs.map(h => {
+    const c = DATA.nodes.filter(n => inHub(n, h.id)).length;
+    return c ? '<i style="flex:' + c + ';background:var(--' + h.c + ')"></i>' : '';
+  }).join('');
+  const dbc = DATA.nodes.filter(n => n.h === '__db').length;
+  document.getElementById('dist').innerHTML = segs + (dbc ? '<i style="flex:' + dbc + ';background:var(--c8)"></i>' : '');
+  document.getElementById('scaleTxt').textContent = 'SCALE 1 : ' + TOTAL;
+  document.getElementById('footTxt').innerHTML =
+    '데이터 스냅샷 <span class="mono">' + kst(SNAP) + ' KST</span> · 페이지 ' + PAGES + ' · DB ' + DBS + ' (DB 항목 ' + (TOTAL - PAGES) + '개 포함)' +
+    ' · 이 화면은 그 시점의 노션 구조를 그대로 옮긴 도면입니다.<br>' +
+    '<span style="color:var(--amber)">●</span> 최근 48시간 수정 · <span style="color:var(--amber)">★</span> 즐겨찾기(이 기기에 저장) · 행을 누르면 상세가 펼쳐집니다<br>' +
+    '최신 구조로 다시 그리려면 <a href="prompt:노션 미니맵 데이터를 최신으로 갱신해줘">피클에게 갱신 요청</a>';
+}
+
+function renderChips(){
+  const base = [
+    ['all', '전체', TOTAL, ''],
+    ['recent', '최근 수정', RECENT_N, ''],
+    ['fav', '★ 즐겨찾기', FAV.size, ''],
+    ['db', 'DB만', DBS, 'c8']
+  ];
+  const hubs = DATA.hubs.map(h => [h.id, h.label, DATA.nodes.filter(n => inHub(n, h.id)).length, h.c]);
+  const all = base.concat(hubs);
+  document.getElementById('chips').innerHTML = all.map(([id, label, n, c]) =>
+    '<button class="chip' + (state.chip === id ? ' on' : '') + '" data-chip="' + esc(id) + '">' +
+      (c ? '<span class="sw" style="--c:var(--' + c + ')"></span>' : '') +
+      esc(label) + '<span class="n mono">' + n + '</span></button>'
+  ).join('');
+}
+
+/* ---------- tree ---------- */
+let KEEP = new Set();
+
+function isOpen(n){
+  if (state.open.has(n.id)) return true;
+  if (state.shut.has(n.id)) return false;
+  return state.q.trim() !== '' || state.chip !== 'all';
+}
+
+function detailHtml(n){
+  const kids = kidsOf.get(n.id) || [];
+  const pageCnt = kids.filter(k => k.k !== 'd').length;
+  const dbCnt = kids.filter(k => k.k === 'd').length;
+  const parentPath = n.pathArr.slice(0, -1).join(' › ') || '워크스페이스 최상위';
+  const typeTxt = n.k === 'd' ? '데이터베이스' : (n.k === 'r' ? 'DB 항목' : '페이지');
+  const childTxt = n.k === 'd'
+    ? '행 ' + kids.length + '개'
+    : (kids.length ? kids.length + '개 <span class="mut">· 페이지 ' + pageCnt + ' · DB ' + dbCnt + '</span>' : '없음');
+  const has = FAV.has(n.id);
+  const link = n.u || ('https://www.notion.so/' + n.id.replace(/-/g, ''));
+  return '<div class="detail">' +
+    '<div class="dpath mono">' + esc(parentPath) + '</div>' +
+    '<div class="dtitle">' + esc(n.dt) + '</div>' +
+    '<dl class="dmeta">' +
+      '<dt>유형</dt><dd>' + typeTxt + '</dd>' +
+      '<dt>하위</dt><dd>' + childTxt + '</dd>' +
+      '<dt>최종 수정</dt><dd><span class="mono">' + kst(n.e) + '</span> KST <span class="mut">· ' + ago(n.e) + '</span></dd>' +
+      '<dt>항목 ID</dt><dd class="mono" style="font-size:10px;color:var(--muted)">' + n.id + '</dd>' +
+    '</dl>' +
+    '<div class="dacts">' +
+      '<button class="b ' + (has ? 'on' : '') + '" data-act="fav">' + (has ? '★ 즐겨찾기됨' : '☆ 즐겨찾기') + '</button>' +
+      '<a class="b pri" href="' + esc(link) + '" target="_blank" rel="noopener">노션에서 열기 ↗</a>' +
+      '<a class="b" href="' + esc('prompt:' + promptFor(n)) + '">피클에게 이 페이지 물어보기</a>' +
+    '</div>' +
+  '</div>';
+}
+
+function nodeHtml(n, q){
+  const kids = (kidsOf.get(n.id) || []).filter(c => KEEP.has(c.id));
+  const open = kids.length > 0 && isOpen(n);
+  const isHub = HUB.has(n.id);
+  const sel = state.sel === n.id;
+  const cls = 'node' + (open ? ' open' : '') + (isHub ? ' hub' : '') + (n.k === 'd' ? ' db' : '') + (sel ? ' sel' : '');
+  const style = isHub ? ' style="--c:var(--' + HUB.get(n.id).c + ')"' : (n.k === 'd' ? ' style="--c:var(--c8)"' : '');
+  const f = FAV.has(n.id);
+  let h = '<div class="' + cls + '" data-id="' + n.id + '"' + style + '>' +
+    '<div class="row">' +
+      '<button class="chev' + (kids.length ? '' : ' none') + '" data-act="toggle" aria-label="펼치기" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+        '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.4 L8 6 L4 9.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+      '</button>' +
+      '<button class="main" data-act="sel">' +
+        '<span class="ico' + (n.i ? '' : ' none') + '">' + (n.i ? esc(n.i) : '·') + '</span>' +
+        '<span class="ttl">' + hl(n.dt, q) + '</span>' +
+        (n.k === 'd' ? '<span class="tag">DB</span>' : '') +
+        (isRecent(n) && state.chip !== 'recent' ? '<span class="dotnew"></span>' : '') +
+        (kids.length ? '<span class="cnt mono">' + kids.length + '</span>' : '') +
+      '</button>' +
+      '<button class="star' + (f ? ' on' : '') + '" data-act="fav" aria-pressed="' + (f ? 'true' : 'false') + '" aria-label="즐겨찾기">' + (f ? '★' : '☆') + '</button>' +
+    '</div>' +
+    (sel ? detailHtml(n) : '');
+  if (open) h += '<div class="kids">' + kids.map(c => nodeHtml(c, q)).join('') + '</div>';
+  return h + '</div>';
+}
+
+function renderTree(){
+  const q = state.q.trim().toLowerCase();
+  const { keep, hit } = collect(q);
+  KEEP = keep;
+  const tree = document.getElementById('tree');
+  if (!hit.length) { tree.innerHTML = ''; showEmpty(q); return; }
+  tree.innerHTML = roots.filter(r => keep.has(r.id)).map(r => nodeHtml(r, q)).join('');
+}
+
+/* ---------- recent ---------- */
+const STALE = SNAP - 7*86400e3;
+const ROWFLOOR = SNAP - 30*86400e3;
+const MDF = new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Seoul', year:'numeric', month:'2-digit' });
+function monthKey(ms){ return MDF.format(new Date(ms)); }
+function renderRecent(){
+  const q = state.q.trim().toLowerCase();
+  const { hit } = collect(q);
+  const list = hit.filter(n => n.k !== 'r' || n.e >= ROWFLOOR).sort((a, b) => b.e - a.e);
+  const box = document.getElementById('recent');
+  if (!list.length) { box.innerHTML = ''; showEmpty(q); return; }
+  let out = '', lastDay = '';
+  list.forEach(n => {
+    let dk, head;
+    if (n.e >= STALE) {
+      dk = 'D' + dayKey(n.e);
+      const label = KDF.format(new Date(n.e)).replace('-', '.');
+      const wd = KWF.format(new Date(n.e));
+      head = (dayKey(n.e) === dayKey(SNAP) ? '오늘 · ' : '') + label + ' (' + wd + ')';
+    } else {
+      dk = 'M' + monthKey(n.e);
+      head = monthKey(n.e).replace('-', '.');
+    }
+    if (dk !== lastDay) {
+      lastDay = dk;
+      out += '<div class="rg"><span class="h mono">' + head + '</span></div>';
+    }
+    const isHub = HUB.has(n.id);
+    out += '<div class="rrow" data-id="' + n.id + '">' +
+      '<i class="rbar" style="background:var(--' + n.c + ')"></i>' +
+      '<span class="rt mono">' + hhmm(n.e) + '</span>' +
+      '<span class="rico">' + (n.i ? esc(n.i) : (n.k === 'd' ? '▦' : '·')) + '</span>' +
+      '<div class="rmain"><div class="rtitle">' + hl(n.dt, q) + (n.k === 'd' ? ' <span class="tag">DB</span>' : '') + '</div>' +
+        '<div class="rpath mono">' + esc(n.pathArr.slice(0, -1).join(' › ') || '최상위') + '</div></div>' +
+    '</div>';
+  });
+  box.innerHTML = out;
+}
+
+function showEmpty(q){
+  const el = document.getElementById('empty');
+  el.hidden = false;
+  let msg;
+  if (q) msg = '‘' + esc(q) + '’ 에 맞는 페이지가 없어요.';
+  else if (state.chip === 'fav') msg = '아직 즐겨찾기한 페이지가 없어요.<br>행 오른쪽 <span style="color:var(--amber)">☆</span> 를 눌러 담아 두면 여기 모입니다.';
+  else if (state.chip === 'recent') msg = '최근 48시간 안에 수정된 페이지가 없어요.';
+  else msg = '이 조건에 맞는 페이지가 없어요.';
+  el.innerHTML = '<span class="eb">◇</span>' + msg + '<br><button id="resetAll">필터 초기화</button>';
+  const b = document.getElementById('resetAll');
+  if (b) b.addEventListener('click', () => { state.q = ''; state.chip = 'all'; document.getElementById('q').value = ''; syncQ(); render(); });
+}
+
+/* ---------- render ---------- */
+function render(){
+  const y = window.scrollY;
+  renderChips();
+  const tree = document.getElementById('tree');
+  const recent = document.getElementById('recent');
+  const empty = document.getElementById('empty');
+  empty.hidden = true;
+  const isTree = state.view === 'tree';
+  tree.hidden = !isTree;
+  recent.hidden = isTree;
+  document.querySelectorAll('.tab').forEach(t => {
+    const on = t.dataset.view === state.view;
+    t.classList.toggle('on', on);
+    t.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  if (isTree) renderTree(); else renderRecent();
+  saveUI();
+  window.scrollTo(0, y);
+}
+
+/* ---------- interactions ---------- */
+function toggleFav(n){
+  if (FAV.has(n.id)) { FAV.delete(n.id); try { localStorage.removeItem('fav:' + n.id); } catch (e) {} }
+  else { FAV.add(n.id); try { localStorage.setItem('fav:' + n.id, '1'); } catch (e) {} }
+  render();
+}
+function toggleNode(n){
+  const willOpen = !isOpen(n);
+  if (willOpen) { state.open.add(n.id); state.shut.delete(n.id); }
+  else { state.open.delete(n.id); state.shut.add(n.id); }
+  if (!willOpen && state.sel === n.id) state.sel = null;
+}
+function selectNode(n){
+  if (state.sel === n.id) { state.sel = null; toggleNode(n); render(); return; }
+  state.sel = n.id;
+  state.open.add(n.id); state.shut.delete(n.id);
+  let c = n.p ? byId.get(n.p) : null;
+  while (c) { state.open.add(c.id); state.shut.delete(c.id); c = c.p ? byId.get(c.p) : null; }
+  render();
+  requestAnimationFrame(() => {
+    const d = document.querySelector('.detail');
+    if (d && d.scrollIntoView) d.scrollIntoView({ block:'nearest', behavior:'smooth' });
+    else {
+      const el = document.querySelector('.node[data-id="' + n.id + '"] > .row');
+      if (el && el.scrollIntoView) el.scrollIntoView({ block:'nearest' });
+    }
+  });
+}
+function revealInTree(id){
+  const n = byId.get(id);
+  if (!n) return;
+  state.q = ''; document.getElementById('q').value = ''; syncQ();
+  state.chip = 'all'; state.view = 'tree'; state.shut.clear();
+  let c = n.p ? byId.get(n.p) : null;
+  while (c) { state.open.add(c.id); c = c.p ? byId.get(c.p) : null; }
+  if (n.p) state.open.add(n.p);
+  state.sel = id;
+  render();
+  requestAnimationFrame(() => {
+    const el = document.querySelector('.node[data-id="' + id + '"] > .row');
+    if (el) el.scrollIntoView({ block:'center', behavior:'smooth' });
+  });
+}
+
+document.getElementById('tree').addEventListener('click', e => {
+  const btn = e.target.closest('[data-act]');
+  if (!btn) return;
+  const host = btn.closest('.node');
+  if (!host) return;
+  const n = byId.get(host.getAttribute('data-id'));
+  if (!n) return;
+  const act = btn.getAttribute('data-act');
+  if (act === 'fav') { e.stopPropagation(); toggleFav(n); }
+  else if (act === 'toggle') { e.stopPropagation(); toggleNode(n); render(); }
+  else if (act === 'sel') { selectNode(n); }
+});
+
+document.getElementById('recent').addEventListener('click', e => {
+  const row = e.target.closest('.rrow');
+  if (row) revealInTree(row.getAttribute('data-id'));
+});
+
+document.getElementById('chips').addEventListener('click', e => {
+  const c = e.target.closest('[data-chip]');
+  if (!c) return;
+  state.chip = c.getAttribute('data-chip');
+  state.shut.clear();
+  render();
+});
+
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+  state.view = t.dataset.view;
+  render();
+}));
+
+document.getElementById('expandAll').addEventListener('click', () => {
+  DATA.nodes.forEach(n => { if (kidsOf.has(n.id)) { state.open.add(n.id); state.shut.delete(n.id); } });
+  render();
+});
+document.getElementById('collapseAll').addEventListener('click', () => {
+  state.open.clear();
+  state.shut.clear();
+  DATA.nodes.forEach(n => { if (kidsOf.has(n.id)) state.shut.add(n.id); });
+  state.sel = null;
+  render();
+});
+
+const qEl = document.getElementById('q');
+const qClear = document.getElementById('qclear');
+let qt = null;
+function syncQ(){
+  const has = qEl.value.trim() !== '';
+  qClear.classList.toggle('show', has);
+  const hits = document.getElementById('hits');
+  if (!has) { hits.classList.remove('show'); hits.innerHTML = ''; return; }
+  const { hit } = collect(qEl.value.trim().toLowerCase());
+  hits.classList.add('show');
+  hits.innerHTML = '‘' + esc(qEl.value.trim()) + '’ <b>' + hit.length + '</b>개 결과 · 전체 ' + TOTAL + '개 중';
+}
+qEl.addEventListener('input', () => {
+  syncQ();
+  clearTimeout(qt);
+  qt = setTimeout(() => { state.q = qEl.value; state.shut.clear(); render(); }, 70);
+});
+qEl.addEventListener('keydown', e => { if (e.key === 'Escape') { qEl.value = ''; syncQ(); state.q = ''; render(); } });
+qClear.addEventListener('click', () => { qEl.value = ''; qEl.focus(); syncQ(); state.q = ''; render(); });
+
+let rt = null;
+window.addEventListener('resize', () => {
+  clearTimeout(rt);
+  rt = setTimeout(() => {
+    if (window.matchMedia('(min-width:760px)').matches) document.documentElement.setAttribute('data-wide', '');
+    else document.documentElement.removeAttribute('data-wide');
+  }, 120);
+});
+
+/* ---------- boot ---------- */
+renderHeader();
+state.q = '';
+render();
+})();
+</script>
+
+<nav class="cocu-nav" aria-label="코쿠 포털 이동">
+  <a href="../" title="코쿠 포털로 돌아가기">← 포털</a>
+  <button type="button" id="cocuLockBtn" title="지금 잠그기" aria-label="지금 잠그기">🔒</button>
+</nav>
+
+<script>window.COCU_SHELL={key:'cocu.portal.lock.v1',passHash:'f4a70af7eedf89fd07fdb58dee6cc8e99a210a887b809a77788f1e499bcd1e49',mode:'app'};</script>
+<script>
+/* ============================================================
+   COCU 미니앱 포털 — 공통 셸 (비밀번호 잠금 · 포털 이동 · 토스트)
+   · 평문 비밀번호는 파일에 넣지 않습니다. SHA-256 해시만 비교합니다.
+   · 해제 상태는 sessionStorage(같은 origin = elly-ceo.github.io)에만 남습니다.
+     → 포털에서 한 번 풀면 /war-room/ /office/ … 모두 그대로 열립니다.
+   ⚠ 화면 가림용 잠금입니다. 소스를 열면 누구나 볼 수 있으니
+     진짜 비밀(고객 개인정보·API 키)은 이 페이지에 넣지 마세요.
+   ============================================================ */
+(function () {
+  'use strict';
+  var C = window.COCU_SHELL || {};
+  var SESSION_KEY = C.key || 'cocu.portal.lock.v1';
+  var PASS_SHA256 = C.passHash || '';
+  var MODE = C.mode || 'app';      // 'portal' | 'app'
+  var root = document.documentElement;
+  var els = null;
+
+  function el(id) { return document.getElementById(id); }
+
+  function refs() {
+    if (!els) {
+      els = {
+        card: document.querySelector('.cocu-lock-card'),
+        form: el('cocuLockForm'),
+        input: el('cocuLockInput'),
+        err: el('cocuLockErr'),
+        btn: el('cocuLockSubmit'),
+        eye: el('cocuLockEye')
+      };
+    }
+    return els;
+  }
+
+  function readUnlocked() {
+    try { return sessionStorage.getItem(SESSION_KEY) === 'ok'; } catch (e) { return false; }
+  }
+  function writeUnlocked(on) {
+    try {
+      if (on) sessionStorage.setItem(SESSION_KEY, 'ok');
+      else sessionStorage.removeItem(SESSION_KEY);
+    } catch (e) { /* 저장이 막힌 화면에서는 새로 고칠 때마다 다시 잠깁니다 */ }
+  }
+
+  /* ---------- SHA-256 ---------- */
+  var K = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+  ];
+  function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
+
+  function utf8Bytes(str) {
+    if (typeof TextEncoder !== 'undefined') return new TextEncoder().encode(str);
+    var out = [], i, c, c2, cp;
+    for (i = 0; i < str.length; i++) {
+      c = str.charCodeAt(i);
+      if (c < 0x80) out.push(c);
+      else if (c < 0x800) out.push(0xc0 | (c >> 6), 0x80 | (c & 63));
+      else if (c >= 0xd800 && c <= 0xdbff && i + 1 < str.length) {
+        c2 = str.charCodeAt(++i);
+        cp = 0x10000 + ((c - 0xd800) << 10) + (c2 - 0xdc00);
+        out.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+      } else out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+    }
+    return out;
+  }
+
+  function sha256BytesFallback(msg) {
+    var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    var l = msg.length;
+    var total = (((l + 8) >> 6) + 1) << 6;
+    var m = new Uint8Array(total);
+    var i, t, w, a, b, c, d, e, f, g, h, s0, s1, ch, maj, t1, t2;
+    for (i = 0; i < l; i++) m[i] = msg[i];
+    m[l] = 0x80;
+    var bitsHi = Math.floor((l * 8) / 4294967296);
+    var bitsLo = (l * 8) >>> 0;
+    m[total - 8] = (bitsHi >>> 24) & 255; m[total - 7] = (bitsHi >>> 16) & 255;
+    m[total - 6] = (bitsHi >>> 8) & 255; m[total - 5] = bitsHi & 255;
+    m[total - 4] = (bitsLo >>> 24) & 255; m[total - 3] = (bitsLo >>> 16) & 255;
+    m[total - 2] = (bitsLo >>> 8) & 255; m[total - 1] = bitsLo & 255;
+
+    w = new Array(64);
+    for (i = 0; i < total; i += 64) {
+      for (t = 0; t < 16; t++) {
+        w[t] = (m[i + t * 4] << 24) | (m[i + t * 4 + 1] << 16) | (m[i + t * 4 + 2] << 8) | m[i + t * 4 + 3];
+      }
+      for (t = 16; t < 64; t++) {
+        s0 = rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3);
+        s1 = rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10);
+        w[t] = (w[t - 16] + s0 + w[t - 7] + s1) | 0;
+      }
+      a = H[0]; b = H[1]; c = H[2]; d = H[3]; e = H[4]; f = H[5]; g = H[6]; h = H[7];
+      for (t = 0; t < 64; t++) {
+        s1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        ch = (e & f) ^ (~e & g);
+        t1 = (h + s1 + ch + K[t] + w[t]) | 0;
+        s0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        maj = (a & b) ^ (a & c) ^ (b & c);
+        t2 = (s0 + maj) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    var hex = '';
+    for (i = 0; i < 8; i++) hex += ('00000000' + (H[i] >>> 0).toString(16)).slice(-8);
+    return hex;
+  }
+
+  function sha256Hex(text) {
+    var bytes = utf8Bytes(String(text));
+    if (window.crypto && window.crypto.subtle && window.crypto.subtle.digest) {
+      return window.crypto.subtle.digest('SHA-256', bytes).then(function (buf) {
+        var view = new Uint8Array(buf), out = '', i;
+        for (i = 0; i < view.length; i++) out += ('0' + view[i].toString(16)).slice(-2);
+        return out;
+      }).catch(function () { return sha256BytesFallback(bytes); });
+    }
+    return Promise.resolve(sha256BytesFallback(bytes));
+  }
+
+  /* ---------- 잠금 화면 ---------- */
+  var unlockListeners = [];
+
+  function showLock(focusInput) {
+    root.classList.add('cocu-locked');
+    var r = refs();
+    if (r.input) r.input.value = '';
+    if (r.err) { r.err.hidden = true; r.err.textContent = '비밀번호가 맞지 않습니다.'; }
+    if (r.btn) r.btn.disabled = false;
+    if (focusInput !== false) {
+      setTimeout(function () {
+        var i = refs().input;
+        if (!i) return;
+        try { i.focus({ preventScroll: true }); } catch (e) { try { i.focus(); } catch (e2) {} }
+      }, 80);
+    }
+  }
+
+  function hideLock() {
+    root.classList.remove('cocu-locked');
+    var r = refs();
+    if (r.input) r.input.value = '';
+    if (r.err) r.err.hidden = true;
+  }
+
+  function lockNow() {
+    writeUnlocked(false);
+    showLock(true);
+    try { document.dispatchEvent(new CustomEvent('cocu:locked')); } catch (e) {}
+  }
+
+  function unlockedOk() {
+    hideLock();
+    try { document.dispatchEvent(new CustomEvent('cocu:unlocked')); } catch (e) {}
+    for (var i = 0; i < unlockListeners.length; i++) {
+      try { unlockListeners[i](); } catch (e) {}
+    }
+  }
+
+  function fail(msg) {
+    var r = refs();
+    if (!r.err) return;
+    r.err.textContent = msg || '비밀번호가 맞지 않습니다. 다시 확인해 주세요.';
+    r.err.hidden = false;
+    if (r.card) {
+      r.card.classList.remove('shake');
+      void r.card.offsetWidth;
+      r.card.classList.add('shake');
+    }
+    if (r.input) {
+      try { r.input.focus({ preventScroll: true }); } catch (e) {}
+      try { r.input.select(); } catch (e) {}
+    }
+  }
+
+  function check(value) {
+    var raw = String(value || '').trim();
+    if (!raw) return Promise.resolve(false);
+    return sha256Hex(raw).then(function (h) {
+      if (h === PASS_SHA256) return true;
+      var lower = raw.toLowerCase();
+      if (lower === raw) return false;
+      return sha256Hex(lower).then(function (h2) { return h2 === PASS_SHA256; });
+    });
+  }
+
+  function submit() {
+    var r = refs();
+    if (!r.form || r.btn.disabled) return;
+    var value = r.input ? r.input.value : '';
+    if (!String(value).trim()) { fail('비밀번호를 입력해 주세요.'); return; }
+    r.btn.disabled = true;
+    if (r.err) r.err.hidden = true;
+    check(value).then(function (ok) {
+      if (r.btn) r.btn.disabled = false;
+      if (ok) { writeUnlocked(true); unlockedOk(); }
+      else { fail('비밀번호가 맞지 않습니다. 다시 확인해 주세요.'); }
+    }).catch(function () {
+      if (r.btn) r.btn.disabled = false;
+      fail('확인 중 문제가 생겼습니다. 다시 시도해 주세요.');
+    });
+  }
+
+  /* ---------- 토스트 ---------- */
+  var toastTimer = null;
+  function toast(msg) {
+    var t = el('cocuToast');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = 'cocuToast';
+      t.className = 'cocu-toast';
+      t.setAttribute('role', 'status');
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.classList.add('on');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('on'); }, 2600);
+  }
+
+  function bind() {
+    var r = refs();
+    if (r.form) r.form.addEventListener('submit', function (e) { e.preventDefault(); submit(); });
+    if (r.input) {
+      r.input.addEventListener('input', function () {
+        if (r.err && !r.err.hidden) r.err.hidden = true;
+      });
+    }
+    if (r.eye && r.input) {
+      r.eye.addEventListener('click', function () {
+        var show = r.input.type === 'password';
+        r.input.type = show ? 'text' : 'password';
+        r.eye.textContent = show ? '숨기기' : '보기';
+        r.eye.setAttribute('aria-pressed', show ? 'true' : 'false');
+        try { r.input.focus({ preventScroll: true }); } catch (e) {}
+      });
+    }
+    var btns = [el('cocuLockBtn'), el('portalLock')];
+    for (var i = 0; i < btns.length; i++) {
+      if (btns[i]) btns[i].addEventListener('click', function (e) { e.preventDefault(); lockNow(); });
+    }
+    /* 피클 앱 전용 딥링크(prompt:…)는 웹에서 동작하지 않습니다 → 안내만 */
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="prompt:"]') : null;
+      if (!a) return;
+      e.preventDefault();
+      toast('이 버튼은 피클 앱 안에서만 동작해요. 웹에서는 화면을 그대로 쓰시면 됩니다.');
+    });
+    /* 뒤로 가기 캐시로 돌아왔을 때 상태 재확인 */
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted && !readUnlocked()) showLock(false);
+    });
+  }
+
+  function boot() {
+    bind();
+    if (readUnlocked()) {
+      root.classList.remove('cocu-locked');
+      try { document.dispatchEvent(new CustomEvent('cocu:unlocked')); } catch (e) {}
+    } else {
+      var fine = window.matchMedia && window.matchMedia('(pointer:fine)').matches;
+      showLock(fine ? true : false);
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+
+  /* 테스트용 핸들 */
+  window.__COCU_SHELL__ = {
+    hash: sha256Hex,
+    isUnlocked: readUnlocked,
+    lock: lockNow,
+    unlock: function () { writeUnlocked(true); unlockedOk(); },
+    toast: toast,
+    key: SESSION_KEY,
+    mode: MODE,
+    passHash: PASS_SHA256
+  };
+})();
+</script>
+</body>
+</html>

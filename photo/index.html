@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>메이투 뷰티 포토 스튜디오</title>
+<style>
+  :root {
+    --bg: #0c0c10;
+    --surface: #16161d;
+    --surface-2: #20202a;
+    --border: rgba(255, 255, 255, 0.08);
+    --text: #f5f5f7;
+    --muted: #9898a6;
+    --accent: #ff4d8d;
+    --accent-2: #ff85b3;
+    --accent-soft: rgba(255, 77, 141, 0.16);
+    --ok: #34d399;
+    --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    user-select: none;
+  }
+
+  .app {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100dvh;
+    background: var(--bg);
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: max(10px, env(safe-area-inset-top)) 14px 10px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    z-index: 10;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #ffa0c5);
+    box-shadow: 0 0 12px rgba(255, 77, 141, 0.7);
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: transform 0.1s ease, background 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .btn:active { transform: scale(0.96); }
+
+  .btn.primary {
+    background: linear-gradient(135deg, var(--accent), #ff2e79);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(255, 77, 141, 0.35);
+  }
+
+  .btn.ghost { background: transparent; }
+  .btn:disabled { opacity: 0.4; cursor: default; }
+
+  .workspace {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  @media (min-width: 860px) {
+    .workspace { flex-direction: row; }
+  }
+
+  .stage {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    background:
+      radial-gradient(circle at 50% 45%, rgba(255, 77, 141, 0.06), transparent 60%),
+      var(--bg);
+    overflow: hidden;
+  }
+
+  .canvas-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+    background: #121218;
+  }
+
+  canvas {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    touch-action: none;
+  }
+
+  .stage-badges {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  .pill {
+    pointer-events: auto;
+    background: rgba(16, 16, 22, 0.78);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .pill.active {
+    background: var(--accent);
+    border-color: transparent;
+    color: #fff;
+  }
+
+  /* Leg stretch guide lines */
+  .leg-guides {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    display: none;
+  }
+
+  .leg-guides.show { display: block; }
+
+  .leg-band {
+    position: absolute;
+    left: 0;
+    right: 0;
+    background: rgba(255, 77, 141, 0.14);
+    border-top: 2px dashed rgba(255, 133, 179, 0.95);
+    border-bottom: 2px dashed rgba(255, 133, 179, 0.95);
+  }
+
+  .leg-tag {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 77, 141, 0.9);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 999px;
+  }
+
+  .brush-cursor {
+    position: fixed;
+    border: 2px solid rgba(255, 255, 255, 0.92);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    display: none;
+    z-index: 50;
+  }
+
+  .dock {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding-bottom: env(safe-area-inset-bottom);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+  }
+
+  @media (min-width: 860px) {
+    .dock {
+      width: 340px;
+      border-top: none;
+      border-left: 1px solid var(--border);
+      padding-bottom: 0;
+    }
+  }
+
+  .panel {
+    padding: 12px 14px 10px;
+    min-height: 122px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  @media (min-width: 860px) {
+    .panel {
+      flex: 1;
+      justify-content: flex-start;
+      overflow-y: auto;
+      padding: 16px;
+    }
+  }
+
+  .strip {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .strip::-webkit-scrollbar { display: none; }
+
+  @media (min-width: 860px) {
+    .strip { flex-wrap: wrap; overflow-x: visible; }
+  }
+
+  .chip {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 11px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    min-width: 70px;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .chip.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .chip-swatch {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .slider-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .slider-row {
+    display: grid;
+    grid-template-columns: 76px 1fr 42px;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .slider-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #d6d6e0;
+  }
+
+  .slider-val {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent-2);
+    text-align: right;
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    border-radius: 999px;
+    background: #2f2f3d;
+    outline: none;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid var(--accent);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+  }
+
+  .hint-box {
+    font-size: 11.5px;
+    color: var(--muted);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 7px 10px;
+    line-height: 1.4;
+  }
+
+  .row-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .row-actions .btn {
+    flex: 1;
+    justify-content: center;
+    padding: 8px 10px;
+  }
+
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    border-top: 1px solid var(--border);
+    background: #121218;
+  }
+
+  .tab-btn {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 9px 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+  }
+
+  .tab-btn.active { color: var(--accent-2); }
+  .tab-ico { font-size: 16px; line-height: 1; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(170px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(10px);
+    background: rgba(24, 24, 32, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 60;
+    white-space: nowrap;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .hidden { display: none !important; }
+</style>
+<!-- cocu-shell:injected -->
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23A98544'/%3E%3Ctext x='50' y='70' font-size='58' font-family='system-ui' font-weight='700' text-anchor='middle' fill='%23fff'%3EC%3C/text%3E%3C/svg%3E">
+<style id="cocu-shell-style">
+/* ============================================================
+   COCU 미니앱 포털 — 공통 셸(잠금 화면 · 포털 이동 · 토스트)
+   모든 페이지에 build.py가 그대로 인라인 주입합니다.
+   테마 변수에 기대지 않고 고정 색을 씁니다(각 앱의 테마와 무관).
+   ============================================================ */
+
+/* 잠금 중에는 본문을 감춥니다. (잠금 화면만 다시 보이게) */
+html.cocu-locked body{visibility:hidden !important}
+html.cocu-locked .cocu-lock-screen{visibility:visible !important}
+html.cocu-locked .cocu-nav{display:none !important}
+
+.cocu-lock-screen{
+  position:fixed; inset:0; z-index:2147483000; display:none; place-items:center;
+  padding:24px; overflow:auto; visibility:visible;
+  background:
+    radial-gradient(760px 520px at 78% -8%, rgba(169,133,68,.16), transparent 62%),
+    radial-gradient(700px 520px at 8% 108%, rgba(47,211,180,.09), transparent 60%),
+    #FAF8F3;
+  color:#211E19; -webkit-font-smoothing:antialiased;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,"Segoe UI",Roboto,sans-serif;
+}
+html.cocu-locked .cocu-lock-screen{display:grid}
+
+.cocu-lock-card{
+  width:min(388px,100%); background:#FFFFFF; border:1px solid #E6DFD1; border-radius:22px;
+  padding:32px 28px 24px; text-align:center; margin:auto;
+  box-shadow:0 26px 70px rgba(64,48,24,.16), 0 2px 6px rgba(64,48,24,.06);
+  animation:cocuLockIn .34s cubic-bezier(.2,.8,.25,1) both;
+}
+@keyframes cocuLockIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.cocu-lock-card.shake{animation:cocuLockShake .5s}
+@keyframes cocuLockShake{
+  10%,90%{transform:translateX(-2px)} 20%,80%{transform:translateX(4px)}
+  30%,50%,70%{transform:translateX(-6px)} 40%,60%{transform:translateX(6px)}
+}
+
+.cocu-lock-mark{
+  width:54px; height:54px; margin:0 auto 14px; border-radius:16px; display:grid; place-items:center;
+  background:linear-gradient(145deg,#C9A45F,#A98544); color:#fff;
+  font-weight:800; font-size:23px; letter-spacing:.5px;
+  box-shadow:0 10px 24px rgba(169,133,68,.30);
+}
+.cocu-lock-title{margin:0; font-size:19px; font-weight:780; letter-spacing:-.4px; color:#211E19; line-height:1.3}
+.cocu-lock-sub{margin:6px 0 0; font-size:12px; color:#8B8375; letter-spacing:.02em; line-height:1.5}
+.cocu-lock-sub em{font-style:normal; color:#A98544; font-weight:650}
+
+.cocu-lock-field{
+  display:flex; align-items:center; gap:6px; margin:20px 0 0; padding:0 8px 0 15px; height:50px;
+  border:1px solid #E6DFD1; border-radius:13px; background:#FAF8F3; transition:.16s;
+}
+.cocu-lock-field:focus-within{border-color:#A98544; background:#fff; box-shadow:0 0 0 4px rgba(169,133,68,.13)}
+.cocu-lock-field input{
+  flex:1; min-width:0; height:100%; border:0; background:transparent; outline:none; padding:0;
+  font:inherit; font-size:16px; letter-spacing:.18em; color:#211E19;
+}
+.cocu-lock-field input::placeholder{color:#C4BCAD; letter-spacing:.18em}
+.cocu-lock-eye{
+  flex:0 0 auto; border:0; background:transparent; color:#8B8375; cursor:pointer;
+  font-family:inherit; font-size:11.5px; font-weight:650; padding:7px 9px; border-radius:9px; transition:.14s;
+}
+.cocu-lock-eye:hover{background:#F1ECE1; color:#4A453C}
+
+.cocu-lock-err{margin:9px 2px 0; min-height:17px; font-size:12.5px; line-height:1.45; color:#B9563B}
+
+.cocu-lock-submit{
+  margin-top:11px; width:100%; height:48px; border:0; border-radius:13px; color:#fff; cursor:pointer;
+  font-family:inherit; font-size:15px; font-weight:750; letter-spacing:-.1px;
+  background:linear-gradient(145deg,#C9A45F,#A98544);
+  box-shadow:0 10px 24px rgba(169,133,68,.26); transition:.15s;
+}
+.cocu-lock-submit:hover{filter:brightness(1.045)}
+.cocu-lock-submit:active{transform:translateY(1px)}
+.cocu-lock-submit:disabled{opacity:.6; cursor:progress}
+.cocu-lock-submit:focus-visible{outline:2px solid #A98544; outline-offset:3px}
+
+.cocu-lock-foot{margin:16px 0 0; font-size:11px; line-height:1.7; color:#9A9284}
+.cocu-lock-foot b{color:#6E675B; font-weight:650}
+.cocu-lock-back{
+  display:inline-block; margin-top:12px; font-size:11.5px; font-weight:700; color:#8A7346;
+  text-decoration:none; border-bottom:1px dotted #D9CDB4; padding-bottom:1px;
+}
+.cocu-lock-back:hover{color:#A98544; border-color:#A98544}
+
+/* ---------- 좌측 하단 포털 이동 · 잠금 ---------- */
+.cocu-nav{
+  position:fixed; left:10px; bottom:calc(10px + env(safe-area-inset-bottom, 0px));
+  z-index:2147482000; display:flex; gap:6px; opacity:.42; transition:opacity .18s;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,"Segoe UI",Roboto,sans-serif;
+}
+.cocu-nav:hover,.cocu-nav:focus-within{opacity:1}
+.cocu-nav a,.cocu-nav button{
+  display:inline-flex; align-items:center; gap:4px; height:30px; padding:0 10px; cursor:pointer;
+  border:1px solid #E6DFD1; border-radius:999px; background:rgba(255,255,255,.94); color:#5B5346;
+  font-family:inherit; font-size:11.5px; font-weight:700; text-decoration:none; line-height:1;
+  box-shadow:0 4px 14px rgba(64,48,24,.16); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  transition:.15s;
+}
+.cocu-nav a:hover,.cocu-nav button:hover{border-color:#C9A45F; color:#8A7346; background:#fff}
+.cocu-nav button{padding:0 9px}
+
+/* ---------- 토스트 ---------- */
+.cocu-toast{
+  position:fixed; left:50%; bottom:calc(52px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%) translateY(10px);
+  z-index:2147483600; max-width:min(420px,calc(100vw - 32px)); padding:11px 16px; border-radius:12px;
+  background:rgba(33,30,25,.94); color:#FBF8F2; font-size:12.5px; line-height:1.5; text-align:center;
+  box-shadow:0 14px 34px rgba(0,0,0,.28); opacity:0; pointer-events:none; transition:opacity .2s, transform .2s;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,"Segoe UI",Roboto,sans-serif;
+}
+.cocu-toast.on{opacity:1; transform:translateX(-50%) translateY(0)}
+
+@media (max-width:520px){
+  .cocu-lock-screen{padding:16px}
+  .cocu-lock-card{padding:27px 20px 20px; border-radius:20px}
+  .cocu-lock-title{font-size:18px}
+}
+@media (max-height:520px){
+  .cocu-lock-screen{align-items:start; padding-top:14px}
+  .cocu-lock-mark{width:44px;height:44px;font-size:19px;margin-bottom:10px}
+  .cocu-lock-card{padding:20px 20px 16px}
+}
+@media print{.cocu-nav,.cocu-lock-screen,.cocu-toast{display:none !important}}
+</style>
+<script>
+/* 첫 페인트 전에 잠금 상태를 반영 — 내용이 잠깐이라도 비치지 않게 */
+(function(){try{if(sessionStorage.getItem('cocu.portal.lock.v1')==='ok')return;}catch(e){}document.documentElement.classList.add('cocu-locked');})();
+</script>
+</head>
+<body>
+<!-- cocu-shell:injected -->
+<div class="cocu-lock-screen" id="cocuLockScreen" role="dialog" aria-modal="true" aria-labelledby="cocuLockTitle">
+  <form class="cocu-lock-card" id="cocuLockForm" autocomplete="off" novalidate>
+    <div class="cocu-lock-mark" aria-hidden="true">C</div>
+    <h1 class="cocu-lock-title" id="cocuLockTitle">메이투 뷰티 포토 스튜디오</h1>
+    <p class="cocu-lock-sub"><em>beauty studio</em> · 비밀번호를 입력해 주세요</p>
+    <div class="cocu-lock-field">
+      <input id="cocuLockInput" type="password" name="pw" inputmode="text" enterkeyhint="go"
+             autocomplete="current-password" autocapitalize="none" autocorrect="off"
+             spellcheck="false" maxlength="64" placeholder="••••"
+             aria-label="비밀번호" aria-describedby="cocuLockErr">
+      <button type="button" class="cocu-lock-eye" id="cocuLockEye" aria-pressed="false">보기</button>
+    </div>
+    <p class="cocu-lock-err" id="cocuLockErr" role="alert" hidden>비밀번호가 맞지 않습니다.</p>
+    <button type="submit" class="cocu-lock-submit" id="cocuLockSubmit">들어가기</button>
+    <p class="cocu-lock-foot">🔒 포털에서 한 번 풀면 <b>이 탭을 닫을 때까지</b> 모든 앱이 열립니다</p>
+    <a class="cocu-lock-back" href="../">← 코쿠 포털로 돌아가기</a>
+  </form>
+</div>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span class="brand-title">뷰티 포토 스튜디오</span>
+    </div>
+    <div class="top-actions">
+      <label class="btn" for="fileInput">📷 사진 열기</label>
+      <input id="fileInput" type="file" accept="image/*" class="hidden" />
+      <button class="btn ghost" id="undoBtn" disabled>↩</button>
+      <button class="btn ghost" id="resetBtn">초기화</button>
+      <button class="btn primary" id="saveBtn">저장</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="stage" id="stage">
+      <div class="stage-badges">
+        <span class="pill" id="modeBadge">잡티 지우기</span>
+        <button class="pill" id="compareBtn">👀 꾹 눌러 원본 비교</button>
+      </div>
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="canvas"></canvas>
+        <div class="leg-guides" id="legGuides">
+          <div class="leg-band" id="legBand"><span class="leg-tag" id="legTag">늘릴 다리 구간</span></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="dock">
+      <div class="panel" id="panel"></div>
+      <nav class="tabs" id="tabs">
+        <button class="tab-btn active" data-tab="spot"><span class="tab-ico">🩹</span><span>잡티</span></button>
+        <button class="tab-btn" data-tab="shape"><span class="tab-ico">🪄</span><span>쉐이프</span></button>
+        <button class="tab-btn" data-tab="legs"><span class="tab-ico">🦵</span><span>다리길이</span></button>
+        <button class="tab-btn" data-tab="beauty"><span class="tab-ico">✨</span><span>피부·필터</span></button>
+        <button class="tab-btn" data-tab="deco"><span class="tab-ico">🖼️</span><span>자르기·색감</span></button>
+      </nav>
+    </aside>
+  </main>
+</div>
+
+<div class="brush-cursor" id="brushCursor"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  const stage = document.getElementById('stage');
+  const panel = document.getElementById('panel');
+  const modeBadge = document.getElementById('modeBadge');
+  const compareBtn = document.getElementById('compareBtn');
+  const undoBtn = document.getElementById('undoBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const saveBtn = document.getElementById('saveBtn');
+  const fileInput = document.getElementById('fileInput');
+  const brushCursor = document.getElementById('brushCursor');
+  const legGuides = document.getElementById('legGuides');
+  const legBand = document.getElementById('legBand');
+  const legTag = document.getElementById('legTag');
+  const toastEl = document.getElementById('toast');
+
+  const MAX_DIM = 1280;
+
+  let origImageData = null;   // Current base pixels (includes brush/shape/applied leg stretch)
+  let trueOrigData = null;    // Original loaded photo
+  let historyStack = [];
+  let currentTab = 'spot';
+  let isComparing = false;
+  let renderPending = false;
+
+  const state = {
+    // 1. Spot healing & Circle object erase
+    spotSize: 28,
+    spotMode: 'heal', // 'heal' | 'smooth' | 'erase'
+    // 2. Shape (Liquify)
+    shapeMode: 'push', // 'push' | 'pinch' | 'bulge'
+    shapeSize: 54,
+    shapeStrength: 55,
+    // 3. Leg Lengthen
+    legStart: 56,   // % of height
+    legEnd: 88,     // % of height
+    legStretch: 0,  // 0 ~ 35 (%)
+    // 4. Beauty & Preset
+    preset: 'original',
+    smooth: 0,
+    toneup: 0,
+    blush: 0,
+    // 5. Color & Crop
+    brightness: 0,
+    contrast: 0,
+    saturation: 0,
+    warmth: 0,
+    frame: 'none'
+  };
+
+  const PRESETS = [
+    { id: 'original', name: '원본', color: 'linear-gradient(135deg,#555,#333)', vals: { smooth:0, toneup:0, blush:0, brightness:0, contrast:0, saturation:0, warmth:0 } },
+    { id: 'pure', name: '청순 톤업', color: 'linear-gradient(135deg,#ffd6e7,#fff0f6)', vals: { smooth:45, toneup:38, blush:22, brightness:10, contrast:-4, saturation:8, warmth:6 } },
+    { id: 'mochi', name: '모찌 피부', color: 'linear-gradient(135deg,#ffe4d6,#fff6ef)', vals: { smooth:65, toneup:32, blush:16, brightness:8, contrast:-6, saturation:4, warmth:10 } },
+    { id: 'studio', name: '맑은 스튜디오', color: 'linear-gradient(135deg,#dff2ff,#f7fbff)', vals: { smooth:30, toneup:26, blush:8, brightness:12, contrast:10, saturation:6, warmth:-12 } },
+    { id: 'film', name: '필름 감성', color: 'linear-gradient(135deg,#e8c39e,#9c7a54)', vals: { smooth:18, toneup:10, blush:10, brightness:4, contrast:14, saturation:-14, warmth:24 } }
+  ];
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => toastEl.classList.remove('show'), 1800);
+  }
+
+  function clamp(v) {
+    return v < 0 ? 0 : v > 255 ? 255 : v | 0;
+  }
+
+  // Demo full-body / portrait studio sample so spot, shape, and leg stretch can all be tested right away
+  function createDemoImage() {
+    const w = 720, h = 960;
+    const off = document.createElement('canvas');
+    off.width = w; off.height = h;
+    const c = off.getContext('2d');
+
+    const bg = c.createLinearGradient(0, 0, w, h);
+    bg.addColorStop(0, '#f7e9ef');
+    bg.addColorStop(0.6, '#ece1ef');
+    bg.addColorStop(1, '#dfd6ea');
+    c.fillStyle = bg;
+    c.fillRect(0, 0, w, h);
+
+    // Subtle studio floor line
+    c.fillStyle = 'rgba(255,255,255,0.45)';
+    c.fillRect(0, 790, w, 170);
+
+    // Hair & Head
+    c.fillStyle = '#33252a';
+    c.beginPath(); c.ellipse(w/2, 200, 74, 92, 0, 0, Math.PI*2); c.fill();
+    c.fillStyle = '#fbdccd';
+    c.beginPath(); c.ellipse(w/2, 205, 52, 65, 0, 0, Math.PI*2); c.fill();
+    // Sample blemish dot on cheek for testing spot heal!
+    c.fillStyle = 'rgba(180, 92, 92, 0.65)';
+    c.beginPath(); c.arc(w/2 + 22, 215, 4.5, 0, Math.PI*2); c.fill();
+
+    // Eyes & lips
+    c.fillStyle = '#2a1f24';
+    c.beginPath(); c.arc(w/2 - 20, 198, 5, 0, Math.PI*2); c.fill();
+    c.beginPath(); c.arc(w/2 + 20, 198, 5, 0, Math.PI*2); c.fill();
+    c.fillStyle = '#df687f';
+    c.beginPath(); c.ellipse(w/2, 238, 12, 5, 0, 0, Math.PI*2); c.fill();
+
+    // Dress / Torso
+    c.fillStyle = '#ffffff';
+    c.beginPath();
+    c.moveTo(w/2 - 66, 295);
+    c.lineTo(w/2 + 66, 295);
+    c.lineTo(w/2 + 95, 520);
+    c.lineTo(w/2 - 95, 520);
+    c.closePath();
+    c.fill();
+
+    // Legs (right inside the 56%~88% leg zone!)
+    c.fillStyle = '#f3cbb9';
+    c.fillRect(w/2 - 48, 520, 34, 300);
+    c.fillRect(w/2 + 14, 520, 34, 300);
+
+    // Shoes
+    c.fillStyle = '#ff4d8d';
+    c.beginPath(); c.ellipse(w/2 - 31, 830, 24, 12, 0, 0, Math.PI*2); c.fill();
+    c.beginPath(); c.ellipse(w/2 + 31, 830, 24, 12, 0, 0, Math.PI*2); c.fill();
+
+    c.fillStyle = 'rgba(40, 30, 38, 0.55)';
+    c.font = '600 20px Pretendard, sans-serif';
+    c.textAlign = 'center';
+    c.fillText('샘플 이미지 · 상단 [사진 열기]로 내 사진 불러오기', w/2, h - 32);
+
+    loadImageData(c.getImageData(0, 0, w, h));
+  }
+
+  function loadImageData(imgData, keepTrueOrig = false) {
+    origImageData = new ImageData(new Uint8ClampedArray(imgData.data), imgData.width, imgData.height);
+    if (!keepTrueOrig) {
+      trueOrigData = new ImageData(new Uint8ClampedArray(imgData.data), imgData.width, imgData.height);
+      historyStack = [];
+    }
+    updateUndoBtn();
+    scheduleRender();
+  }
+
+  function pushHistory() {
+    if (!origImageData) return;
+    historyStack.push(new ImageData(new Uint8ClampedArray(origImageData.data), origImageData.width, origImageData.height));
+    if (historyStack.length > 15) historyStack.shift();
+    updateUndoBtn();
+  }
+
+  function updateUndoBtn() {
+    undoBtn.disabled = historyStack.length === 0;
+  }
+
+  function fitCanvasDisplay() {
+    const w = canvas.width, h = canvas.height;
+    if (!w || !h) return;
+    const rect = stage.getBoundingClientRect();
+    const maxW = Math.max(120, rect.width - 24);
+    const maxH = Math.max(120, rect.height - 24);
+    const ratio = Math.min(maxW / w, maxH / h);
+    canvas.style.width = Math.round(w * ratio) + 'px';
+    canvas.style.height = Math.round(h * ratio) + 'px';
+    updateLegGuidesUI();
+  }
+
+  function updateLegGuidesUI() {
+    if (currentTab === 'legs' && !isComparing) {
+      legGuides.classList.add('show');
+      const topPct = Math.min(state.legStart, state.legEnd - 5);
+      const botPct = Math.max(state.legEnd, topPct + 5);
+      legBand.style.top = topPct + '%';
+      legBand.style.height = (botPct - topPct) + '%';
+      legTag.textContent = state.legStretch > 0 ? `+${state.legStretch}% 늘리는 중` : '다리 구간';
+    } else {
+      legGuides.classList.remove('show');
+    }
+  }
+
+  window.addEventListener('resize', fitCanvasDisplay);
+
+  function boxBlur(src, w, h, radius) {
+    const out = new Uint8ClampedArray(src.length);
+    const tmp = new Uint8ClampedArray(src.length);
+    const div = radius * 2 + 1;
+    for (let y = 0; y < h; y++) {
+      let r = 0, g = 0, b = 0;
+      const row = y * w;
+      for (let i = -radius; i <= radius; i++) {
+        const x = Math.min(w - 1, Math.max(0, i));
+        const idx = (row + x) * 4;
+        r += src[idx]; g += src[idx + 1]; b += src[idx + 2];
+      }
+      for (let x = 0; x < w; x++) {
+        const idx = (row + x) * 4;
+        tmp[idx] = r / div; tmp[idx + 1] = g / div; tmp[idx + 2] = b / div; tmp[idx + 3] = 255;
+        const xOut = Math.max(0, x - radius);
+        const xIn = Math.min(w - 1, x + radius + 1);
+        const iOut = (row + xOut) * 4;
+        const iIn = (row + xIn) * 4;
+        r += src[iIn] - src[iOut]; g += src[iIn + 1] - src[iOut + 1]; b += src[iIn + 2] - src[iOut + 2];
+      }
+    }
+    for (let x = 0; x < w; x++) {
+      let r = 0, g = 0, b = 0;
+      for (let i = -radius; i <= radius; i++) {
+        const y = Math.min(h - 1, Math.max(0, i));
+        const idx = (y * w + x) * 4;
+        r += tmp[idx]; g += tmp[idx + 1]; b += tmp[idx + 2];
+      }
+      for (let y = 0; y < h; y++) {
+        const idx = (y * w + x) * 4;
+        out[idx] = r / div; out[idx + 1] = g / div; out[idx + 2] = b / div; out[idx + 3] = 255;
+        const yOut = Math.max(0, y - radius);
+        const yIn = Math.min(h - 1, y + radius + 1);
+        const iOut = (yOut * w + x) * 4;
+        const iIn = (yIn * w + x) * 4;
+        r += tmp[iIn] - tmp[iOut]; g += tmp[iIn + 1] - tmp[iOut + 1]; b += tmp[iIn + 2] - tmp[iOut + 2];
+      }
+    }
+    return out;
+  }
+
+  // Leg-stretch vertical resample of an ImageData
+  function stretchLegsImageData(srcImg, startPct, endPct, stretchPct) {
+    if (stretchPct <= 0) return srcImg;
+    const w = srcImg.width;
+    const h = srcImg.height;
+    const sY = Math.round((Math.min(startPct, endPct - 5) / 100) * h);
+    const eY = Math.round((Math.max(endPct, startPct + 5) / 100) * h);
+    const bandH = Math.max(10, eY - sY);
+    const extraH = Math.round(bandH * (stretchPct / 100));
+    const newH = h + extraH;
+    const newBandH = bandH + extraH;
+
+    const src = srcImg.data;
+    const out = new Uint8ClampedArray(w * newH * 4);
+
+    for (let y = 0; y < newH; y++) {
+      let sy;
+      if (y < sY) {
+        sy = y;
+      } else if (y < sY + newBandH) {
+        sy = sY + ((y - sY) / newBandH) * bandH;
+      } else {
+        sy = eY + (y - (sY + newBandH));
+      }
+      const y0 = Math.min(h - 1, Math.max(0, Math.floor(sy)));
+      const y1 = Math.min(h - 1, y0 + 1);
+      const frac = sy - y0;
+      const dstRow = y * w * 4;
+      const r0 = y0 * w * 4;
+      const r1 = y1 * w * 4;
+      for (let x = 0; x < w * 4; x++) {
+        out[dstRow + x] = src[r0 + x] * (1 - frac) + src[r1 + x] * frac;
+      }
+    }
+    return new ImageData(out, w, newH);
+  }
+
+  function scheduleRender() {
+    if (renderPending) return;
+    renderPending = true;
+    requestAnimationFrame(() => {
+      renderPending = false;
+      render();
+    });
+  }
+
+  function render() {
+    if (!origImageData) return;
+    if (isComparing && trueOrigData) {
+      canvas.width = trueOrigData.width;
+      canvas.height = trueOrigData.height;
+      ctx.putImageData(trueOrigData, 0, 0);
+      fitCanvasDisplay();
+      return;
+    }
+
+    const base = state.legStretch > 0
+      ? stretchLegsImageData(origImageData, state.legStart, state.legEnd, state.legStretch)
+      : origImageData;
+
+    const w = base.width;
+    const h = base.height;
+    const src = base.data;
+    const out = new Uint8ClampedArray(src.length);
+
+    const blurred = state.smooth > 0 ? boxBlur(src, w, h, state.smooth > 45 ? 4 : 3) : null;
+    const smoothAmt = state.smooth / 100;
+    const toneAmt = state.toneup / 100;
+    const blushAmt = state.blush / 100;
+    const brightOffset = state.brightness * 1.1;
+    const contrastFactor = Math.pow((100 + state.contrast) / 100, 1.3);
+    const satFactor = 1 + state.saturation / 100;
+    const warmAmt = state.warmth * 0.55;
+
+    for (let i = 0; i < src.length; i += 4) {
+      let r = src[i], g = src[i + 1], b = src[i + 2];
+
+      if (blurred && smoothAmt > 0) {
+        const br = blurred[i], bg = blurred[i + 1], bb = blurred[i + 2];
+        const diff = (Math.abs(r - br) + Math.abs(g - bg) + Math.abs(b - bb)) / 3;
+        const mix = smoothAmt * 0.82 * Math.max(0, 1 - diff / 28);
+        r += (br - r) * mix;
+        g += (bg - g) * mix;
+        b += (bb - b) * mix;
+      }
+
+      if (toneAmt > 0) {
+        const lift = toneAmt * 34;
+        r += lift * (1 - r / 290);
+        g += lift * (1 - g / 290);
+        b += lift * (1 - b / 280);
+      }
+
+      if (blushAmt > 0) {
+        r += blushAmt * 14;
+        g += blushAmt * 2;
+        b += blushAmt * 6;
+      }
+
+      r = (r - 128) * contrastFactor + 128 + brightOffset;
+      g = (g - 128) * contrastFactor + 128 + brightOffset;
+      b = (b - 128) * contrastFactor + 128 + brightOffset;
+
+      if (warmAmt !== 0) { r += warmAmt; b -= warmAmt; }
+      if (satFactor !== 1) {
+        const luma = 0.299 * r + 0.587 * g + 0.114 * b;
+        r = luma + (r - luma) * satFactor;
+        g = luma + (g - luma) * satFactor;
+        b = luma + (b - luma) * satFactor;
+      }
+
+      out[i] = clamp(r); out[i + 1] = clamp(g); out[i + 2] = clamp(b); out[i + 3] = 255;
+    }
+
+    canvas.width = w;
+    canvas.height = h;
+    ctx.putImageData(new ImageData(out, w, h), 0, 0);
+
+    if (state.frame === 'minimal') {
+      const pad = Math.round(Math.min(w, h) * 0.035);
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = pad * 2;
+      ctx.strokeRect(0, 0, w, h);
+    } else if (state.frame === 'polaroid') {
+      const side = Math.round(Math.min(w, h) * 0.045);
+      const bottom = Math.round(Math.min(w, h) * 0.14);
+      ctx.fillStyle = '#fafafa';
+      ctx.fillRect(0, 0, w, side);
+      ctx.fillRect(0, 0, side, h);
+      ctx.fillRect(w - side, 0, side, h);
+      ctx.fillRect(0, h - bottom, w, bottom);
+    }
+
+    fitCanvasDisplay();
+  }
+
+  // 1. Spot Healing (Blemish Remover), Circle Object Erase & 2. Shape Liquify
+  let brushing = false;
+  let lastPt = null;
+  let eraseMask = null; // Uint8Array(w*h) for circle object removal
+
+  function getCanvasCoords(e) {
+    const rect = canvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return {
+      x: ((clientX - rect.left) / rect.width) * origImageData.width,
+      y: ((clientY - rect.top) / rect.height) * origImageData.height,
+      clientX,
+      clientY
+    };
+  }
+
+  function applySpotHeal(pt) {
+    const w = origImageData.width, h = origImageData.height;
+    const data = origImageData.data;
+    const scale = w / 720;
+    const radius = Math.max(8, Math.round(state.spotSize * scale));
+    const r2 = radius * radius;
+
+    if (state.spotMode === 'heal') {
+      // Sample clean ring outside the blemish radius
+      let sr = 0, sg = 0, sb = 0, count = 0;
+      const outerR = radius + Math.max(4, Math.round(radius * 0.45));
+      for (let a = 0; a < 16; a++) {
+        const ang = (a / 16) * Math.PI * 2;
+        const sx = Math.min(w - 1, Math.max(0, Math.round(pt.x + Math.cos(ang) * outerR)));
+        const sy = Math.min(h - 1, Math.max(0, Math.round(pt.y + Math.sin(ang) * outerR)));
+        const idx = (sy * w + sx) * 4;
+        sr += data[idx]; sg += data[idx + 1]; sb += data[idx + 2]; count++;
+      }
+      const avgR = sr / count, avgG = sg / count, avgB = sb / count;
+
+      const minX = Math.max(0, Math.floor(pt.x - radius));
+      const maxX = Math.min(w - 1, Math.ceil(pt.x + radius));
+      const minY = Math.max(0, Math.floor(pt.y - radius));
+      const maxY = Math.min(h - 1, Math.ceil(pt.y + radius));
+
+      for (let py = minY; py <= maxY; py++) {
+        for (let px = minX; px <= maxX; px++) {
+          const dist2 = (px - pt.x) ** 2 + (py - pt.y) ** 2;
+          if (dist2 >= r2) continue;
+          const falloff = Math.pow(1 - Math.sqrt(dist2) / radius, 1.4) * 0.92;
+          const ox = Math.min(w - 1, Math.max(0, Math.round(pt.x + (px - pt.x) + (px >= pt.x ? outerR : -outerR) * 0.6)));
+          const oy = Math.min(h - 1, Math.max(0, Math.round(pt.y + (py - pt.y) + (py >= pt.y ? outerR : -outerR) * 0.6)));
+          const oIdx = (oy * w + ox) * 4;
+          const targetR = avgR * 0.65 + data[oIdx] * 0.35;
+          const targetG = avgG * 0.65 + data[oIdx + 1] * 0.35;
+          const targetB = avgB * 0.65 + data[oIdx + 2] * 0.35;
+
+          const idx = (py * w + px) * 4;
+          data[idx] = clamp(data[idx] + (targetR - data[idx]) * falloff);
+          data[idx + 1] = clamp(data[idx + 1] + (targetG - data[idx + 1]) * falloff);
+          data[idx + 2] = clamp(data[idx + 2] + (targetB - data[idx + 2]) * falloff);
+        }
+      }
+    } else if (state.spotMode === 'erase') {
+      if (!eraseMask || eraseMask.length !== w * h) eraseMask = new Uint8Array(w * h);
+      const minX = Math.max(0, Math.floor(pt.x - radius));
+      const maxX = Math.min(w - 1, Math.ceil(pt.x + radius));
+      const minY = Math.max(0, Math.floor(pt.y - radius));
+      const maxY = Math.min(h - 1, Math.ceil(pt.y + radius));
+      for (let py = minY; py <= maxY; py++) {
+        for (let px = minX; px <= maxX; px++) {
+          if ((px - pt.x) ** 2 + (py - pt.y) ** 2 <= r2) {
+            eraseMask[py * w + px] = 1;
+          }
+        }
+      }
+      // Draw translucent pink preview over masked region directly on canvas
+      scheduleRender();
+      return;
+    } else {
+      // Smooth brush
+      const minX = Math.max(1, Math.floor(pt.x - radius));
+      const maxX = Math.min(w - 2, Math.ceil(pt.x + radius));
+      const minY = Math.max(1, Math.floor(pt.y - radius));
+      const maxY = Math.min(h - 2, Math.ceil(pt.y + radius));
+      const copy = new Uint8ClampedArray(data);
+      for (let py = minY; py <= maxY; py++) {
+        for (let px = minX; px <= maxX; px++) {
+          const dist2 = (px - pt.x) ** 2 + (py - pt.y) ** 2;
+          if (dist2 >= r2) continue;
+          const falloff = (1 - dist2 / r2) * 0.45;
+          const idx = (py * w + px) * 4;
+          const up = ((py - 1) * w + px) * 4;
+          const dn = ((py + 1) * w + px) * 4;
+          const lf = (py * w + (px - 1)) * 4;
+          const rt = (py * w + (px + 1)) * 4;
+          for (let c = 0; c < 3; c++) {
+            const avg = (copy[up + c] + copy[dn + c] + copy[lf + c] + copy[rt + c]) * 0.25;
+            data[idx + c] = clamp(copy[idx + c] + (avg - copy[idx + c]) * falloff);
+          }
+        }
+      }
+    }
+    scheduleRender();
+  }
+
+  function applyShapeWarp(from, to) {
+    const w = origImageData.width, h = origImageData.height;
+    const data = origImageData.data;
+    const scale = w / 720;
+    const radius = Math.max(16, Math.round(state.shapeSize * scale));
+    const r2 = radius * radius;
+    const strength = state.shapeStrength / 100;
+
+    const minX = Math.max(0, Math.floor(to.x - radius));
+    const maxX = Math.min(w - 1, Math.ceil(to.x + radius));
+    const minY = Math.max(0, Math.floor(to.y - radius));
+    const maxY = Math.min(h - 1, Math.ceil(to.y + radius));
+    const copy = new Uint8ClampedArray(data);
+
+    if (state.shapeMode === 'push') {
+      const dx = to.x - from.x;
+      const dy = to.y - from.y;
+      if (Math.hypot(dx, dy) < 0.4) return;
+      for (let py = minY; py <= maxY; py++) {
+        for (let px = minX; px <= maxX; px++) {
+          const dist2 = (px - to.x) ** 2 + (py - to.y) ** 2;
+          if (dist2 >= r2) continue;
+          const falloff = Math.pow(1 - dist2 / r2, 2) * strength * 0.9;
+          const sx = Math.min(w - 1, Math.max(0, Math.round(px - dx * falloff)));
+          const sy = Math.min(h - 1, Math.max(0, Math.round(py - dy * falloff)));
+          const dIdx = (py * w + px) * 4;
+          const sIdx = (sy * w + sx) * 4;
+          data[dIdx] = copy[sIdx]; data[dIdx + 1] = copy[sIdx + 1]; data[dIdx + 2] = copy[sIdx + 2];
+        }
+      }
+    } else {
+      // Pinch (들어가기) or Bulge (나오기)
+      const dir = state.shapeMode === 'pinch' ? 1 : -1;
+      for (let py = minY; py <= maxY; py++) {
+        for (let px = minX; px <= maxX; px++) {
+          const vx = px - to.x;
+          const vy = py - to.y;
+          const dist2 = vx * vx + vy * vy;
+          if (dist2 >= r2 || dist2 < 1) continue;
+          const dist = Math.sqrt(dist2);
+          const factor = Math.pow(1 - dist / radius, 1.8) * strength * 0.22 * dir;
+          const sx = Math.min(w - 1, Math.max(0, Math.round(px + vx * factor)));
+          const sy = Math.min(h - 1, Math.max(0, Math.round(py + vy * factor)));
+          const dIdx = (py * w + px) * 4;
+          const sIdx = (sy * w + sx) * 4;
+          data[dIdx] = copy[sIdx]; data[dIdx + 1] = copy[sIdx + 1]; data[dIdx + 2] = copy[sIdx + 2];
+        }
+      }
+    }
+    scheduleRender();
+  }
+
+  function startBrush(e) {
+    if ((currentTab !== 'spot' && currentTab !== 'shape') || !origImageData) return;
+    e.preventDefault();
+    pushHistory();
+    brushing = true;
+    lastPt = getCanvasCoords(e);
+    if (currentTab === 'spot') applySpotHeal(lastPt);
+    else if (state.shapeMode !== 'push') applyShapeWarp(lastPt, lastPt);
+    updateBrushCursor(lastPt.clientX, lastPt.clientY, true);
+  }
+
+  function moveBrush(e) {
+    if (!brushing) return;
+    e.preventDefault();
+    const pt = getCanvasCoords(e);
+    if (currentTab === 'spot') applySpotHeal(pt);
+    else applyShapeWarp(lastPt, pt);
+    lastPt = pt;
+    updateBrushCursor(pt.clientX, pt.clientY, true);
+  }
+
+  function inpaintEraseMask() {
+    if (!origImageData || !eraseMask) return;
+    const w = origImageData.width, h = origImageData.height;
+    const data = origImageData.data;
+    const mask = new Uint8Array(eraseMask);
+    // Iterative onion-peel diffusion from boundary inward
+    let remaining = true;
+    let iter = 0;
+    while (remaining && iter < 120) {
+      remaining = false;
+      iter++;
+      const nextMask = new Uint8Array(mask);
+      for (let y = 1; y < h - 1; y++) {
+        for (let x = 1; x < w - 1; x++) {
+          const p = y * w + x;
+          if (!mask[p]) continue;
+          let sr = 0, sg = 0, sb = 0, cnt = 0;
+          const nb = [p - 1, p + 1, p - w, p + w, p - w - 1, p - w + 1, p + w - 1, p + w + 1];
+          for (let k = 0; k < nb.length; k++) {
+            const np = nb[k];
+            if (!mask[np]) {
+              const ni = np * 4;
+              sr += data[ni]; sg += data[ni + 1]; sb += data[ni + 2]; cnt++;
+            }
+          }
+          if (cnt > 0) {
+            const i = p * 4;
+            data[i] = clamp(sr / cnt);
+            data[i + 1] = clamp(sg / cnt);
+            data[i + 2] = clamp(sb / cnt);
+            nextMask[p] = 0;
+          } else {
+            remaining = true;
+          }
+        }
+      }
+      mask.set(nextMask);
+    }
+    eraseMask = null;
+    scheduleRender();
+    showToast('선택한 영역을 지우고 채웠어요 ✨');
+  }
+
+  function upscaleHD() {
+    if (!origImageData) return;
+    pushHistory();
+    const w = origImageData.width, h = origImageData.height;
+    const scale = Math.max(w, h) < 1600 ? 1.5 : 1.25;
+    const nw = Math.min(2048, Math.round(w * scale));
+    const nh = Math.min(2048, Math.round(h * scale));
+    const srcC = document.createElement('canvas');
+    srcC.width = w; srcC.height = h;
+    srcC.getContext('2d').putImageData(origImageData, 0, 0);
+    const dstC = document.createElement('canvas');
+    dstC.width = nw; dstC.height = nh;
+    const dc = dstC.getContext('2d');
+    dc.imageSmoothingEnabled = true;
+    dc.imageSmoothingQuality = 'high';
+    dc.drawImage(srcC, 0, 0, nw, nh);
+    const up = dc.getImageData(0, 0, nw, nh);
+    // Detail sharpen pass
+    const blurred = boxBlur(up.data, nw, nh, 1);
+    for (let i = 0; i < up.data.length; i += 4) {
+      up.data[i] = clamp(up.data[i] + (up.data[i] - blurred[i]) * 0.55);
+      up.data[i + 1] = clamp(up.data[i + 1] + (up.data[i + 1] - blurred[i + 1]) * 0.55);
+      up.data[i + 2] = clamp(up.data[i + 2] + (up.data[i + 2] - blurred[i + 2]) * 0.55);
+    }
+    loadImageData(up, true);
+    showToast(`화질 업그레이드 완료 (${nw}×${nh}) ✨`);
+  }
+
+  function endBrush() {
+    if (!brushing) return;
+    brushing = false;
+    lastPt = null;
+    brushCursor.style.display = 'none';
+    if (currentTab === 'spot' && state.spotMode === 'erase' && eraseMask) {
+      inpaintEraseMask();
+    }
+  }
+
+  function updateBrushCursor(cx, cy, show) {
+    if (!show) { brushCursor.style.display = 'none'; return; }
+    const rect = canvas.getBoundingClientRect();
+    const scale = rect.width / 720;
+    const sz = currentTab === 'spot' ? state.spotSize : state.shapeSize;
+    const dia = Math.max(18, sz * scale * 2);
+    brushCursor.style.width = dia + 'px';
+    brushCursor.style.height = dia + 'px';
+    brushCursor.style.left = cx + 'px';
+    brushCursor.style.top = cy + 'px';
+    brushCursor.style.display = 'block';
+  }
+
+  canvas.addEventListener('mousedown', startBrush);
+  window.addEventListener('mousemove', moveBrush);
+  window.addEventListener('mouseup', endBrush);
+  canvas.addEventListener('touchstart', startBrush, { passive: false });
+  window.addEventListener('touchmove', moveBrush, { passive: false });
+  window.addEventListener('touchend', endBrush);
+
+  function bakeLegStretch() {
+    if (!origImageData || state.legStretch <= 0) return;
+    pushHistory();
+    origImageData = stretchLegsImageData(origImageData, state.legStart, state.legEnd, state.legStretch);
+    state.legStretch = 0;
+    showToast('다리 길이 보정을 적용했어요 🦵');
+  }
+
+  function rotate90() {
+    if (!origImageData) return;
+    if (state.legStretch > 0) bakeLegStretch();
+    pushHistory();
+    const w = origImageData.width, h = origImageData.height;
+    const off = document.createElement('canvas');
+    off.width = h; off.height = w;
+    const c = off.getContext('2d');
+    const tmp = document.createElement('canvas');
+    tmp.width = w; tmp.height = h;
+    tmp.getContext('2d').putImageData(origImageData, 0, 0);
+    c.translate(h, 0); c.rotate(Math.PI / 2); c.drawImage(tmp, 0, 0);
+    loadImageData(c.getImageData(0, 0, h, w), true);
+    showToast('90° 회전했어요');
+  }
+
+  function flipH() {
+    if (!origImageData) return;
+    pushHistory();
+    const w = origImageData.width, h = origImageData.height;
+    const off = document.createElement('canvas');
+    off.width = w; off.height = h;
+    const c = off.getContext('2d');
+    const tmp = document.createElement('canvas');
+    tmp.width = w; tmp.height = h;
+    tmp.getContext('2d').putImageData(origImageData, 0, 0);
+    c.translate(w, 0); c.scale(-1, 1); c.drawImage(tmp, 0, 0);
+    loadImageData(c.getImageData(0, 0, w, h), true);
+    showToast('좌우 반전했어요');
+  }
+
+  function renderPanel() {
+    updateLegGuidesUI();
+    if (currentTab === 'spot') {
+      modeBadge.textContent = state.spotMode === 'erase' ? '동그라미 지우기 · 지울 곳 칠하고 떼기' : '잡티 지우기 · 톡톡 누르거나 문지르기';
+      panel.innerHTML = `
+        <div class="strip">
+          <button class="chip ${state.spotMode === 'heal' ? 'active' : ''}" data-smode="heal"><span>🩹</span><span>잡티 지우기</span></button>
+          <button class="chip ${state.spotMode === 'erase' ? 'active' : ''}" data-smode="erase"><span>⭕</span><span>동그라미 지우기</span></button>
+          <button class="chip ${state.spotMode === 'smooth' ? 'active' : ''}" data-smode="smooth"><span>🫧</span><span>모공·결 정돈</span></button>
+        </div>
+        <div class="slider-list">
+          ${sliderHTML('spotSize', '브러시 크기', 10, 80, 'px')}
+        </div>
+        <div class="hint-box">${state.spotMode === 'erase' ? '지우고 싶은 사물·사람을 동그랗게 칠하고 손을 떼면 주변 배경으로 메워져요.' : '지우고 싶은 잡티·점·트러블 위를 톡 누르거나 문지르면 주변 피부톤으로 자연스럽게 메워져요.'}</div>
+      `;
+      panel.querySelectorAll('[data-smode]').forEach(el => {
+        el.onclick = () => { state.spotMode = el.dataset.smode; renderPanel(); };
+      });
+      bindSliders();
+    } else if (currentTab === 'shape') {
+      modeBadge.textContent = '쉐이프 · 밀고 들어가고 나오게';
+      panel.innerHTML = `
+        <div class="strip">
+          <button class="chip ${state.shapeMode === 'push' ? 'active' : ''}" data-shmode="push"><span>🪄</span><span>밀기 (슬림)</span></button>
+          <button class="chip ${state.shapeMode === 'pinch' ? 'active' : ''}" data-shmode="pinch"><span>🔽</span><span>쑥 들어가기</span></button>
+          <button class="chip ${state.shapeMode === 'bulge' ? 'active' : ''}" data-shmode="bulge"><span>🔼</span><span>빵빵 나오기</span></button>
+        </div>
+        <div class="slider-list">
+          ${sliderHTML('shapeSize', '브러시 크기', 18, 120, 'px')}
+          ${sliderHTML('shapeStrength', '변형 강도', 10, 100, '%')}
+        </div>
+        <div class="hint-box">${state.shapeMode === 'push' ? '턱선·허리·팔뚝을 손가락으로 싹싹 밀어 쉐이프를 다듬으세요.' : state.shapeMode === 'pinch' ? '원하는 부위를 누르거나 문지르면 안쪽으로 쏙 들어가요.' : '볼륨감을 주고 싶은 부위를 누르거나 문지르면 자연스럽게 나와요.'}</div>
+      `;
+      panel.querySelectorAll('[data-shmode]').forEach(el => {
+        el.onclick = () => { state.shapeMode = el.dataset.shmode; renderPanel(); };
+      });
+      bindSliders();
+    } else if (currentTab === 'legs') {
+      modeBadge.textContent = '다리 길이 늘리기';
+      panel.innerHTML = `
+        <div class="slider-list">
+          ${sliderHTML('legStretch', '다리 늘리기', 0, 35, '%')}
+          ${sliderHTML('legStart', '구간 시작', 25, 80, '%')}
+          ${sliderHTML('legEnd', '구간 끝', 45, 96, '%')}
+        </div>
+        <div class="row-actions">
+          <button class="btn" id="legResetBtn">구간 초기화</button>
+          <button class="btn primary" id="legApplyBtn" ${state.legStretch === 0 ? 'disabled' : ''}>이대로 적용하기</button>
+        </div>
+      `;
+      document.getElementById('legResetBtn').onclick = () => {
+        state.legStart = 56; state.legEnd = 88; state.legStretch = 0;
+        renderPanel(); scheduleRender();
+      };
+      document.getElementById('legApplyBtn').onclick = () => {
+        bakeLegStretch(); renderPanel(); scheduleRender();
+      };
+      bindSliders();
+    } else if (currentTab === 'beauty') {
+      modeBadge.textContent = `피부·필터 · ${PRESETS.find(p => p.id === state.preset)?.name || '맞춤'}`;
+      panel.innerHTML = `
+        <div class="strip">${PRESETS.map(p => `
+          <button class="chip ${state.preset === p.id ? 'active' : ''}" data-preset="${p.id}">
+            <span class="chip-swatch" style="background:${p.color}"></span>
+            <span>${p.name}</span>
+          </button>
+        `).join('')}</div>
+        <div class="slider-list">
+          ${sliderHTML('smooth', '피부 매끈', 0, 100, '%')}
+          ${sliderHTML('toneup', '톤업 미백', 0, 100, '%')}
+          ${sliderHTML('blush', '생기 블러셔', 0, 100, '%')}
+        </div>
+      `;
+      panel.querySelectorAll('[data-preset]').forEach(el => {
+        el.onclick = () => {
+          const p = PRESETS.find(x => x.id === el.dataset.preset);
+          if (!p) return;
+          state.preset = p.id;
+          Object.assign(state, p.vals);
+          renderPanel(); scheduleRender();
+        };
+      });
+      bindSliders();
+    } else if (currentTab === 'deco') {
+      modeBadge.textContent = '자르기 · 색감 · 프레임';
+      panel.innerHTML = `
+        <div class="strip">
+          <button class="chip" id="actHD"><span>💎</span><span>화질 업그레이드</span></button>
+          <button class="chip" id="actRotate"><span>🔄</span><span>90° 회전</span></button>
+          <button class="chip" id="actFlip"><span>↔️</span><span>좌우 반전</span></button>
+          <button class="chip ${state.frame === 'none' ? 'active' : ''}" data-frame="none"><span>프레임 없음</span></button>
+          <button class="chip ${state.frame === 'minimal' ? 'active' : ''}" data-frame="minimal"><span>화이트</span></button>
+          <button class="chip ${state.frame === 'polaroid' ? 'active' : ''}" data-frame="polaroid"><span>폴라로이드</span></button>
+        </div>
+        <div class="slider-list">
+          ${sliderHTML('brightness', '밝기', -50, 50, '')}
+          ${sliderHTML('contrast', '대비', -50, 50, '')}
+          ${sliderHTML('saturation', '채도', -60, 60, '')}
+          ${sliderHTML('warmth', '색온도', -50, 50, '')}
+        </div>
+      `;
+      document.getElementById('actHD').onclick = upscaleHD;
+      document.getElementById('actRotate').onclick = rotate90;
+      document.getElementById('actFlip').onclick = flipH;
+      panel.querySelectorAll('[data-frame]').forEach(el => {
+        el.onclick = () => { state.frame = el.dataset.frame; renderPanel(); scheduleRender(); };
+      });
+      bindSliders();
+    }
+  }
+
+  function sliderHTML(key, label, min, max, unit) {
+    return `<div class="slider-row">
+      <span class="slider-label">${label}</span>
+      <input type="range" min="${min}" max="${max}" value="${state[key]}" data-key="${key}" data-unit="${unit}" />
+      <span class="slider-val" id="val-${key}">${state[key]}${unit}</span>
+    </div>`;
+  }
+
+  function bindSliders() {
+    panel.querySelectorAll('input[type="range"]').forEach(inp => {
+      inp.oninput = () => {
+        const k = inp.dataset.key;
+        const unit = inp.dataset.unit || '';
+        state[k] = Number(inp.value);
+        const vEl = document.getElementById('val-' + k);
+        if (vEl) vEl.textContent = state[k] + unit;
+        if (k === 'legStretch') {
+          const btn = document.getElementById('legApplyBtn');
+          if (btn) btn.disabled = state.legStretch === 0;
+        }
+        if (k !== 'spotSize' && k !== 'shapeSize' && k !== 'shapeStrength') {
+          if (k === 'smooth' || k === 'toneup' || k === 'blush' || k === 'brightness' || k === 'contrast' || k === 'saturation' || k === 'warmth') {
+            state.preset = 'custom';
+          }
+          updateLegGuidesUI();
+          scheduleRender();
+        }
+      };
+    });
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentTab = btn.dataset.tab;
+      renderPanel();
+    };
+  });
+
+  const startCompare = (e) => { e.preventDefault(); isComparing = true; compareBtn.classList.add('active'); compareBtn.textContent = '원본 보는 중'; updateLegGuidesUI(); render(); };
+  const stopCompare = () => { if (!isComparing) return; isComparing = false; compareBtn.classList.remove('active'); compareBtn.textContent = '👀 꾹 눌러 원본 비교'; updateLegGuidesUI(); render(); };
+  compareBtn.addEventListener('mousedown', startCompare);
+  window.addEventListener('mouseup', stopCompare);
+  compareBtn.addEventListener('touchstart', startCompare, { passive: false });
+  window.addEventListener('touchend', stopCompare);
+
+  undoBtn.onclick = () => {
+    if (historyStack.length === 0) return;
+    loadImageData(historyStack.pop(), true);
+    showToast('직전 작업으로 되돌렸어요');
+  };
+
+  resetBtn.onclick = () => {
+    if (!trueOrigData) return;
+    Object.assign(state, PRESETS[0].vals, { preset: 'original', frame: 'none', legStretch: 0, legStart: 56, legEnd: 88 });
+    loadImageData(trueOrigData, false);
+    renderPanel();
+    showToast('원본으로 초기화했어요');
+  };
+
+  fileInput.onchange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      let w = img.naturalWidth, h = img.naturalHeight;
+      if (w > MAX_DIM || h > MAX_DIM) {
+        const s = MAX_DIM / Math.max(w, h);
+        w = Math.round(w * s); h = Math.round(h * s);
+      }
+      const off = document.createElement('canvas');
+      off.width = w; off.height = h;
+      off.getContext('2d').drawImage(img, 0, 0, w, h);
+      loadImageData(off.getContext('2d').getImageData(0, 0, w, h));
+      URL.revokeObjectURL(url);
+      showToast('사진을 불러왔어요 ✨');
+    };
+    img.src = url;
+    fileInput.value = '';
+  };
+
+  saveBtn.onclick = () => {
+    if (!origImageData) return;
+    isComparing = false;
+    render();
+    canvas.toBlob((blob) => {
+      if (!blob) return;
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const ts = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
+      a.href = url;
+      a.download = `beauty-studio-${ts}.jpg`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      showToast('보정 사진을 저장했어요 💾');
+    }, 'image/jpeg', 0.94);
+  };
+
+  createDemoImage();
+  renderPanel();
+})();
+</script>
+
+<nav class="cocu-nav" aria-label="코쿠 포털 이동">
+  <a href="../" title="코쿠 포털로 돌아가기">← 포털</a>
+  <button type="button" id="cocuLockBtn" title="지금 잠그기" aria-label="지금 잠그기">🔒</button>
+</nav>
+
+<script>window.COCU_SHELL={key:'cocu.portal.lock.v1',passHash:'f4a70af7eedf89fd07fdb58dee6cc8e99a210a887b809a77788f1e499bcd1e49',mode:'app'};</script>
+<script>
+/* ============================================================
+   COCU 미니앱 포털 — 공통 셸 (비밀번호 잠금 · 포털 이동 · 토스트)
+   · 평문 비밀번호는 파일에 넣지 않습니다. SHA-256 해시만 비교합니다.
+   · 해제 상태는 sessionStorage(같은 origin = elly-ceo.github.io)에만 남습니다.
+     → 포털에서 한 번 풀면 /war-room/ /office/ … 모두 그대로 열립니다.
+   ⚠ 화면 가림용 잠금입니다. 소스를 열면 누구나 볼 수 있으니
+     진짜 비밀(고객 개인정보·API 키)은 이 페이지에 넣지 마세요.
+   ============================================================ */
+(function () {
+  'use strict';
+  var C = window.COCU_SHELL || {};
+  var SESSION_KEY = C.key || 'cocu.portal.lock.v1';
+  var PASS_SHA256 = C.passHash || '';
+  var MODE = C.mode || 'app';      // 'portal' | 'app'
+  var root = document.documentElement;
+  var els = null;
+
+  function el(id) { return document.getElementById(id); }
+
+  function refs() {
+    if (!els) {
+      els = {
+        card: document.querySelector('.cocu-lock-card'),
+        form: el('cocuLockForm'),
+        input: el('cocuLockInput'),
+        err: el('cocuLockErr'),
+        btn: el('cocuLockSubmit'),
+        eye: el('cocuLockEye')
+      };
+    }
+    return els;
+  }
+
+  function readUnlocked() {
+    try { return sessionStorage.getItem(SESSION_KEY) === 'ok'; } catch (e) { return false; }
+  }
+  function writeUnlocked(on) {
+    try {
+      if (on) sessionStorage.setItem(SESSION_KEY, 'ok');
+      else sessionStorage.removeItem(SESSION_KEY);
+    } catch (e) { /* 저장이 막힌 화면에서는 새로 고칠 때마다 다시 잠깁니다 */ }
+  }
+
+  /* ---------- SHA-256 ---------- */
+  var K = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+  ];
+  function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
+
+  function utf8Bytes(str) {
+    if (typeof TextEncoder !== 'undefined') return new TextEncoder().encode(str);
+    var out = [], i, c, c2, cp;
+    for (i = 0; i < str.length; i++) {
+      c = str.charCodeAt(i);
+      if (c < 0x80) out.push(c);
+      else if (c < 0x800) out.push(0xc0 | (c >> 6), 0x80 | (c & 63));
+      else if (c >= 0xd800 && c <= 0xdbff && i + 1 < str.length) {
+        c2 = str.charCodeAt(++i);
+        cp = 0x10000 + ((c - 0xd800) << 10) + (c2 - 0xdc00);
+        out.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+      } else out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+    }
+    return out;
+  }
+
+  function sha256BytesFallback(msg) {
+    var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    var l = msg.length;
+    var total = (((l + 8) >> 6) + 1) << 6;
+    var m = new Uint8Array(total);
+    var i, t, w, a, b, c, d, e, f, g, h, s0, s1, ch, maj, t1, t2;
+    for (i = 0; i < l; i++) m[i] = msg[i];
+    m[l] = 0x80;
+    var bitsHi = Math.floor((l * 8) / 4294967296);
+    var bitsLo = (l * 8) >>> 0;
+    m[total - 8] = (bitsHi >>> 24) & 255; m[total - 7] = (bitsHi >>> 16) & 255;
+    m[total - 6] = (bitsHi >>> 8) & 255; m[total - 5] = bitsHi & 255;
+    m[total - 4] = (bitsLo >>> 24) & 255; m[total - 3] = (bitsLo >>> 16) & 255;
+    m[total - 2] = (bitsLo >>> 8) & 255; m[total - 1] = bitsLo & 255;
+
+    w = new Array(64);
+    for (i = 0; i < total; i += 64) {
+      for (t = 0; t < 16; t++) {
+        w[t] = (m[i + t * 4] << 24) | (m[i + t * 4 + 1] << 16) | (m[i + t * 4 + 2] << 8) | m[i + t * 4 + 3];
+      }
+      for (t = 16; t < 64; t++) {
+        s0 = rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3);
+        s1 = rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10);
+        w[t] = (w[t - 16] + s0 + w[t - 7] + s1) | 0;
+      }
+      a = H[0]; b = H[1]; c = H[2]; d = H[3]; e = H[4]; f = H[5]; g = H[6]; h = H[7];
+      for (t = 0; t < 64; t++) {
+        s1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        ch = (e & f) ^ (~e & g);
+        t1 = (h + s1 + ch + K[t] + w[t]) | 0;
+        s0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        maj = (a & b) ^ (a & c) ^ (b & c);
+        t2 = (s0 + maj) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    var hex = '';
+    for (i = 0; i < 8; i++) hex += ('00000000' + (H[i] >>> 0).toString(16)).slice(-8);
+    return hex;
+  }
+
+  function sha256Hex(text) {
+    var bytes = utf8Bytes(String(text));
+    if (window.crypto && window.crypto.subtle && window.crypto.subtle.digest) {
+      return window.crypto.subtle.digest('SHA-256', bytes).then(function (buf) {
+        var view = new Uint8Array(buf), out = '', i;
+        for (i = 0; i < view.length; i++) out += ('0' + view[i].toString(16)).slice(-2);
+        return out;
+      }).catch(function () { return sha256BytesFallback(bytes); });
+    }
+    return Promise.resolve(sha256BytesFallback(bytes));
+  }
+
+  /* ---------- 잠금 화면 ---------- */
+  var unlockListeners = [];
+
+  function showLock(focusInput) {
+    root.classList.add('cocu-locked');
+    var r = refs();
+    if (r.input) r.input.value = '';
+    if (r.err) { r.err.hidden = true; r.err.textContent = '비밀번호가 맞지 않습니다.'; }
+    if (r.btn) r.btn.disabled = false;
+    if (focusInput !== false) {
+      setTimeout(function () {
+        var i = refs().input;
+        if (!i) return;
+        try { i.focus({ preventScroll: true }); } catch (e) { try { i.focus(); } catch (e2) {} }
+      }, 80);
+    }
+  }
+
+  function hideLock() {
+    root.classList.remove('cocu-locked');
+    var r = refs();
+    if (r.input) r.input.value = '';
+    if (r.err) r.err.hidden = true;
+  }
+
+  function lockNow() {
+    writeUnlocked(false);
+    showLock(true);
+    try { document.dispatchEvent(new CustomEvent('cocu:locked')); } catch (e) {}
+  }
+
+  function unlockedOk() {
+    hideLock();
+    try { document.dispatchEvent(new CustomEvent('cocu:unlocked')); } catch (e) {}
+    for (var i = 0; i < unlockListeners.length; i++) {
+      try { unlockListeners[i](); } catch (e) {}
+    }
+  }
+
+  function fail(msg) {
+    var r = refs();
+    if (!r.err) return;
+    r.err.textContent = msg || '비밀번호가 맞지 않습니다. 다시 확인해 주세요.';
+    r.err.hidden = false;
+    if (r.card) {
+      r.card.classList.remove('shake');
+      void r.card.offsetWidth;
+      r.card.classList.add('shake');
+    }
+    if (r.input) {
+      try { r.input.focus({ preventScroll: true }); } catch (e) {}
+      try { r.input.select(); } catch (e) {}
+    }
+  }
+
+  function check(value) {
+    var raw = String(value || '').trim();
+    if (!raw) return Promise.resolve(false);
+    return sha256Hex(raw).then(function (h) {
+      if (h === PASS_SHA256) return true;
+      var lower = raw.toLowerCase();
+      if (lower === raw) return false;
+      return sha256Hex(lower).then(function (h2) { return h2 === PASS_SHA256; });
+    });
+  }
+
+  function submit() {
+    var r = refs();
+    if (!r.form || r.btn.disabled) return;
+    var value = r.input ? r.input.value : '';
+    if (!String(value).trim()) { fail('비밀번호를 입력해 주세요.'); return; }
+    r.btn.disabled = true;
+    if (r.err) r.err.hidden = true;
+    check(value).then(function (ok) {
+      if (r.btn) r.btn.disabled = false;
+      if (ok) { writeUnlocked(true); unlockedOk(); }
+      else { fail('비밀번호가 맞지 않습니다. 다시 확인해 주세요.'); }
+    }).catch(function () {
+      if (r.btn) r.btn.disabled = false;
+      fail('확인 중 문제가 생겼습니다. 다시 시도해 주세요.');
+    });
+  }
+
+  /* ---------- 토스트 ---------- */
+  var toastTimer = null;
+  function toast(msg) {
+    var t = el('cocuToast');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = 'cocuToast';
+      t.className = 'cocu-toast';
+      t.setAttribute('role', 'status');
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.classList.add('on');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('on'); }, 2600);
+  }
+
+  function bind() {
+    var r = refs();
+    if (r.form) r.form.addEventListener('submit', function (e) { e.preventDefault(); submit(); });
+    if (r.input) {
+      r.input.addEventListener('input', function () {
+        if (r.err && !r.err.hidden) r.err.hidden = true;
+      });
+    }
+    if (r.eye && r.input) {
+      r.eye.addEventListener('click', function () {
+        var show = r.input.type === 'password';
+        r.input.type = show ? 'text' : 'password';
+        r.eye.textContent = show ? '숨기기' : '보기';
+        r.eye.setAttribute('aria-pressed', show ? 'true' : 'false');
+        try { r.input.focus({ preventScroll: true }); } catch (e) {}
+      });
+    }
+    var btns = [el('cocuLockBtn'), el('portalLock')];
+    for (var i = 0; i < btns.length; i++) {
+      if (btns[i]) btns[i].addEventListener('click', function (e) { e.preventDefault(); lockNow(); });
+    }
+    /* 피클 앱 전용 딥링크(prompt:…)는 웹에서 동작하지 않습니다 → 안내만 */
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="prompt:"]') : null;
+      if (!a) return;
+      e.preventDefault();
+      toast('이 버튼은 피클 앱 안에서만 동작해요. 웹에서는 화면을 그대로 쓰시면 됩니다.');
+    });
+    /* 뒤로 가기 캐시로 돌아왔을 때 상태 재확인 */
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted && !readUnlocked()) showLock(false);
+    });
+  }
+
+  function boot() {
+    bind();
+    if (readUnlocked()) {
+      root.classList.remove('cocu-locked');
+      try { document.dispatchEvent(new CustomEvent('cocu:unlocked')); } catch (e) {}
+    } else {
+      var fine = window.matchMedia && window.matchMedia('(pointer:fine)').matches;
+      showLock(fine ? true : false);
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+
+  /* 테스트용 핸들 */
+  window.__COCU_SHELL__ = {
+    hash: sha256Hex,
+    isUnlocked: readUnlocked,
+    lock: lockNow,
+    unlock: function () { writeUnlocked(true); unlockedOk(); },
+    toast: toast,
+    key: SESSION_KEY,
+    mode: MODE,
+    passHash: PASS_SHA256
+  };
+})();
+</script>
+</body>
+</html>

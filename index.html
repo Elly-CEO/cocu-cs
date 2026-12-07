@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF8F3">
+<meta name="description" content="코쿠(COCU) 미니앱 포털 — 개인용 페이지">
+<title>코쿠 미니앱 포털 · COCU</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23A98544'/%3E%3Ctext x='50' y='70' font-size='58' font-family='system-ui' font-weight='700' text-anchor='middle' fill='%23fff'%3EC%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#FAF8F3; --paper:#FFFFFF; --ink:#211E19; --ink-2:#5F5849; --ink-3:#9A9284;
+    --line:#E6DFD1; --line-2:#F1EBDF; --gold:#A98544; --gold-2:#C9A45F; --gold-soft:rgba(169,133,68,.10);
+    --font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100dvh; background:
+      radial-gradient(760px 520px at 82% -8%, rgba(169,133,68,.15), transparent 62%),
+      radial-gradient(680px 480px at 4% 104%, rgba(47,211,180,.08), transparent 60%),
+      var(--bg);
+    color:var(--ink); font-family:var(--font); -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1060px; margin:0 auto; padding:34px 22px 56px}
+
+  header.top{display:flex; align-items:flex-start; gap:16px; flex-wrap:wrap; margin-bottom:26px}
+  .mark{
+    width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex:0 0 auto;
+    background:linear-gradient(145deg,#C9A45F,#A98544); color:#fff; font-weight:800; font-size:23px; letter-spacing:.5px;
+    box-shadow:0 12px 26px rgba(169,133,68,.30);
+  }
+  .brand-txt{flex:1 1 260px; min-width:0}
+  .eyebrow{margin:2px 0 3px; font-size:10.5px; font-weight:750; letter-spacing:.18em; color:var(--gold); text-transform:uppercase}
+  h1{margin:0; font-size:25px; font-weight:790; letter-spacing:-.6px; line-height:1.22}
+  .sub{margin:6px 0 0; font-size:12.5px; line-height:1.65; color:var(--ink-2); letter-spacing:.01em}
+  .sub b{color:var(--ink); font-weight:700}
+  .top-actions{display:flex; align-items:center; gap:8px; padding-top:6px}
+  .count{
+    font-size:11.5px; font-weight:700; color:var(--ink-2); background:#fff; border:1px solid var(--line);
+    border-radius:999px; padding:7px 12px; box-shadow:0 2px 8px rgba(64,48,24,.05);
+  }
+  #portalLock{
+    display:inline-flex; align-items:center; gap:5px; height:33px; padding:0 13px; cursor:pointer;
+    border:1px solid var(--line); border-radius:999px; background:#fff; color:var(--ink-2);
+    font-family:inherit; font-size:12px; font-weight:700; box-shadow:0 2px 8px rgba(64,48,24,.06); transition:.15s;
+  }
+  #portalLock:hover{border-color:var(--gold); color:var(--gold); box-shadow:0 4px 14px rgba(169,133,68,.18)}
+
+  .grid{display:grid; gap:14px; grid-template-columns:repeat(auto-fill,minmax(238px,1fr))}
+  .card{
+    position:relative; display:flex; flex-direction:column; gap:11px; padding:17px 16px 15px;
+    background:var(--paper); border:1px solid var(--line); border-radius:18px; text-decoration:none; color:inherit;
+    box-shadow:0 2px 10px rgba(64,48,24,.045); transition:transform .16s, box-shadow .18s, border-color .18s;
+  }
+  .card:hover{transform:translateY(-3px); box-shadow:0 16px 34px rgba(64,48,24,.13); border-color:#D9CDB4}
+  .card:focus-visible{outline:2px solid var(--gold); outline-offset:3px}
+  .card-top{display:flex; align-items:center; gap:10px}
+  .emoji{
+    width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:21px;line-height:1;flex:0 0 auto;
+    border:1px solid rgba(33,30,25,.05);
+  }
+  .arrow{margin-left:auto; color:#C9C0AE; font-size:15px; font-weight:600; transition:.18s}
+  .card:hover .arrow{color:var(--gold); transform:translateX(2px)}
+  .card h2{margin:0; font-size:15px; font-weight:760; letter-spacing:-.35px}
+  .card p{margin:0; font-size:12px; line-height:1.6; color:var(--ink-2); letter-spacing:.005em}
+  .tag{
+    align-self:flex-start; margin-top:auto; font-size:10px; font-weight:750; letter-spacing:.02em;
+    color:#8A7346; background:var(--gold-soft); border-radius:999px; padding:4px 9px;
+  }
+  .card .alt{
+    font-size:10.5px; font-weight:650; color:var(--ink-3); text-decoration:none;
+    border-bottom:1px dotted var(--line); padding-bottom:1px;
+  }
+  .card .alt:hover{color:var(--gold); border-color:var(--gold)}
+
+  footer{margin-top:30px; padding-top:18px; border-top:1px solid var(--line-2); font-size:11.5px; line-height:1.85; color:var(--ink-3)}
+  footer b{color:var(--ink-2); font-weight:650}
+  @media (max-width:560px){
+    .wrap{padding:24px 14px 40px}
+    h1{font-size:21px}
+    .grid{grid-template-columns:1fr 1fr; gap:10px}
+    .card{padding:14px 13px 13px; gap:9px; border-radius:16px}
+    .emoji{width:36px;height:36px;font-size:18px;border-radius:11px}
+    .card h2{font-size:13.5px}
+    .card p{font-size:11px}
+    .tag{font-size:9.5px}
+  }
+</style>
+<!-- cocu-shell:injected -->
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+
+<style id="cocu-shell-style">
+/* ============================================================
+   COCU 미니앱 포털 — 공통 셸(잠금 화면 · 포털 이동 · 토스트)
+   모든 페이지에 build.py가 그대로 인라인 주입합니다.
+   테마 변수에 기대지 않고 고정 색을 씁니다(각 앱의 테마와 무관).
+   ============================================================ */
+
+/* 잠금 중에는 본문을 감춥니다. (잠금 화면만 다시 보이게) */
+html.cocu-locked body{visibility:hidden !important}
+html.cocu-locked .cocu-lock-screen{visibility:visible !important}
+html.cocu-locked .cocu-nav{display:none !important}
+
+.cocu-lock-screen{
+  position:fixed; inset:0; z-index:2147483000; display:none; place-items:center;
+  padding:24px; overflow:auto; visibility:visible;
+  background:
+    radial-gradient(760px 520px at 78% -8%, rgba(169,133,68,.16), transparent 62%),
+    radial-gradient(700px 520px at 8% 108%, rgba(47,211,180,.09), transparent 60%),
+    #FAF8F3;
+  color:#211E19; -webkit-font-smoothing:antialiased;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,"Segoe UI",Roboto,sans-serif;
+}
+html.cocu-locked .cocu-lock-screen{display:grid}
+
+.cocu-lock-card{
+  width:min(388px,100%); background:#FFFFFF; border:1px solid #E6DFD1; border-radius:22px;
+  padding:32px 28px 24px; text-align:center; margin:auto;
+  box-shadow:0 26px 70px rgba(64,48,24,.16), 0 2px 6px rgba(64,48,24,.06);
+  animation:cocuLockIn .34s cubic-bezier(.2,.8,.25,1) both;
+}
+@keyframes cocuLockIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.cocu-lock-card.shake{animation:cocuLockShake .5s}
+@keyframes cocuLockShake{
+  10%,90%{transform:translateX(-2px)} 20%,80%{transform:translateX(4px)}
+  30%,50%,70%{transform:translateX(-6px)} 40%,60%{transform:translateX(6px)}
+}
+
+.cocu-lock-mark{
+  width:54px; height:54px; margin:0 auto 14px; border-radius:16px; display:grid; place-items:center;
+  background:linear-gradient(145deg,#C9A45F,#A98544); color:#fff;
+  font-weight:800; font-size:23px; letter-spacing:.5px;
+  box-shadow:0 10px 24px rgba(169,133,68,.30);
+}
+.cocu-lock-title{margin:0; font-size:19px; font-weight:780; letter-spacing:-.4px; color:#211E19; line-height:1.3}
+.cocu-lock-sub{margin:6px 0 0; font-size:12px; color:#8B8375; letter-spacing:.02em; line-height:1.5}
+.cocu-lock-sub em{font-style:normal; color:#A98544; font-weight:650}
+
+.cocu-lock-field{
+  display:flex; align-items:center; gap:6px; margin:20px 0 0; padding:0 8px 0 15px; height:50px;
+  border:1px solid #E6DFD1; border-radius:13px; background:#FAF8F3; transition:.16s;
+}
+.cocu-lock-field:focus-within{border-color:#A98544; background:#fff; box-shadow:0 0 0 4px rgba(169,133,68,.13)}
+.cocu-lock-field input{
+  flex:1; min-width:0; height:100%; border:0; background:transparent; outline:none; padding:0;
+  font:inherit; font-size:16px; letter-spacing:.18em; color:#211E19;
+}
+.cocu-lock-field input::placeholder{color:#C4BCAD; letter-spacing:.18em}
+.cocu-lock-eye{
+  flex:0 0 auto; border:0; background:transparent; color:#8B8375; cursor:pointer;
+  font-family:inherit; font-size:11.5px; font-weight:650; padding:7px 9px; border-radius:9px; transition:.14s;
+}
+.cocu-lock-eye:hover{background:#F1ECE1; color:#4A453C}
+
+.cocu-lock-err{margin:9px 2px 0; min-height:17px; font-size:12.5px; line-height:1.45; color:#B9563B}
+
+.cocu-lock-submit{
+  margin-top:11px; width:100%; height:48px; border:0; border-radius:13px; color:#fff; cursor:pointer;
+  font-family:inherit; font-size:15px; font-weight:750; letter-spacing:-.1px;
+  background:linear-gradient(145deg,#C9A45F,#A98544);
+  box-shadow:0 10px 24px rgba(169,133,68,.26); transition:.15s;
+}
+.cocu-lock-submit:hover{filter:brightness(1.045)}
+.cocu-lock-submit:active{transform:translateY(1px)}
+.cocu-lock-submit:disabled{opacity:.6; cursor:progress}
+.cocu-lock-submit:focus-visible{outline:2px solid #A98544; outline-offset:3px}
+
+.cocu-lock-foot{margin:16px 0 0; font-size:11px; line-height:1.7; color:#9A9284}
+.cocu-lock-foot b{color:#6E675B; font-weight:650}
+.cocu-lock-back{
+  display:inline-block; margin-top:12px; font-size:11.5px; font-weight:700; color:#8A7346;
+  text-decoration:none; border-bottom:1px dotted #D9CDB4; padding-bottom:1px;
+}
+.cocu-lock-back:hover{color:#A98544; border-color:#A98544}
+
+/* ---------- 좌측 하단 포털 이동 · 잠금 ---------- */
+.cocu-nav{
+  position:fixed; left:10px; bottom:calc(10px + env(safe-area-inset-bottom, 0px));
+  z-index:2147482000; display:flex; gap:6px; opacity:.42; transition:opacity .18s;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,"Segoe UI",Roboto,sans-serif;
+}
+.cocu-nav:hover,.cocu-nav:focus-within{opacity:1}
+.cocu-nav a,.cocu-nav button{
+  display:inline-flex; align-items:center; gap:4px; height:30px; padding:0 10px; cursor:pointer;
+  border:1px solid #E6DFD1; border-radius:999px; background:rgba(255,255,255,.94); color:#5B5346;
+  font-family:inherit; font-size:11.5px; font-weight:700; text-decoration:none; line-height:1;
+  box-shadow:0 4px 14px rgba(64,48,24,.16); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  transition:.15s;
+}
+.cocu-nav a:hover,.cocu-nav button:hover{border-color:#C9A45F; color:#8A7346; background:#fff}
+.cocu-nav button{padding:0 9px}
+
+/* ---------- 토스트 ---------- */
+.cocu-toast{
+  position:fixed; left:50%; bottom:calc(52px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%) translateY(10px);
+  z-index:2147483600; max-width:min(420px,calc(100vw - 32px)); padding:11px 16px; border-radius:12px;
+  background:rgba(33,30,25,.94); color:#FBF8F2; font-size:12.5px; line-height:1.5; text-align:center;
+  box-shadow:0 14px 34px rgba(0,0,0,.28); opacity:0; pointer-events:none; transition:opacity .2s, transform .2s;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,"Segoe UI",Roboto,sans-serif;
+}
+.cocu-toast.on{opacity:1; transform:translateX(-50%) translateY(0)}
+
+@media (max-width:520px){
+  .cocu-lock-screen{padding:16px}
+  .cocu-lock-card{padding:27px 20px 20px; border-radius:20px}
+  .cocu-lock-title{font-size:18px}
+}
+@media (max-height:520px){
+  .cocu-lock-screen{align-items:start; padding-top:14px}
+  .cocu-lock-mark{width:44px;height:44px;font-size:19px;margin-bottom:10px}
+  .cocu-lock-card{padding:20px 20px 16px}
+}
+@media print{.cocu-nav,.cocu-lock-screen,.cocu-toast{display:none !important}}
+</style>
+<script>
+/* 첫 페인트 전에 잠금 상태를 반영 — 내용이 잠깐이라도 비치지 않게 */
+(function(){try{if(sessionStorage.getItem('cocu.portal.lock.v1')==='ok')return;}catch(e){}document.documentElement.classList.add('cocu-locked');})();
+</script>
+</head>
+<body>
+<!-- cocu-shell:injected -->
+<div class="cocu-lock-screen" id="cocuLockScreen" role="dialog" aria-modal="true" aria-labelledby="cocuLockTitle">
+  <form class="cocu-lock-card" id="cocuLockForm" autocomplete="off" novalidate>
+    <div class="cocu-lock-mark" aria-hidden="true">C</div>
+    <h1 class="cocu-lock-title" id="cocuLockTitle">코쿠 미니앱 포털</h1>
+    <p class="cocu-lock-sub">COCU <em>portal</em> · 비밀번호를 입력해 주세요</p>
+    <div class="cocu-lock-field">
+      <input id="cocuLockInput" type="password" name="pw" inputmode="text" enterkeyhint="go"
+             autocomplete="current-password" autocapitalize="none" autocorrect="off"
+             spellcheck="false" maxlength="64" placeholder="••••"
+             aria-label="비밀번호" aria-describedby="cocuLockErr">
+      <button type="button" class="cocu-lock-eye" id="cocuLockEye" aria-pressed="false">보기</button>
+    </div>
+    <p class="cocu-lock-err" id="cocuLockErr" role="alert" hidden>비밀번호가 맞지 않습니다.</p>
+    <button type="submit" class="cocu-lock-submit" id="cocuLockSubmit">들어가기</button>
+    <p class="cocu-lock-foot">🔒 포털에서 한 번 풀면 <b>이 탭을 닫을 때까지</b> 모든 앱이 열립니다</p>
+  </form>
+</div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="mark" aria-hidden="true">C</div>
+    <div class="brand-txt">
+      <p class="eyebrow">COCU · Mini App Portal</p>
+      <h1>코쿠 미니앱 포털</h1>
+      <p class="sub">대표님의 업무용 미니앱 <b>6종</b>을 한 화면에 모았습니다. 여기서 한 번 풀면 <b>이 탭을 닫을 때까지</b> 모든 앱이 바로 열립니다.</p>
+    </div>
+    <div class="top-actions">
+      <span class="count">전체 6개</span>
+      <button type="button" id="portalLock" title="지금 잠그기">🔒 잠금</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <a class="card" href="war-room/">
+      <div class="card-top"><span class="emoji" style="background:#DBEBDA">💬</span><span class="arrow">→</span></div>
+      <h2>코쿠 AI 단톡방</h2>
+      <p>CEO + AI 7명이 한 방에서 대화하고, 회의록까지 정리합니다.</p>
+      <span class="tag">실제 AI · BYOK</span>
+    </a>
+
+    <a class="card" href="office/">
+      <div class="card-top"><span class="emoji" style="background:#F7EEDD">🏢</span><span class="arrow">→</span></div>
+      <h2>코쿠 가상 오피스</h2>
+      <p>7명 팀원의 책상과 오가는 서류를 한눈에 보는 사무실입니다.</p>
+      <span class="tag">팀 7명 · 서류 흐름</span>
+    </a>
+
+    <a class="card" href="milestone/">
+      <div class="card-top"><span class="emoji" style="background:#FBE9B2">🎲</span><span class="arrow">→</span></div>
+      <h2>코쿠 마일스톤 미니맵</h2>
+      <p>마일스톤을 한 칸씩 깨면 대표님 캐릭터가 앞으로 걸어갑니다.</p>
+      <span class="tag">진행률 보드</span>
+    </a>
+
+    <a class="card" href="notion/">
+      <div class="card-top"><span class="emoji" style="background:#E3E7FA">🧭</span><span class="arrow">→</span></div>
+      <h2>노션 미니맵</h2>
+      <p>코쿠 워크스페이스의 페이지 구조를 도면과 트리로 탐색합니다.</p>
+      <span class="tag">워크스페이스 도면</span>
+    </a>
+
+    <a class="card" href="photo/">
+      <div class="card-top"><span class="emoji" style="background:#F8D5D6">📸</span><span class="arrow">→</span></div>
+      <h2>메이투 뷰티 포토 스튜디오</h2>
+      <p>잡티·피부·다리길이를 만지는 뷰티 사진 편집 스튜디오입니다.</p>
+      <span class="tag">뷰티 편집</span>
+    </a>
+
+    <a class="card" href="cs/">
+      <div class="card-top"><span class="emoji" style="background:#FBDCC6">🎧</span><span class="arrow">→</span></div>
+      <h2>코쿠 CS 통합 센터</h2>
+      <p>고객 문의 접수·추적·교환·반품을 한 곳에서 처리합니다.</p>
+      <span class="tag">고객 응대</span>
+    </a>
+  </main>
+
+  <footer>
+    🔒 이 페이지는 개인용입니다 — 검색엔진에 노출되지 않으며(<b>noindex</b>), 비밀번호는 화면 가림용입니다.
+    진짜 비밀(고객 개인정보·API 키)은 앱 안에 넣지 마세요.<br>
+    실서비스 CS 센터: <a href="https://cocu-cs.vercel.app/" target="_blank" rel="noopener noreferrer" style="color:#A98544">cocu-cs.vercel.app ↗</a>
+  </footer>
+</div>
+
+
+<script>window.COCU_SHELL={key:'cocu.portal.lock.v1',passHash:'f4a70af7eedf89fd07fdb58dee6cc8e99a210a887b809a77788f1e499bcd1e49',mode:'portal'};</script>
+<script>
+/* ============================================================
+   COCU 미니앱 포털 — 공통 셸 (비밀번호 잠금 · 포털 이동 · 토스트)
+   · 평문 비밀번호는 파일에 넣지 않습니다. SHA-256 해시만 비교합니다.
+   · 해제 상태는 sessionStorage(같은 origin = elly-ceo.github.io)에만 남습니다.
+     → 포털에서 한 번 풀면 /war-room/ /office/ … 모두 그대로 열립니다.
+   ⚠ 화면 가림용 잠금입니다. 소스를 열면 누구나 볼 수 있으니
+     진짜 비밀(고객 개인정보·API 키)은 이 페이지에 넣지 마세요.
+   ============================================================ */
+(function () {
+  'use strict';
+  var C = window.COCU_SHELL || {};
+  var SESSION_KEY = C.key || 'cocu.portal.lock.v1';
+  var PASS_SHA256 = C.passHash || '';
+  var MODE = C.mode || 'app';      // 'portal' | 'app'
+  var root = document.documentElement;
+  var els = null;
+
+  function el(id) { return document.getElementById(id); }
+
+  function refs() {
+    if (!els) {
+      els = {
+        card: document.querySelector('.cocu-lock-card'),
+        form: el('cocuLockForm'),
+        input: el('cocuLockInput'),
+        err: el('cocuLockErr'),
+        btn: el('cocuLockSubmit'),
+        eye: el('cocuLockEye')
+      };
+    }
+    return els;
+  }
+
+  function readUnlocked() {
+    try { return sessionStorage.getItem(SESSION_KEY) === 'ok'; } catch (e) { return false; }
+  }
+  function writeUnlocked(on) {
+    try {
+      if (on) sessionStorage.setItem(SESSION_KEY, 'ok');
+      else sessionStorage.removeItem(SESSION_KEY);
+    } catch (e) { /* 저장이 막힌 화면에서는 새로 고칠 때마다 다시 잠깁니다 */ }
+  }
+
+  /* ---------- SHA-256 ---------- */
+  var K = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+  ];
+  function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
+
+  function utf8Bytes(str) {
+    if (typeof TextEncoder !== 'undefined') return new TextEncoder().encode(str);
+    var out = [], i, c, c2, cp;
+    for (i = 0; i < str.length; i++) {
+      c = str.charCodeAt(i);
+      if (c < 0x80) out.push(c);
+      else if (c < 0x800) out.push(0xc0 | (c >> 6), 0x80 | (c & 63));
+      else if (c >= 0xd800 && c <= 0xdbff && i + 1 < str.length) {
+        c2 = str.charCodeAt(++i);
+        cp = 0x10000 + ((c - 0xd800) << 10) + (c2 - 0xdc00);
+        out.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+      } else out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+    }
+    return out;
+  }
+
+  function sha256BytesFallback(msg) {
+    var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    var l = msg.length;
+    var total = (((l + 8) >> 6) + 1) << 6;
+    var m = new Uint8Array(total);
+    var i, t, w, a, b, c, d, e, f, g, h, s0, s1, ch, maj, t1, t2;
+    for (i = 0; i < l; i++) m[i] = msg[i];
+    m[l] = 0x80;
+    var bitsHi = Math.floor((l * 8) / 4294967296);
+    var bitsLo = (l * 8) >>> 0;
+    m[total - 8] = (bitsHi >>> 24) & 255; m[total - 7] = (bitsHi >>> 16) & 255;
+    m[total - 6] = (bitsHi >>> 8) & 255; m[total - 5] = bitsHi & 255;
+    m[total - 4] = (bitsLo >>> 24) & 255; m[total - 3] = (bitsLo >>> 16) & 255;
+    m[total - 2] = (bitsLo >>> 8) & 255; m[total - 1] = bitsLo & 255;
+
+    w = new Array(64);
+    for (i = 0; i < total; i += 64) {
+      for (t = 0; t < 16; t++) {
+        w[t] = (m[i + t * 4] << 24) | (m[i + t * 4 + 1] << 16) | (m[i + t * 4 + 2] << 8) | m[i + t * 4 + 3];
+      }
+      for (t = 16; t < 64; t++) {
+        s0 = rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3);
+        s1 = rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10);
+        w[t] = (w[t - 16] + s0 + w[t - 7] + s1) | 0;
+      }
+      a = H[0]; b = H[1]; c = H[2]; d = H[3]; e = H[4]; f = H[5]; g = H[6]; h = H[7];
+      for (t = 0; t < 64; t++) {
+        s1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        ch = (e & f) ^ (~e & g);
+        t1 = (h + s1 + ch + K[t] + w[t]) | 0;
+        s0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        maj = (a & b) ^ (a & c) ^ (b & c);
+        t2 = (s0 + maj) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    var hex = '';
+    for (i = 0; i < 8; i++) hex += ('00000000' + (H[i] >>> 0).toString(16)).slice(-8);
+    return hex;
+  }
+
+  function sha256Hex(text) {
+    var bytes = utf8Bytes(String(text));
+    if (window.crypto && window.crypto.subtle && window.crypto.subtle.digest) {
+      return window.crypto.subtle.digest('SHA-256', bytes).then(function (buf) {
+        var view = new Uint8Array(buf), out = '', i;
+        for (i = 0; i < view.length; i++) out += ('0' + view[i].toString(16)).slice(-2);
+        return out;
+      }).catch(function () { return sha256BytesFallback(bytes); });
+    }
+    return Promise.resolve(sha256BytesFallback(bytes));
+  }
+
+  /* ---------- 잠금 화면 ---------- */
+  var unlockListeners = [];
+
+  function showLock(focusInput) {
+    root.classList.add('cocu-locked');
+    var r = refs();
+    if (r.input) r.input.value = '';
+    if (r.err) { r.err.hidden = true; r.err.textContent = '비밀번호가 맞지 않습니다.'; }
+    if (r.btn) r.btn.disabled = false;
+    if (focusInput !== false) {
+      setTimeout(function () {
+        var i = refs().input;
+        if (!i) return;
+        try { i.focus({ preventScroll: true }); } catch (e) { try { i.focus(); } catch (e2) {} }
+      }, 80);
+    }
+  }
+
+  function hideLock() {
+    root.classList.remove('cocu-locked');
+    var r = refs();
+    if (r.input) r.input.value = '';
+    if (r.err) r.err.hidden = true;
+  }
+
+  function lockNow() {
+    writeUnlocked(false);
+    showLock(true);
+    try { document.dispatchEvent(new CustomEvent('cocu:locked')); } catch (e) {}
+  }
+
+  function unlockedOk() {
+    hideLock();
+    try { document.dispatchEvent(new CustomEvent('cocu:unlocked')); } catch (e) {}
+    for (var i = 0; i < unlockListeners.length; i++) {
+      try { unlockListeners[i](); } catch (e) {}
+    }
+  }
+
+  function fail(msg) {
+    var r = refs();
+    if (!r.err) return;
+    r.err.textContent = msg || '비밀번호가 맞지 않습니다. 다시 확인해 주세요.';
+    r.err.hidden = false;
+    if (r.card) {
+      r.card.classList.remove('shake');
+      void r.card.offsetWidth;
+      r.card.classList.add('shake');
+    }
+    if (r.input) {
+      try { r.input.focus({ preventScroll: true }); } catch (e) {}
+      try { r.input.select(); } catch (e) {}
+    }
+  }
+
+  function check(value) {
+    var raw = String(value || '').trim();
+    if (!raw) return Promise.resolve(false);
+    return sha256Hex(raw).then(function (h) {
+      if (h === PASS_SHA256) return true;
+      var lower = raw.toLowerCase();
+      if (lower === raw) return false;
+      return sha256Hex(lower).then(function (h2) { return h2 === PASS_SHA256; });
+    });
+  }
+
+  function submit() {
+    var r = refs();
+    if (!r.form || r.btn.disabled) return;
+    var value = r.input ? r.input.value : '';
+    if (!String(value).trim()) { fail('비밀번호를 입력해 주세요.'); return; }
+    r.btn.disabled = true;
+    if (r.err) r.err.hidden = true;
+    check(value).then(function (ok) {
+      if (r.btn) r.btn.disabled = false;
+      if (ok) { writeUnlocked(true); unlockedOk(); }
+      else { fail('비밀번호가 맞지 않습니다. 다시 확인해 주세요.'); }
+    }).catch(function () {
+      if (r.btn) r.btn.disabled = false;
+      fail('확인 중 문제가 생겼습니다. 다시 시도해 주세요.');
+    });
+  }
+
+  /* ---------- 토스트 ---------- */
+  var toastTimer = null;
+  function toast(msg) {
+    var t = el('cocuToast');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = 'cocuToast';
+      t.className = 'cocu-toast';
+      t.setAttribute('role', 'status');
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.classList.add('on');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('on'); }, 2600);
+  }
+
+  function bind() {
+    var r = refs();
+    if (r.form) r.form.addEventListener('submit', function (e) { e.preventDefault(); submit(); });
+    if (r.input) {
+      r.input.addEventListener('input', function () {
+        if (r.err && !r.err.hidden) r.err.hidden = true;
+      });
+    }
+    if (r.eye && r.input) {
+      r.eye.addEventListener('click', function () {
+        var show = r.input.type === 'password';
+        r.input.type = show ? 'text' : 'password';
+        r.eye.textContent = show ? '숨기기' : '보기';
+        r.eye.setAttribute('aria-pressed', show ? 'true' : 'false');
+        try { r.input.focus({ preventScroll: true }); } catch (e) {}
+      });
+    }
+    var btns = [el('cocuLockBtn'), el('portalLock')];
+    for (var i = 0; i < btns.length; i++) {
+      if (btns[i]) btns[i].addEventListener('click', function (e) { e.preventDefault(); lockNow(); });
+    }
+    /* 피클 앱 전용 딥링크(prompt:…)는 웹에서 동작하지 않습니다 → 안내만 */
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="prompt:"]') : null;
+      if (!a) return;
+      e.preventDefault();
+      toast('이 버튼은 피클 앱 안에서만 동작해요. 웹에서는 화면을 그대로 쓰시면 됩니다.');
+    });
+    /* 뒤로 가기 캐시로 돌아왔을 때 상태 재확인 */
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted && !readUnlocked()) showLock(false);
+    });
+  }
+
+  function boot() {
+    bind();
+    if (readUnlocked()) {
+      root.classList.remove('cocu-locked');
+      try { document.dispatchEvent(new CustomEvent('cocu:unlocked')); } catch (e) {}
+    } else {
+      var fine = window.matchMedia && window.matchMedia('(pointer:fine)').matches;
+      showLock(fine ? true : false);
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+
+  /* 테스트용 핸들 */
+  window.__COCU_SHELL__ = {
+    hash: sha256Hex,
+    isUnlocked: readUnlocked,
+    lock: lockNow,
+    unlock: function () { writeUnlocked(true); unlockedOk(); },
+    toast: toast,
+    key: SESSION_KEY,
+    mode: MODE,
+    passHash: PASS_SHA256
+  };
+})();
+</script>
+</body>
+</html>
