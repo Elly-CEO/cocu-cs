@@ -972,7 +972,7 @@ html.cocu-locked .cocu-lock-screen{display:grid}
 
   <header class="hero card">
     <span class="badge"><span class="wm">COCU</span><span class="ws">Workspace</span></span>
-    <h1>대표님, <em>7명의 AI 팀원</em>의<br>책상 위 서류가 이렇게 쌓였어요</h1>
+    <h1>대표님, <em>8명의 AI 팀원</em>의<br>책상 위 서류가 이렇게 쌓였어요</h1>
     <p class="sub">책상 위 서류 더미는 그 팀원이 맡은 일 건수, 점선은 지금 오가는 서류예요. 캐릭터나 흐름을 탭하면 자세히 열립니다.</p>
     <div class="chips">
       <button class="chip" id="motionBtn" type="button" aria-pressed="true">
@@ -1009,7 +1009,7 @@ html.cocu-locked .cocu-lock-screen{display:grid}
         <div class="tags" id="tags"></div>
         <div class="avatars" id="avatarLayer" aria-hidden="true"></div>
       </div>
-      <p class="hint">서류 더미·점선을 탭해도 열려요 · 🪑 회의실 소집하면 7명이 걸어 들어가요</p>
+      <p class="hint">서류 더미·점선을 탭해도 열려요 · 🪑 회의실 소집하면 8명이 걸어 들어가요</p>
     </section>
 
     <section class="flows-card card">
@@ -1163,8 +1163,23 @@ html.cocu-locked .cocu-lock-screen{display:grid}
       quick:"키링 2한테 조회 하나 부탁할래"
     },
     {
-      id:"meet", no:"HUB", name:"회의실", sub:"AI 협업 허브 · CEO + 7명",
-      status:"8자 협업 가동", kind:"live", x:27.5, y:28.0, w:16.5, h:14.5, mote:false,
+      id:"muse", no:"PART 08", name:"뮤즈", sub:"막내 · 최종 교차 검증 / 팩트체크",
+      title:"막내 · 최종 교차 검증 / 팩트체크", animal:"수리부엉이",
+      lens:"날짜·수치·이름이 앞뒤에서 어긋나거나, 빠진 칸·겹치는 내용이 어디인가?",
+      status:"검수 대기", kind:"wait", x:6.6, y:78.0, w:12.5, h:11.5, mote:true,
+      sx:12.2, sy:88.6, sw:6.4, rot:-7,
+      tasks:[
+        {k:"live", slot:"검수 중", t:"미니앱 5종·웹 포털에 막내 뮤즈 자리 반영 확인 (12/10)"},
+        {k:"wait", slot:"대기", t:"대표님이 넘겨주는 문서의 날짜·수치·중복 교차 검증"}
+      ],
+      notes:[
+        {k:"info", slot:"관점", t:"날짜 어긋남 · 빠진 칸 · 겹치는 내용 · 앞뒤 모순 검수"}
+      ],
+      quick:"뮤즈한테 오늘 문서 교차 검증 맡길래"
+    },
+    {
+      id:"meet", no:"HUB", name:"회의실", sub:"AI 협업 허브 · CEO + AI 8명",
+      status:"9자 협업 가동", kind:"live", x:27.5, y:28.0, w:16.5, h:14.5, mote:false,
       sx:null, sy:null,
       tasks:[],
       notes:[
@@ -1174,6 +1189,7 @@ html.cocu-locked .cocu-lock-screen{display:grid}
         {k:"info", slot:"CMO", t:"GPT — 브랜딩 카피·판매 문구·반론 검증"},
         {k:"info", slot:"CDO", t:"제미나이 — 시장조사·비주얼 톤"},
         {k:"info", slot:"컨시어지", t:"키링 1·2 — 생활 대행·실시간 조회"},
+        {k:"info", slot:"막내", t:"뮤즈 — 최종 교차 검증 / 팩트체크 (날짜·수치·누락·중복)"},
         {k:"info", slot:"CEO", t:"정유정 대표 — 최종 의사결정·브랜드 방향"},
         {k:"done", slot:"누적", t:"노션 🎨 이미지·영상 63번 · 📚 자기계발 11번"}
       ],
@@ -1233,7 +1249,7 @@ html.cocu-locked .cocu-lock-screen{display:grid}
     }
   ];
 
-  /* ── 7명 미니 아바타 · 회의실 소집 경로 ── */
+  /* ── 8명 미니 아바타 · 회의실 소집 경로 ── */
   /* 좌표는 stage 기준 % (office.png 1:1) · 문 = 유리 회의실 오른쪽 출입구 */
   var TEAM = [
     { id:"hq", name:"자비스1", emoji:"🐺", t:"COO · 실행총괄실장", tint:"#E3EBF7", a:"rgba(110,130,160,.55)",
@@ -1256,9 +1272,12 @@ html.cocu-locked .cocu-lock-screen{display:grid}
       path:[{x:37.0,y:58.0},{x:42.0,y:52.0},{x:44.5,y:45.5},{x:45.5,y:42.0},{x:42.6,y:33.5},{x:41.4,y:25.6},{x:32.5,y:24.3}] },
     { id:"k2", name:"키링2", emoji:"🦦", t:"대외지원 서포터", tint:"#F3E8DA", a:"rgba(141,115,85,.55)",
       say:"조회 맡아둘게요", home:{x:58.5,y:68.0}, seat:{x:31.6,y:25.0},
-      path:[{x:55.0,y:60.0},{x:50.0,y:52.0},{x:46.5,y:46.5},{x:45.5,y:42.0},{x:42.6,y:33.5},{x:41.4,y:25.6}] }
+      path:[{x:55.0,y:60.0},{x:50.0,y:52.0},{x:46.5,y:46.5},{x:45.5,y:42.0},{x:42.6,y:33.5},{x:41.4,y:25.6}] },
+    { id:"muse", name:"뮤즈", emoji:"🔍", t:"막내 · 최종 교차 검증 / 팩트체크", tint:"#EDE9FE", a:"rgba(122,90,248,.5)",
+      say:"맨 마지막에 볼게요", home:{x:13.6,y:73.0}, seat:{x:36.4,y:29.8},
+      path:[{x:19.0,y:67.0},{x:26.0,y:59.0},{x:32.0,y:51.0},{x:37.0,y:45.0},{x:42.0,y:39.5},{x:40.6,y:34.0},{x:37.4,y:30.4}] }
   ];
-  var BUBBLE_ORDER = ["hq","claude","gpt","gem","j2","k1","k2"];
+  var BUBBLE_ORDER = ["hq","claude","gpt","gem","j2","k1","k2","muse"];
   var WAR_KEY = "cocu_war_room_url";
   var MEET_KEY = "cocu_office_meeting";
 
@@ -1763,8 +1782,8 @@ html.cocu-locked .cocu-lock-screen{display:grid}
 
   function meetExtrasHTML(){
     return '<div class="meetbox">' +
-      '<div class="mb-top"><span class="mb-k">MEETING</span><span class="mb-n">CEO + 7명 · 유리 회의실</span></div>' +
-      '<p class="mb-s">책상에 있던 7명이 유리 회의실로 쭈르르 걸어 들어가 자리를 잡고, 안건을 하나씩 꺼냅니다. 각자 맡은 직책의 관점으로 같은 안건을 다르게 봅니다.</p>' +
+      '<div class="mb-top"><span class="mb-k">MEETING</span><span class="mb-n">CEO + AI 8명 · 유리 회의실</span></div>' +
+      '<p class="mb-s">책상에 있던 8명이 유리 회의실로 쭈르르 걸어 들어가 자리를 잡고, 안건을 하나씩 꺼냅니다. 각자 맡은 직책의 관점으로 같은 안건을 다르게 보고, 막내 뮤즈가 맨 마지막에 앞뒤가 맞는지 훑습니다.</p>' +
       '<button class="mb-btn" id="mbBtn" type="button" aria-pressed="' + (meeting ? "true" : "false") + '">' +
         '<span class="mb-ic">🪑</span><span id="mbLabel">' + (meeting ? "자리 복귀" : "회의실 소집") + '</span>' +
         '<span class="mb-ar">&#8594;</span>' +

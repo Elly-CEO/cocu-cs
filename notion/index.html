@@ -80,6 +80,18 @@ h1 .em{font-size:20px;line-height:1}
 .dist{display:flex;height:4px;border-radius:99px;overflow:hidden;margin:9px 0 0;background:var(--line2)}
 .dist i{display:block;height:100%;opacity:.85}
 
+/* ---------- AI 팀 · 뮤즈 검수 ---------- */
+.team{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:10px}
+.team .tm-k{font-size:9px;letter-spacing:.14em;color:var(--muted);margin-right:2px}
+.team .tm-l{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;color:var(--ink2);
+  background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 8px;line-height:1.2}
+.team .tm-l i{width:6px;height:6px;border-radius:50%;background:var(--c);display:block}
+.team .tm-l.muse{border-color:rgba(122,90,248,.5);color:#7a5af8;font-weight:700}
+.muse-note{margin-top:9px;padding:7px 10px;border:1px dashed rgba(122,90,248,.45);border-radius:10px;
+  background:rgba(122,90,248,.06);font-size:10.5px;line-height:1.55;color:var(--ink2)}
+.muse-note b{color:var(--ink);font-weight:700}
+.muse-note .mn-ok{color:var(--accent)}
+
 /* ---------- sticky tools ---------- */
 .tools{position:sticky;top:0;z-index:30;margin-top:13px;padding:9px 0 9px;background:var(--bg);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
 @supports (backdrop-filter:blur(4px)){
@@ -341,6 +353,18 @@ html.cocu-locked .cocu-lock-screen{display:grid}
     <h1><span class="em">🧭</span>노션 미니맵</h1>
     <p class="sub" id="sub">코쿠(COCU) 워크스페이스 도면</p>
     <a class="xapp" href="prompt:코쿠 가상 오피스 열어줘" data-target="0fe52fa3-ed54-4934-a26c-55202e07e792"><span class="xa-i">🏢</span><span>코쿠 가상 오피스</span><span class="xa-h">노션 연동</span><span class="xa-a">&#8594;</span></a>
+    <div class="team" aria-label="AI 팀">
+      <span class="tm-k">AI TEAM</span>
+      <span class="tm-l"><i style="--c:#6E82A0"></i>자비스1</span>
+      <span class="tm-l"><i style="--c:#C25E3C"></i>클로드</span>
+      <span class="tm-l"><i style="--c:#0B7F63"></i>GPT</span>
+      <span class="tm-l"><i style="--c:#2C63D6"></i>제미나이</span>
+      <span class="tm-l"><i style="--c:#B4788C"></i>자비스2</span>
+      <span class="tm-l"><i style="--c:#8C8C88"></i>키링1</span>
+      <span class="tm-l"><i style="--c:#8D7355"></i>키링2</span>
+      <span class="tm-l muse"><i style="--c:#7a5af8"></i>뮤즈 · 최종 교차검증</span>
+    </div>
+    <div class="muse-note" id="museNote">🔍 <b>뮤즈</b> · 이 도면 교차검증 중…</div>
     <div class="stats" id="stats"></div>
     <div class="dist" id="dist" aria-hidden="true"></div>
   </div>
@@ -543,6 +567,27 @@ function renderHeader(){
     ' · 이 화면은 그 시점의 노션 구조를 그대로 옮긴 도면입니다.<br>' +
     '<span style="color:var(--amber)">●</span> 최근 48시간 수정 · <span style="color:var(--amber)">★</span> 즐겨찾기(이 기기에 저장) · 행을 누르면 상세가 펼쳐집니다<br>' +
     '최신 구조로 다시 그리려면 <a href="prompt:노션 미니맵 데이터를 최신으로 갱신해줘">피클에게 갱신 요청</a>';
+
+  /* ── 막내 뮤즈 · 이 도면의 최종 교차검증(중복·빈칸·빈 링크) ── */
+  (function museCheck(){
+    const host = document.getElementById('museNote');
+    if (!host) return;
+    const seen = new Set(); let dup = 0;
+    DATA.nodes.forEach(n => {
+      const key = n.dt.trim();
+      if (!key || key === '(제목 없음)') return;
+      if (seen.has(key)) dup++; else seen.add(key);
+    });
+    const noTitle = DATA.nodes.filter(n => n.dt === '(제목 없음)').length;
+    const noLink = DATA.nodes.filter(n => !n.u).length;
+    const bits = [];
+    if (dup) bits.push('같은 제목 <b>' + dup + '</b>건');
+    if (noTitle) bits.push('제목 없음 <b>' + noTitle + '</b>건');
+    if (noLink) bits.push('링크 없음 <b>' + noLink + '</b>건');
+    host.innerHTML = '🔍 <b>뮤즈</b> · 최종 교차검증 — ' + (bits.length
+      ? bits.join(' · ') + ' <span style="color:var(--muted)">(노션에서 확인해 주세요)</span>'
+      : '<span class="mn-ok">중복·빈칸·빈 링크 0건 · 이대로 봐도 됩니다</span>');
+  })();
 }
 
 function renderChips(){

@@ -23,6 +23,7 @@
     --butter:#FBE9B2;
     --rose:#F8D5D6;
     --lilac:#E4DBF2;
+    --danger:#B9563B;
     --shadow:0 14px 34px rgba(120,90,45,.10), 0 2px 6px rgba(120,90,45,.05);
     --shadow-sm:0 6px 16px rgba(120,90,45,.10);
     --board-wash:linear-gradient(180deg, rgba(255,251,244,.62), rgba(255,251,244,.34) 40%, rgba(255,251,244,.66));
@@ -49,6 +50,7 @@
       --butter:#4A3F22;
       --rose:#4A2F31;
       --lilac:#3A3350;
+      --danger:#D07B62;
       --shadow:0 16px 38px rgba(0,0,0,.45);
       --shadow-sm:0 6px 18px rgba(0,0,0,.35);
       --board-wash:linear-gradient(180deg, rgba(23,19,16,.55), rgba(23,19,16,.72) 40%, rgba(23,19,16,.6));
@@ -69,6 +71,7 @@
     font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;
     font-variant-numeric:tabular-nums;
     min-height:100vh;
+    overscroll-behavior-y:contain;
   }
   button{font-family:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
   input,textarea{font-family:inherit;color:inherit}
@@ -77,7 +80,7 @@
   .app{max-width:560px;margin:0 auto;padding:0 14px calc(28px + env(safe-area-inset-bottom))}
 
   /* ── hero ── */
-  .hero{padding:20px 6px 12px;position:relative}
+  .hero{padding:20px 6px 10px;position:relative}
   .hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
   .tag{
     display:inline-flex;align-items:center;gap:6px;
@@ -88,7 +91,7 @@
     font-size:11.5px;color:var(--ink-3);border:1px solid var(--line);
     padding:5px 10px;border-radius:99px;background:var(--paper);transition:.2s;white-space:nowrap
   }
-  .reset-btn[data-armed="1"]{color:#fff;background:#B9563B;border-color:#B9563B}
+  .reset-btn[data-armed="1"]{color:#fff;background:var(--danger);border-color:var(--danger)}
   h1{
     font-family:Jua,Pretendard,sans-serif;font-weight:400;
     font-size:27px;line-height:1.22;letter-spacing:-.01em;margin:12px 0 4px;
@@ -104,50 +107,100 @@
   .bar i{display:block;height:100%;width:0;border-radius:99px;
     background:linear-gradient(90deg,var(--gold-2),var(--gold));transition:width .6s cubic-bezier(.3,.8,.3,1)}
 
-  /* ── tabs ── */
-  .tabs{
-    position:sticky;top:0;z-index:20;
-    display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;
-    padding:10px 6px 10px;margin:0 -14px 4px;padding-left:20px;padding-right:20px;
-    background:var(--bg);
+  /* 지금 위치 띠 */
+  .nowline{
+    display:flex;align-items:center;gap:8px;margin:14px 0 2px;
+    background:var(--paper);border:1px solid var(--line);border-radius:99px;
+    padding:8px 8px 8px 12px;box-shadow:0 2px 6px rgba(120,90,45,.05);
+    font-size:12px;min-width:0;cursor:pointer;width:100%;text-align:left
   }
-  .tabs::after{content:"";position:absolute;left:0;right:0;bottom:-16px;height:16px;
+  .nowline .nl-ico{flex:0 0 auto;font-size:13px}
+  .nowline .nl-tx{flex:1;min-width:0;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .nowline .nl-tx b{color:var(--ink);font-weight:700}
+  .nowline .nl-tx span{color:var(--ink-3)}
+  .nowline .nl-go{
+    flex:0 0 auto;font-size:11px;font-weight:800;color:var(--gold);
+    background:var(--gold-soft);border-radius:99px;padding:4px 10px
+  }
+
+  /* ── chapter nav ── */
+  .chapnav{
+    position:sticky;top:0;z-index:30;
+    display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
+    padding:9px 6px 10px;margin:6px -14px 2px;background:var(--bg);
+  }
+  .chapnav::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;
     background:linear-gradient(var(--bg),rgba(0,0,0,0));pointer-events:none}
-  .tabs::-webkit-scrollbar{display:none}
-  .tab{
-    flex:0 0 auto;display:flex;align-items:center;gap:6px;
-    padding:9px 14px;border-radius:99px;border:1px solid var(--line);
-    background:var(--paper);color:var(--ink-2);font-size:13px;font-weight:600;
-    transition:.18s;box-shadow:0 1px 2px rgba(120,90,45,.04);
+  .chapnav::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;display:flex;align-items:center;gap:5px;
+    padding:7px 12px;border-radius:99px;border:1px solid var(--line);
+    background:var(--paper);color:var(--ink-2);font-size:12px;font-weight:700;
+    transition:.18s;box-shadow:0 1px 2px rgba(120,90,45,.04)
   }
-  .tab .n{
-    font-size:10px;font-weight:700;color:var(--ink-3);
-    background:var(--paper-2);border-radius:99px;padding:1px 6px;min-width:18px;text-align:center
+  .chip .n{
+    font-size:10px;font-weight:800;color:var(--ink-3);
+    background:var(--paper-2);border-radius:99px;padding:1px 6px;min-width:17px;text-align:center
   }
-  .tab[aria-selected="true"]{
-    background:var(--ink);border-color:var(--ink);color:var(--paper);box-shadow:var(--shadow-sm)
-  }
-  .tab[aria-selected="true"] .n{background:rgba(255,255,255,.18);color:#fff}
+  .chip[aria-current="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper);box-shadow:var(--shadow-sm)}
+  .chip[aria-current="true"] .n{background:rgba(255,255,255,.18);color:#fff}
+  .chip.done .n{background:var(--gold);color:#fff}
 
-  /* ── board card ── */
-  .board-card{background:var(--paper);border-radius:26px;box-shadow:var(--shadow);overflow:hidden;margin-top:8px}
-  .board-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:18px 18px 10px}
-  .kicker{font-size:10.5px;letter-spacing:.1em;font-weight:700;color:var(--gold);margin:0 0 3px}
-  .board-head h2{font-family:Jua,pretendard,sans-serif;font-weight:400;font-size:20px;margin:0;line-height:1.25}
-  .board-head p.cap{margin:3px 0 0;font-size:12px;color:var(--ink-2)}
-  .add-btn{
-    flex:0 0 auto;font-size:12px;font-weight:700;color:var(--gold);
-    background:var(--gold-soft);border-radius:99px;padding:8px 12px;transition:.2s
-  }
-  .add-btn:active{transform:scale(.96)}
+  /* ── 세로로 쌓이는 지도 ── */
+  .map{position:relative;margin-top:6px}
+  .ch-link{height:26px;display:flex;align-items:center;justify-content:center;position:relative}
+  .ch-link::before{content:"";position:absolute;top:0;bottom:0;width:0;border-left:2px dotted var(--line)}
+  .ch-link span{position:relative;font-size:9px;line-height:1;color:var(--ink-3);background:var(--bg);padding:0 5px}
 
-  .board{position:relative;margin:4px 10px 0;border-radius:20px;overflow:hidden;background:var(--paper-2);isolation:isolate}
-  .board .terrain{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:var(--terrain-op);filter:saturate(.92)}
-  .board::before{content:"";position:absolute;inset:0;background:var(--board-wash);z-index:1;pointer-events:none}
+  .chapter{position:relative}
+  .ch-card{background:var(--paper);border-radius:26px;box-shadow:var(--shadow);overflow:hidden}
+  .chapter.current .ch-card{box-shadow:0 0 0 2px var(--gold-soft), var(--shadow)}
+  .ch-head{display:flex;align-items:center;gap:10px;padding:12px 12px 10px 14px}
+  .ch-togglebtn{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left}
+  .ch-emoji{
+    flex:0 0 auto;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;
+    font-size:18px;background:var(--gold-soft)
+  }
+  .ch-tt{min-width:0;flex:1;display:block}
+  .ch-kick{display:block;font-size:9px;letter-spacing:.14em;font-weight:800;color:var(--gold);line-height:1.4}
+  .ch-t{display:block;font-family:Jua,Pretendard,sans-serif;font-size:16.5px;line-height:1.25;color:var(--ink);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ch-cap{display:block;font-size:10.5px;color:var(--ink-3);line-height:1.4;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ch-pill{
+    flex:0 0 auto;font-size:10.5px;font-weight:800;color:var(--ink-2);
+    background:var(--paper-2);border-radius:99px;padding:4px 9px;line-height:1.2
+  }
+  .ch-pill.done{background:var(--gold);color:#fff}
+  .ch-add{
+    flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--gold-soft);color:var(--gold);
+    font-size:17px;font-weight:800;line-height:1
+  }
+  .ch-seal{
+    display:flex;align-items:center;gap:7px;width:calc(100% - 24px);margin:0 12px 12px;
+    padding:11px 12px;border-radius:14px;border:1px dashed var(--line);
+    font-size:11.5px;color:var(--ink-3);background:var(--paper-2);text-align:left
+  }
+  .chapter.open .ch-seal{display:none}
+  .ch-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .46s cubic-bezier(.4,.05,.25,1)}
+  .chapter.open .ch-body{grid-template-rows:1fr}
+  .chapter.instant .ch-body{transition:none}
+  .ch-clip{overflow:hidden;min-height:0}
+  .chapter.fresh{animation:unfurl .55s cubic-bezier(.3,.8,.3,1)}
+  @keyframes unfurl{from{opacity:.35;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){ .chapter.fresh{animation:none} .ch-body{transition:none} }
+
+  .ch-map{position:relative;margin:0 10px 12px;border-radius:20px;overflow:hidden;background:var(--paper-2);isolation:isolate}
+  .ch-map .terrain{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:var(--terrain-op);filter:saturate(.92)}
+  .ch-map::before{content:"";position:absolute;inset:0;background:var(--board-wash);z-index:1;pointer-events:none}
+  .ch-map .empty-note{
+    position:absolute;inset:0;z-index:4;display:grid;place-items:center;text-align:center;
+    font-size:12px;color:var(--ink-3);line-height:1.7;padding:20px
+  }
   .trail{position:absolute;inset:0;width:100%;height:100%;z-index:2;overflow:visible}
-  #roadEdge{stroke:var(--road-edge)}
-  #road{stroke:var(--road)}
-  #roadDash{stroke:var(--road-dash)}
+  .trail .edge{stroke:var(--road-edge)}
+  .trail .road{stroke:var(--road)}
+  .trail .dash{stroke:var(--road-dash)}
   .tiles{position:absolute;inset:0;z-index:3}
 
   .tile{position:absolute;width:58px;height:58px;margin:-29px 0 0 -29px;display:block;
@@ -195,12 +248,18 @@
   }
   @media (prefers-color-scheme: dark){ .tl i{background:rgba(34,28,21,.7)} }
 
+  .ch-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 14px 12px}
+  .ch-foot .pos{font-size:11px;color:var(--ink-2);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ch-foot .pos b{color:var(--gold);font-weight:700}
+  .ch-del{font-size:10.5px;color:var(--ink-3);text-decoration:underline;flex:0 0 auto}
+
   /* walker */
   .walker{
-    position:absolute;z-index:5;width:0;height:0;
+    position:absolute;z-index:6;width:0;height:0;
     transition:left .95s cubic-bezier(.34,.72,.28,1), top .95s cubic-bezier(.34,.72,.28,1);
     pointer-events:none;
   }
+  .walker.notrans{transition:none}
   .walker .sprite{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:76px;width:auto;
     filter:drop-shadow(0 4px 6px rgba(110,80,40,.22))}
   .walker .pad{position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);
@@ -225,12 +284,15 @@
     .tile.now .token::after{animation:none}
   }
 
-  .board-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px 4px}
-  .pos{font-size:11.5px;color:var(--ink-2);min-width:0}
-  .pos b{color:var(--gold);font-weight:700}
-  .legend{display:flex;align-items:center;gap:10px;padding:4px 18px 16px;flex-wrap:wrap}
+  .legend{display:flex;align-items:center;gap:12px;padding:16px 6px 4px;flex-wrap:wrap}
   .legend span{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;color:var(--ink-3)}
   .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+
+  .addmap{
+    display:flex;align-items:center;justify-content:center;gap:6px;width:100%;
+    margin-top:12px;padding:14px;border-radius:20px;border:1.5px dashed var(--line);
+    color:var(--ink-3);font-size:12.5px;font-weight:700;background:rgba(255,252,246,.4)
+  }
 
   /* confetti */
   .spark{position:fixed;z-index:80;pointer-events:none;font-size:14px;animation:sparkOut .9s ease-out forwards}
@@ -239,10 +301,10 @@
     100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.15)}
   }
   .toast{
-    position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-16px);
+    position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translate(-50%,16px);
     background:var(--ink);color:var(--paper);font-size:12.5px;font-weight:600;
     padding:10px 16px;border-radius:99px;box-shadow:0 10px 24px rgba(0,0,0,.25);
-    opacity:0;transition:.3s;z-index:90;max-width:88vw;text-align:center
+    opacity:0;transition:.3s;z-index:90;max-width:88vw;text-align:center;pointer-events:none
   }
   .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -267,6 +329,10 @@
   .d-kicker{font-size:10.5px;font-weight:700;color:var(--gold);letter-spacing:.05em;margin:2px 0 3px}
   .d-head h3{font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:19px;line-height:1.3;margin:0;
     word-break:keep-all;text-wrap:balance}
+  .title-input{
+    width:100%;font-family:Jua,Pretendard,sans-serif;font-size:18px;line-height:1.3;margin:2px 0 0;
+    padding:5px 8px;border-radius:10px;border:1px solid var(--gold-2);background:var(--paper);color:var(--ink)
+  }
   .d-close{flex:0 0 auto;width:32px;height:32px;border-radius:50%;background:var(--paper-2);color:var(--ink-2);
     font-size:14px;display:grid;place-items:center}
   .d-bar{height:6px;border-radius:99px;background:var(--line);margin:14px 0 0;overflow:hidden}
@@ -274,8 +340,15 @@
   .d-count{font-size:11px;color:var(--ink-3);margin:6px 0 0;font-weight:600}
 
   .field-label{font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--ink-3);margin:16px 0 6px;display:block}
+  .sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 6px}
+  .sec-head .field-label{margin:0}
+  .edit-pill{
+    font-size:10.5px;font-weight:800;color:var(--ink-3);background:var(--paper-2);
+    border-radius:99px;padding:4px 10px
+  }
+  .edit-pill[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
   .note{
-    width:100%;min-height:86px;field-sizing:content;resize:vertical;font-size:13px;line-height:1.55;color:var(--ink-2);
+    width:100%;min-height:76px;field-sizing:content;resize:vertical;font-size:13px;line-height:1.55;color:var(--ink-2);
     background:var(--paper-2);border:1px solid transparent;border-radius:14px;padding:11px 12px;
   }
   .note:focus{border-color:var(--gold-2);outline:none;background:var(--paper)}
@@ -292,10 +365,25 @@
     transition:.18s
   }
   .tasks li.on .chk{background:var(--gold);border-color:var(--gold);color:#fff}
-  .tasks .tx{font-size:13px;line-height:1.5;color:var(--ink);word-break:keep-all}
+  .tasks .tx{flex:1;min-width:0;font-size:13px;line-height:1.5;color:var(--ink);word-break:keep-all}
   .tasks li.on .tx{color:var(--ink-3);text-decoration:line-through;text-decoration-color:rgba(167,151,131,.7)}
+  .tasks li.editing{cursor:default;background:var(--paper);border-color:var(--line)}
+  .tasks li.editing .chk{cursor:pointer}
   .tasks.small li{background:transparent;padding:6px 0 6px 2px;gap:8px}
   .tasks.small .tx{font-size:12.5px}
+  .tasks.small li.editing{padding:6px 8px;background:var(--paper);border-color:var(--line)}
+
+  .tctl{flex:0 0 auto;display:flex;gap:2px;align-items:center}
+  .tctl button{
+    width:26px;height:26px;border-radius:8px;background:var(--paper);border:1px solid var(--line);
+    font-size:11px;color:var(--ink-2);display:grid;place-items:center;line-height:1
+  }
+  .tctl button.danger{color:var(--danger)}
+  .tctl button:disabled{opacity:.3}
+  .tx-input{
+    flex:1;min-width:0;font-size:16px;padding:5px 8px;border-radius:9px;
+    border:1px solid var(--gold-2);background:var(--paper);color:var(--ink)
+  }
 
   .add-task{display:flex;gap:7px;margin-top:9px}
   .add-task input{
@@ -318,10 +406,18 @@
     width:100%;padding:12px;border-radius:14px;background:var(--paper-2);color:var(--ink-2);
     font-size:13px;font-weight:700
   }
+  .tile-row{display:flex;gap:6px;margin-top:10px}
+  .tile-row button{
+    flex:1;padding:9px 4px;border-radius:11px;background:var(--paper-2);border:1px solid var(--line);
+    font-size:11.5px;font-weight:700;color:var(--ink-2)
+  }
+  .tile-row button.danger{color:var(--danger)}
+  .tile-row button:disabled{opacity:.35}
   .d-del{display:block;width:100%;text-align:center;margin-top:12px;font-size:11.5px;color:var(--ink-3);text-decoration:underline}
 
-  .chapter{border-top:1px dashed var(--line);padding:14px 0 2px;margin-top:12px}
-  .chapter:first-of-type{border-top:0;padding-top:4px}
+  .chapter{border:0}
+  .chap-block{border-top:1px dashed var(--line);padding:14px 0 2px;margin-top:12px}
+  .chap-block:first-of-type{border-top:0;padding-top:4px}
   .child-head{display:flex;align-items:center;gap:9px}
   .child-head .chk{
     flex:0 0 auto;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);
@@ -332,7 +428,7 @@
   .child-head.on b{color:var(--ink-3);text-decoration:line-through;text-decoration-color:rgba(167,151,131,.6)}
   .child-due{font-size:10px;color:var(--ink-3);font-weight:700;white-space:nowrap}
 
-  /* add form */
+  /* add forms */
   .new-form label{display:block;margin-bottom:12px}
   .new-form .lb{font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--ink-3);display:block;margin-bottom:5px}
   .new-form input,.new-form textarea{
@@ -346,6 +442,17 @@
     border:2px solid transparent
   }
   .emoji-row button[aria-pressed="true"]{border-color:var(--gold);background:var(--gold-soft)}
+  .two-col{display:flex;gap:8px}
+  .two-col label{flex:1;min-width:0}
+
+  /* floating locate */
+  .locbtn{
+    position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:40;
+    display:none;align-items:center;gap:5px;padding:11px 14px;border-radius:99px;
+    background:var(--ink);color:var(--paper);font-size:12px;font-weight:800;
+    box-shadow:0 10px 24px rgba(0,0,0,.25)
+  }
+  @media (max-width:999px){ .locbtn{display:flex} }
 
   /* desktop */
   @media (min-width:1000px){
@@ -356,9 +463,7 @@
     .col-main{min-width:0}
     .hero{padding:26px 4px 14px}
     h1{font-size:31px}
-    .tabs{top:0;margin:0 0 6px;padding:10px 4px;background:linear-gradient(180deg,var(--bg) 68%,rgba(251,245,234,0))}
-    .board-card{margin-top:6px}
-    .board{margin:6px 14px 0}
+    .chapnav{margin:0 0 6px;padding:10px 4px;background:linear-gradient(180deg,var(--bg) 68%,rgba(251,245,234,0))}
     .detail{
       position:sticky;top:18px;display:block;inset:auto;height:auto;pointer-events:auto;margin-top:26px
     }
@@ -386,6 +491,20 @@
     .sum-tip{font-size:11.5px;color:var(--ink-3);line-height:1.65;margin:4px 0 0}
   }
   @media (max-width:999px){ .detail-empty{display:none} }
+  .muse-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 0;padding:8px 11px;
+    background:var(--paper);border:1px solid var(--line);border-left:3px solid #7a5af8;border-radius:12px;
+    font-size:11.5px;color:var(--ink-2);line-height:1.5;}
+  .muse-line b{color:var(--ink);font-weight:750}
+  .muse-line .ml-ic{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:12px;
+    background:linear-gradient(140deg,#9a7bf7,#5b3fd1);color:#fff;flex:0 0 auto}
+  .muse-line .ml-s{color:var(--ink-3)}
+  .muse-check{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;margin:12px 0 4px;padding:9px 11px;
+    background:rgba(122,90,248,.07);border:1px dashed rgba(122,90,248,.45);border-radius:12px;
+    font-size:11.5px;color:var(--ink-2);line-height:1.5}
+  .muse-check b{color:var(--ink);font-weight:750}
+  .muse-check .mc-i{font-size:12px}
+  .muse-check .mc-s{color:var(--ink-3);flex:1 1 100%}
+  .lg-muse{color:#7a5af8;font-weight:700}
 </style>
 <!-- cocu-shell:injected -->
 <meta name="robots" content="noindex,nofollow,noarchive">
@@ -548,59 +667,40 @@ html.cocu-locked .cocu-lock-screen{display:grid}
         <button class="reset-btn" id="resetBtn">초기화</button>
       </div>
       <h1>코쿠 <span class="accent">마일스톤</span> 미니맵</h1>
-      <p class="sub">한 칸씩 깨면, 대표님 캐릭터가 앞으로 걸어가요.</p>
+      <p class="sub">한 칸씩 깨면 장기말이 지도를 따라 내려가요. 지난 지도는 위에 그대로 쌓여 있어요.</p>
+      <div class="muse-line">
+        <span class="ml-ic" aria-hidden="true">🔍</span>
+        <span><b>뮤즈</b> · 막내 / 최종 팩트체크</span>
+        <span class="ml-s">지도에 담긴 날짜·수치, 빠진 체크박스, 겹치는 목표를 맨 마지막에 훑습니다</span>
+      </div>
       <div class="stats">
         <div class="stat"><b id="statDone">0</b><span>클리어</span></div>
         <div class="stat"><b id="statLeft">0</b><span>남은 칸</span></div>
         <div class="stat"><b id="statPct">0%</b><span>전체 진행률</span></div>
         <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
       </div>
+      <button class="nowline" id="nowline" type="button"></button>
     </header>
 
-    <nav class="tabs" id="tabs" role="tablist" aria-label="목표 기간"></nav>
+    <nav class="chapnav" id="chapnav" role="navigation" aria-label="지도 바로가기"></nav>
 
-    <section class="board-card">
-      <div class="board-head">
-        <div>
-          <p class="kicker" id="jKicker">이번 달</p>
-          <h2 id="jTitle">12월 스퍼트</h2>
-          <p class="cap" id="jCap">2026년 12월</p>
-        </div>
-        <button class="add-btn" id="addBtn">+ 목표</button>
+    <div class="map" id="map">
+      <div id="sections"></div>
+      <div class="walker" id="walker">
+        <div class="flag">나</div>
+        <div class="pad"></div>
+        <img class="sprite" src="ceo.png" alt="코쿠 박스를 안고 있는 정유정 대표 캐릭터">
       </div>
+    </div>
 
-      <div class="board" id="board">
-        <img class="terrain" src="map-bg.jpg" alt="" aria-hidden="true">
-        <svg class="trail" id="trail" aria-hidden="true">
-          <defs>
-            <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#EFD49A"/>
-              <stop offset="100%" stop-color="#C2933F"/>
-            </linearGradient>
-          </defs>
-          <path id="roadEdge" fill="none" stroke="var(--road-edge)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
-          <path id="road" fill="none" stroke="var(--road)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" opacity=".97"/>
-          <path id="roadDash" fill="none" stroke="var(--road-dash)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 11"/>
-          <path id="roadDone" fill="none" stroke="url(#goldGrad)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <div class="tiles" id="tiles"></div>
-        <div class="walker" id="walker">
-          <div class="flag">나</div>
-          <div class="pad"></div>
-          <img class="sprite" src="ceo.png" alt="코쿠 박스를 안고 있는 정유정 대표 캐릭터">
-        </div>
-      </div>
+    <button class="addmap" id="addMapBtn" type="button">＋ 새 지도(챕터) 추가</button>
 
-      <div class="board-foot">
-        <p class="pos" id="posLabel"></p>
-        <button class="reset-btn" id="resetBtn2" style="flex:0 0 auto">전체 초기화</button>
-      </div>
-      <div class="legend">
-        <span><i class="dot" style="background:var(--gold)"></i>클리어</span>
-        <span><i class="dot" style="background:var(--paper-2);border:1.5px solid var(--gold)"></i>지금 위치</span>
-        <span><i class="dot" style="background:var(--line)"></i>남은 목표</span>
-      </div>
-    </section>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--gold)"></i>클리어</span>
+      <span><i class="dot" style="background:var(--paper-2);border:1.5px solid var(--gold)"></i>지금 위치</span>
+      <span><i class="dot" style="background:var(--line)"></i>남은 목표</span>
+      <span class="lg-muse">🔍 검수 · 뮤즈</span>
+    </div>
   </main>
 
   <aside class="detail" id="detail" aria-live="polite">
@@ -611,6 +711,8 @@ html.cocu-locked .cocu-lock-screen{display:grid}
     </div>
   </aside>
 </div>
+
+<button class="locbtn" id="locBtn" type="button">📍 지금 위치</button>
 
 <script>
 /* ───────────────────────── data ───────────────────────── */
@@ -854,15 +956,22 @@ const JOURNEYS = [
   }
 ];
 
-const EMOJIS = ['🎯','📦','💰','🎨','🧾','✈️','🏭','🧪'];
+const EMOJIS = ['🎯','📦','💰','🎨','🧾','✈️','🏭','🧪','🏆','🌍','🛒','🏁'];
+const HUES = [0, 12, -14, 22, -26, 8];
 
 /* ───────────────────────── storage ───────────────────────── */
 const PFX = 'cmm.v1.';
 const store = {
   get(id){ try{ return JSON.parse(localStorage.getItem(PFX+'m.'+id)) || {}; }catch(e){ return {}; } },
   set(id, v){ try{ localStorage.setItem(PFX+'m.'+id, JSON.stringify(v)); }catch(e){} },
-  custom(){ try{ return JSON.parse(localStorage.getItem(PFX+'custom')) || []; }catch(e){ return []; } },
+  custom(){ try{ const v = JSON.parse(localStorage.getItem(PFX+'custom')); return Array.isArray(v)?v:[]; }catch(e){ return []; } },
   setCustom(list){ try{ localStorage.setItem(PFX+'custom', JSON.stringify(list)); }catch(e){} },
+  arr(key){ try{ const v = JSON.parse(localStorage.getItem(PFX+key)); return Array.isArray(v)?v:[]; }catch(e){ return []; } },
+  setArr(key, a){ try{ localStorage.setItem(PFX+key, JSON.stringify(a)); }catch(e){} },
+  order(chId){ return this.arr('order.'+chId); },
+  setOrder(chId, a){ this.setArr('order.'+chId, a); },
+  torder(oid){ return this.arr('torder.'+oid); },
+  setTorder(oid, a){ this.setArr('torder.'+oid, a); },
   clearAll(){
     const keys = [];
     for(let i=0;i<localStorage.length;i++){ const k = localStorage.key(i); if(k && k.indexOf(PFX)===0) keys.push(k); }
@@ -871,22 +980,57 @@ const store = {
 };
 
 const el = id => document.getElementById(id);
-const state = {
-  tab: sessionStorage.getItem(PFX+'tab') || 'month',
-  detailId: null,
-  lastTabNote: ''
-};
+const state = { detailId: null, editing: false, addMode: null };
+let openSet = new Set();
+try{ const a = JSON.parse(sessionStorage.getItem(PFX+'open')); if(Array.isArray(a)) a.forEach(x=>openSet.add(x)); }catch(e){}
+function saveOpen(){ try{ sessionStorage.setItem(PFX+'open', JSON.stringify([...openSet])); }catch(e){} }
 
 /* ───────────────────────── model ───────────────────────── */
-function journey(id){ return JOURNEYS.find(j=>j.id===id) || JOURNEYS[2]; }
+function chapters(){ return JOURNEYS.concat(store.arr('chapters')); }
+function chapterAt(ci){ return chapters()[ci]; }
+function chapterOf(id){ return chapters().find(c=>c.id===id) || null; }
+function chapterIndex(id){ return chapters().findIndex(c=>c.id===id); }
+
+function applyOrder(list, ids){
+  if(!ids || !ids.length) return list;
+  const m = new Map(list.map(t=>[t.id, t]));
+  const out = [];
+  ids.forEach(id=>{ const t = m.get(id); if(t){ out.push(t); m.delete(id); } });
+  m.forEach(t=>out.push(t));
+  return out;
+}
 
 function tilesOf(j){
+  if(!j) return [];
   const extra = store.custom().filter(c=>c.journey===j.id);
-  return j.tiles.concat(extra);
+  const del = new Set(store.arr('delt'));
+  let base = (j.tiles||[]).concat(extra).filter(t=>!del.has(t.id));
+  base = base.map(t=>{
+    const s = store.get(t.id);
+    return s.title ? Object.assign({}, t, {title:s.title}) : t;
+  });
+  return applyOrder(base, store.order(j.id));
+}
+
+function childrenOf(t){
+  const del = new Set(store.arr('delt'));
+  const extra = store.arr('kids.'+t.id);
+  const base = ((t.children||[]).concat(extra)).filter(c=>!del.has(c.id));
+  return applyOrder(base, store.torder(t.id));
+}
+
+function tasksOf(owner){
+  if(!owner || owner.children) return [];
+  const own = store.get(owner.id);
+  const del = new Set(store.arr('deltask'));
+  const extra = (own.extra || []);
+  const ren = own.ren || {};
+  let base = ((owner.tasks||[]).concat(extra)).filter(k=>!del.has(owner.id+'/'+k.id));
+  if(Object.keys(ren).length) base = base.map(k => ren[k.id] ? Object.assign({}, k, {text:ren[k.id]}) : k);
+  return applyOrder(base, store.arr('torder.'+owner.id));
 }
 
 function taskDone(id, tid){ const s = store.get(id); return !!(s.t && s.t[tid]); }
-
 function setTask(id, tid, val){
   const s = store.get(id);
   s.t = s.t || {};
@@ -896,64 +1040,85 @@ function setTask(id, tid, val){
 
 function childCleared(c){
   const s = store.get(c.id);
-  if(s.c) return true;
-  return c.tasks.length > 0 && c.tasks.every(t=>taskDone(c.id, t.id));
+  if(s.c === 0) return false;
+  if(s.c === 1) return true;
+  const ks = tasksOf(c);
+  if(!ks.length) return !!s.c;
+  return ks.every(k=>taskDone(c.id, k.id));
 }
 
 function isCleared(t){
   const s = store.get(t.id);
-  if(t.children) return !!s.c || t.children.every(childCleared);
-  if(s.c) return true;
-  if(t.tasks && t.tasks.length) return t.tasks.every(k=>taskDone(t.id, k.id));
-  return false;
+  if(s.c === 0) return false;
+  if(t.children){
+    const kids = childrenOf(t);
+    if(!kids.length) return !!s.c;
+    return s.c === 1 || kids.every(childCleared);
+  }
+  if(s.c === 1) return true;
+  const ks = tasksOf(t);
+  if(!ks.length) return false;
+  return ks.every(k=>taskDone(t.id, k.id));
 }
 
 function progressOf(t){
   if(t.children){
-    const done = t.children.filter(childCleared).length;
-    return {done, total:t.children.length};
+    const kids = childrenOf(t);
+    return {done:kids.filter(childCleared).length, total:kids.length};
   }
-  const done = (t.tasks||[]).filter(k=>taskDone(t.id,k.id)).length;
-  return {done, total:(t.tasks||[]).length};
+  const ks = tasksOf(t);
+  return {done:ks.filter(k=>taskDone(t.id,k.id)).length, total:ks.length};
 }
 
-function walkerIndex(tiles){
-  const i = tiles.findIndex(t=>!isCleared(t));
-  return i === -1 ? tiles.length - 1 : i;
+/* 전체 세로 지도 순서 */
+function globalList(){
+  const out = [];
+  chapters().forEach((j,ci)=> tilesOf(j).forEach((t,ti)=> out.push({j, ci, t, ti})));
+  return out;
+}
+function walkerPos(){
+  const g = globalList();
+  if(!g.length) return {g, index:-1, cur:null};
+  let i = g.findIndex(x=>!isCleared(x.t));
+  if(i === -1) i = g.length-1;
+  return {g, index:i, cur:g[i]};
 }
 
 function totals(){
   let done = 0, total = 0;
-  JOURNEYS.forEach(j=>{
-    tilesOf(j).forEach(t=>{ total++; if(isCleared(t)) done++; });
-  });
+  chapters().forEach(j=> tilesOf(j).forEach(t=>{ total++; if(isCleared(t)) done++; }));
   return {done, total};
 }
 
-/* ───────────────────────── render: tabs + stats ───────────────────────── */
-function renderTabs(){
-  const wrap = el('tabs');
-  wrap.innerHTML = JOURNEYS.map(j=>{
-    const tiles = tilesOf(j);
-    const left = tiles.filter(t=>!isCleared(t)).length;
-    return `<button class="tab" role="tab" data-tab="${j.id}" aria-selected="${j.id===state.tab}">
-      <span aria-hidden="true">${j.emoji}</span>${j.label}<span class="n">${left===0?'✓':left}</span>
-    </button>`;
-  }).join('');
+/* ───────────────────────── utils ───────────────────────── */
+function escapeHtml(s){
+  return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+const escapeAttr = escapeHtml;
+
+let toastT;
+function toast(msg){
+  let t = document.querySelector('.toast');
+  if(!t){ t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
+  t.textContent = msg;
+  requestAnimationFrame(()=>t.classList.add('show'));
+  clearTimeout(toastT);
+  toastT = setTimeout(()=>t.classList.remove('show'), 2400);
 }
 
-function renderStats(){
-  const {done, total} = totals();
-  el('statDone').textContent = done;
-  el('statLeft').textContent = total - done;
-  const pct = total ? Math.round(done/total*100) : 0;
-  el('statPct').textContent = pct + '%';
-  el('barFill').style.width = pct + '%';
-}
+/* ───────────────────────── geometry ───────────────────────── */
+const STEP = 100, TOPPAD = 116, BOTPAD = 78;
 
-/* ───────────────────────── render: board ───────────────────────── */
+function mapW(){ const w = el('map').clientWidth || 340; return Math.max(250, w - 20); }
+function pointsFor(n, W){
+  const out = [];
+  for(let i=0;i<n;i++){
+    out.push({ x: W*(0.5 + 0.235*Math.sin(i*0.9 - 0.5)), y: TOPPAD + i*STEP });
+  }
+  return out;
+}
 function catmull(pts){
-  if(pts.length < 2) return '';
+  if(pts.length < 2) return pts.length ? `M ${pts[0].x} ${pts[0].y} L ${pts[0].x+1} ${pts[0].y}` : '';
   let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
   for(let i=0;i<pts.length-1;i++){
     const p0 = pts[i-1] || pts[i], p1 = pts[i], p2 = pts[i+1], p3 = pts[i+2] || pts[i+1];
@@ -964,168 +1129,375 @@ function catmull(pts){
   return d;
 }
 
-let BOARD = {points:[], index:0};
-
-function renderBoard(animate){
-  const j = journey(state.tab);
-  const tiles = tilesOf(j);
-  const board = el('board');
-  const W = board.clientWidth || 330;
-  const step = 102;
-  const topPad = 118;
-  const bottomPad = 96;
-
-  el('jKicker').textContent = j.kicker;
-  el('jTitle').textContent = j.title;
-  el('jCap').textContent = j.caption;
-
-  const points = tiles.map((t,i)=>({
-    x: W * (0.5 + 0.26 * Math.sin(i * 0.9 - 0.5)),
-    y: topPad + i * step
-  }));
-  board.style.height = (topPad + (tiles.length-1)*step + bottomPad) + 'px';
-
-  // path
-  const d = catmull(points);
-  ['roadEdge','road','roadDash','roadDone'].forEach(id=>el(id).setAttribute('d', d));
-
-  // done stroke up to walker
-  const wIdx = walkerIndex(tiles);
-  BOARD = {points, index:wIdx};
-  const road = el('road');
-  const L = road.getTotalLength ? road.getTotalLength() : 0;
-  if(L && points[wIdx]){
-    const target = points[wIdx];
-    let best = 0, bd = Infinity;
-    for(let i=0;i<=500;i++){
-      const l = L * i/500;
-      const p = road.getPointAtLength(l);
-      const dd = (p.x-target.x)**2 + (p.y-target.y)**2;
-      if(dd < bd){ bd = dd; best = l; }
-    }
-    el('roadDone').style.strokeDasharray = `${best} ${L}`;
-  }
-
-  // tiles + labels
-  const layer = el('tiles');
-  layer.innerHTML = tiles.map((t,i)=>{
-    const p = points[i];
-    const done = isCleared(t);
-    const now = i === wIdx && !done;
-    const side = p.x < W/2 ? 'left' : 'right';
-    const pr = progressOf(t);
-    const sub = pr.total ? `${pr.done}/${pr.total}` : '';
-    return `<button class="tile tint-${t.tint||'mint'}${done?' done':''}${now?' now':''}"
-        style="left:${p.x.toFixed(1)}px;top:${p.y.toFixed(1)}px"
-        data-id="${t.id}" aria-label="${escapeAttr(t.title)}${done?' — 클리어':''}">
-        <span class="token">${t.emoji||'🎯'}<span class="stamp">✓</span></span>
-        <span class="tl ${side}">
-          <b>${escapeHtml(t.title)}</b>
-          <i>${escapeHtml(t.due||'')}${sub?` · ${sub}`:''}</i>
-        </span>
-      </button>`;
-  }).join('');
-
-  // walker
-  const wp = points[wIdx];
-  const walker = el('walker');
-  walker.style.left = wp.x + 'px';
-  walker.style.top = (wp.y - 27) + 'px';
-
-  if(animate){
-    walker.classList.remove('walking');
-    void walker.offsetWidth;
-    walker.classList.add('walking');
-  }
-
-  // position label
-  const t = tiles[wIdx];
-  const allDone = tiles.every(isCleared);
-  el('posLabel').innerHTML = allDone
-    ? `🏁 <b>모든 칸 클리어!</b> 이번 여정 완주했어요.`
-    : `<b>${wIdx+1}번째 칸</b> · 「${escapeHtml(t.title)}」 ${t.due?`· ${escapeHtml(t.due)}`:''}`;
+/* ───────────────────────── render: stats + nav ───────────────────────── */
+function renderStats(){
+  const {done, total} = totals();
+  el('statDone').textContent = done;
+  el('statLeft').textContent = total - done;
+  const pct = total ? Math.round(done/total*100) : 0;
+  el('statPct').textContent = pct + '%';
+  el('barFill').style.width = pct + '%';
 }
 
-/* ───────────────────────── detail ───────────────────────── */
+function renderNowline(){
+  const pos = walkerPos();
+  const box = el('nowline');
+  if(!pos.cur){
+    box.innerHTML = `<span class="nl-ico">📍</span><span class="nl-tx">아직 지도에 칸이 없어요. ＋로 목표를 추가해 보세요.</span>`;
+    return;
+  }
+  const ch = chapterAt(pos.cur.ci);
+  const n = tilesOf(ch).length;
+  const sameCha = tilesOf(ch).filter(isCleared).length;
+  box.innerHTML = `
+    <span class="nl-ico">📍</span>
+    <span class="nl-tx">지금 <b>${escapeHtml(pos.cur.t.title)}</b><span> · ${escapeHtml(ch.label)} ${pos.cur.ti+1}/${n}${sameCha===n?' · 완주':''}</span></span>
+    <span class="nl-go">지도로</span>`;
+}
+
+function renderChapNav(){
+  const pos = walkerPos();
+  const curCi = pos.cur ? pos.cur.ci : -1;
+  el('chapnav').innerHTML = chapters().map((j,ci)=>{
+    const tiles = tilesOf(j);
+    const left = tiles.filter(t=>!isCleared(t)).length;
+    return `<button class="chip${left===0 && tiles.length?' done':''}" data-chip="${ci}" aria-current="${ci===curCi}">
+      <span aria-hidden="true">${j.emoji||'🎯'}</span>${escapeHtml(j.label||'지도')}
+      <span class="n">${left===0?'✓':left}</span>
+    </button>`;
+  }).join('');
+}
+
+/* ───────────────────────── render: stacked map ───────────────────────── */
+function renderSections(){
+  const W = mapW();
+  const pos = walkerPos();
+  const curCi = pos.cur ? pos.cur.ci : -1;
+  const chs = chapters();
+  if(curCi >= 0 && !openSet.has(curCi)){ openSet.add(curCi); saveOpen(); }
+
+  el('sections').innerHTML = chs.map((j,ci)=>{
+    const tiles = tilesOf(j);
+    const cleared = tiles.filter(isCleared).length;
+    const allDone = tiles.length > 0 && cleared === tiles.length;
+    const open = openSet.has(ci);
+    const isCur = ci === curCi;
+    const isCustomCh = ci >= JOURNEYS.length;
+    const n = Math.max(tiles.length, 1);
+    const h = TOPPAD + (n-1)*STEP + BOTPAD;
+    const pts = pointsFor(tiles.length, W);
+    const d = catmull(pts);
+    const gid = 'gg'+ci;
+    const hue = HUES[ci % HUES.length];
+
+    const tileHtml = tiles.map((t,i)=>{
+      const p = pts[i];
+      const done = isCleared(t);
+      const now = i === pos.cur?.ti && ci === curCi && !done;
+      const side = p.x < W/2 ? 'left' : 'right';
+      const pr = progressOf(t);
+      const sub = pr.total ? `${pr.done}/${pr.total}` : '';
+      return `<button class="tile tint-${t.tint||'mint'}${done?' done':''}${now?' now':''}"
+          style="left:${p.x.toFixed(1)}px;top:${p.y.toFixed(1)}px"
+          data-id="${t.id}" aria-label="${escapeAttr(t.title)}${done?' — 클리어':''}">
+          <span class="token">${t.emoji||'🎯'}<span class="stamp">✓</span></span>
+          <span class="tl ${side}">
+            <b>${escapeHtml(t.title)}</b>
+            <i>${escapeHtml(t.due||'')}${sub?` · ${sub}`:''}</i>
+          </span>
+        </button>`;
+    }).join('');
+
+    const curTile = isCur ? pos.cur.t : null;
+    const foot = curTile
+      ? `<div class="ch-foot"><p class="pos">지금 <b>${pos.cur.ti+1}번째 칸</b> · ${escapeHtml(curTile.title)}</p></div>`
+      : (tiles.length ? `<div class="ch-foot"><p class="pos">이 지도는 ${cleared}/${tiles.length} 완료</p></div>` : '');
+
+    return `
+      ${ci>0?'<div class="ch-link" aria-hidden="true"><span>⌄</span></div>':''}
+      <section class="chapter${open?' open':''}${isCur?' current':''}${allDone?' cleared':''}" data-ci="${ci}" data-ch="${j.id}">
+        <div class="ch-card">
+          <div class="ch-head">
+            <button class="ch-togglebtn" data-ci="${ci}" aria-expanded="${open}">
+              <span class="ch-emoji">${j.emoji||'🎯'}</span>
+              <span class="ch-tt">
+                <span class="ch-kick">CHAPTER ${ci+1}${isCur?' · 지금 위치':''}${isCustomCh?' · 내 지도':''}</span>
+                <span class="ch-t">${escapeHtml(j.title)}</span>
+                <span class="ch-cap">${escapeHtml(j.caption||'')}</span>
+              </span>
+              <span class="ch-pill${allDone?' done':''}">${allDone?'✓':cleared+'/'+tiles.length}</span>
+            </button>
+            <button class="ch-add" data-addtile="${ci}" aria-label="이 지도에 마일스톤 추가">+</button>
+          </div>
+          <button class="ch-seal" data-ci="${ci}">${allDone?'✓ 완주한 지도':'🔒 남은 '+(tiles.length-cleared)+'칸'} · 눌러서 ${open?'접기':'펼치기'}</button>
+          <div class="ch-body"><div class="ch-clip">
+            <div class="ch-map" data-ci="${ci}" style="height:${h}px">
+              <img class="terrain" src="map-bg.jpg" alt="" aria-hidden="true" style="filter:saturate(.92) hue-rotate(${hue}deg)">
+              <svg class="trail" aria-hidden="true">
+                <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#EFD49A"/><stop offset="100%" stop-color="#C2933F"/>
+                </linearGradient></defs>
+                <path class="edge" fill="none" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" opacity=".55" d="${d}"/>
+                <path class="road" fill="none" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" opacity=".97" d="${d}"/>
+                <path class="dash" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 11" d="${d}"/>
+                <path class="done" fill="none" stroke="url(#${gid})" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" d="${d}"/>
+              </svg>
+              <div class="tiles">${tileHtml}</div>
+              ${tiles.length?'':'<div class="empty-note">아직 칸이 없어요.<br>＋ 로 첫 마일스톤을 만들어 보세요.</div>'}
+            </div>
+            ${foot}
+            ${isCustomCh?`<div class="ch-foot" style="justify-content:flex-end"><button class="ch-del" data-delch="${ci}">이 지도 삭제</button></div>`:''}
+          </div></div>
+        </div>
+      </section>`;
+  }).join('');
+}
+
+function geoOf(ci){
+  const sec = document.querySelector('.chapter[data-ci="'+ci+'"]');
+  if(!sec) return null;
+  const cm = sec.querySelector('.ch-map');
+  if(!cm) return null;
+  const mr = el('map').getBoundingClientRect();
+  const cr = cm.getBoundingClientRect();
+  return { sec, cm, x: cr.left - mr.left, y: cr.top - mr.top, w: cm.clientWidth || cr.width };
+}
+
+function placeWalker(animate){
+  const pos = walkerPos();
+  const wk = el('walker');
+  if(!pos.cur){ wk.style.display = 'none'; return; }
+  wk.style.display = '';
+  const ci = pos.cur.ci;
+  let g = geoOf(ci);
+  if(g && !g.sec.classList.contains('open')){
+    openSet.add(ci); saveOpen();
+    g.sec.classList.add('instant','open');
+    void g.sec.offsetWidth;
+    setTimeout(()=>g.sec.classList.remove('instant'), 40);
+    g = geoOf(ci);
+  }
+  if(!g) return;
+  const pts = pointsFor(tilesOf(chapterAt(ci)).length, g.w);
+  const p = pts[pos.cur.ti];
+  if(!p) return;
+  wk.style.left = (g.x + p.x) + 'px';
+  wk.style.top  = (g.y + p.y - 30) + 'px';
+  if(animate){
+    wk.classList.remove('walking');
+    void wk.offsetWidth;
+    wk.classList.add('walking');
+  }
+}
+
+function paintRoads(){
+  const pos = walkerPos();
+  chapters().forEach((j,ci)=>{
+    const sec = document.querySelector('.chapter[data-ci="'+ci+'"]');
+    if(!sec) return;
+    const road = sec.querySelector('.road');
+    const doneEl = sec.querySelector('.done');
+    if(!road || !doneEl) return;
+    const tiles = tilesOf(j);
+    if(!tiles.length || !pos.g.length) return;
+    const first = pos.g.findIndex(x=>x.ci===ci);
+    if(first < 0) return;
+    const last = first + tiles.length - 1;
+    let L = 0;
+    try{ L = road.getTotalLength(); }catch(e){ L = 0; }
+    if(!L) return;
+    let frac = 0;
+    if(pos.index >= last) frac = L;
+    else if(pos.index > first){
+      const g = geoOf(ci);
+      if(!g) return;
+      const pts = pointsFor(tiles.length, g.w);
+      const target = pts[pos.index - first];
+      let best = 0, bd = Infinity;
+      for(let i=0;i<=360;i++){
+        const l = L*i/360;
+        const p = road.getPointAtLength(l);
+        const dd = (p.x-target.x)**2 + (p.y-target.y)**2;
+        if(dd < bd){ bd = dd; best = l; }
+      }
+      frac = best;
+    }
+    if(frac >= L-1) doneEl.style.strokeDasharray = 'none';
+    else doneEl.style.strokeDasharray = frac + ' ' + (L + 2);
+  });
+}
+
+function layoutAll(animate){
+  placeWalker(!!animate);
+  paintRoads();
+}
+
+/* ───────────────────────── scroll helpers ───────────────────────── */
+function followWalker(force){
+  const wk = el('walker');
+  if(!wk || wk.style.display === 'none') return;
+  const r = wk.getBoundingClientRect();
+  const head = (el('chapnav')?.offsetHeight || 0) + 14;
+  const limit = window.innerHeight - 100;
+  if(force || r.top < head || r.top > limit){
+    const y = Math.max(0, window.scrollY + r.top - head - Math.round(window.innerHeight*0.36));
+    window.scrollTo({ top:y, behavior:'smooth' });
+  }
+}
+function jumpToChapter(ci){
+  openSet.add(ci); saveOpen();
+  const sec = document.querySelector('.chapter[data-ci="'+ci+'"]');
+  if(sec && !sec.classList.contains('open')){
+    sec.classList.add('open');
+    setTimeout(()=>{ layoutAll(false); }, 480);
+  }
+  requestAnimationFrame(()=>{
+    const s = document.querySelector('.chapter[data-ci="'+ci+'"]');
+    if(!s) return;
+    const y = window.scrollY + s.getBoundingClientRect().top - (el('chapnav')?.offsetHeight || 0) - 10;
+    window.scrollTo({ top:Math.max(0,y), behavior:'smooth' });
+  });
+}
+
+/* ───────────────────────── render: detail sheet ───────────────────────── */
 function openDetail(id){
   state.detailId = id;
+  state.editing = false;
+  state.addMode = null;
   renderDetail();
   el('detail').classList.add('open');
   document.body.style.overflow = window.innerWidth < 1000 ? 'hidden' : '';
 }
-
 function closeDetail(){
   state.detailId = null;
+  state.editing = false;
+  state.addMode = null;
   el('detail').classList.remove('open');
   document.body.style.overflow = '';
   renderDetail();
-  renderStats(); renderTabs(); renderBoard(false);
 }
 
 function findTile(id){
-  for(const j of JOURNEYS){
+  for(const j of chapters()){
     const t = tilesOf(j).find(x=>x.id===id);
-    if(t) return {tile:t, journey:j};
+    if(t) return {tile:t, journey:j, ci: chapterIndex(j.id)};
   }
   return null;
+}
+function findChild(ownerId){
+  for(const j of chapters()){
+    for(const t of tilesOf(j)){
+      if(!t.children) continue;
+      const c = childrenOf(t).find(x=>x.id===ownerId);
+      if(c) return c;
+    }
+  }
+  return null;
+}
+function ownerOf(ownerId){ return findTile(ownerId)?.tile || findChild(ownerId) || null; }
+
+function taskRow(owner, k, small){
+  const on = taskDone(owner.id, k.id);
+  const ed = state.editing;
+  if(ed){
+    return `<li class="${on?'on':''} editing" data-editrow="1">
+      <span class="chk" data-act="${small?'toggle-child-task':'toggle-task'}" data-oid="${owner.id}" data-task="${k.id}" role="checkbox" aria-checked="${on}" aria-label="완료 표시">✓</span>
+      <input class="tx-input" data-act="rename-task" data-oid="${owner.id}" data-task="${k.id}" value="${escapeAttr(k.text)}" aria-label="할 일 이름">
+      <span class="tctl">
+        <button type="button" data-act="task-up" data-oid="${owner.id}" data-task="${k.id}" aria-label="위로">▲</button>
+        <button type="button" data-act="task-down" data-oid="${owner.id}" data-task="${k.id}" aria-label="아래로">▼</button>
+        <button type="button" class="danger" data-act="task-del" data-oid="${owner.id}" data-task="${k.id}" aria-label="삭제">✕</button>
+      </span>
+    </li>`;
+  }
+  return `<li class="${on?'on':''}" data-act="${small?'toggle-child-task':'toggle-task'}" data-oid="${owner.id}" data-task="${k.id}" role="checkbox" aria-checked="${on}" tabindex="0">
+    <span class="chk" aria-hidden="true">✓</span><span class="tx">${escapeHtml(k.text)}</span></li>`;
+}
+
+function taskListHtml(owner, small){
+  const ks = tasksOf(owner);
+  if(!ks.length){
+    return `<li style="background:transparent;padding:8px 0;color:var(--ink-3);font-size:12px;cursor:default">아직 체크박스가 없어요. 아래에서 추가해 보세요.</li>`;
+  }
+  return ks.map(k=>taskRow(owner, k, small)).join('');
 }
 
 function renderDetail(){
   const box = el('sheetInner');
   if(!state.detailId){
-    const j = journey(state.tab);
-    const tiles = tilesOf(j);
-    const wi = walkerIndex(tiles);
-    const cur = tiles[wi];
-    const rest = tiles.filter(t=>!isCleared(t)).slice(1, 5);
+    const pos = walkerPos();
+    if(!pos.cur){
+      box.innerHTML = `<div class="sum"><p class="sum-kicker">지금 서 있는 칸</p><p class="sum-tip">아직 지도에 칸이 없어요. 각 지도의 ＋ 버튼으로 마일스톤을 추가해 보세요.</p></div>`;
+      return;
+    }
+    const ch = chapterAt(pos.cur.ci);
+    const tiles = tilesOf(ch);
+    const cur = pos.cur.t;
+    const rest = tiles.slice(pos.cur.ti+1, pos.cur.ti+4);
     box.innerHTML = `
       <div class="sum">
         <p class="sum-kicker">지금 서 있는 칸</p>
         <div class="sum-now">
           <span class="e">${cur.emoji||'🎯'}</span>
-          <div><b>${escapeHtml(cur.title)}</b><i>${escapeHtml(j.label)} · ${escapeHtml(cur.due||'')}</i></div>
+          <div><b>${escapeHtml(cur.title)}</b><i>${escapeHtml(ch.label)} · ${escapeHtml(cur.due||'')}</i></div>
         </div>
-        <p class="sum-kicker">남은 칸</p>
+        <p class="sum-kicker">이 지도에서 남은 칸</p>
         <ul class="sum-list">
-          ${rest.length ? rest.map((t,k)=>`<li><span class="n">${wi+k+2}</span><span class="t">${escapeHtml(t.title)}</span><span class="d">${escapeHtml(t.due||'')}</span></li>`).join('')
-            : `<li><span class="t" style="color:var(--ink-3)">이 여정의 마지막 칸이에요</span></li>`}
+          ${rest.length ? rest.map((t,k)=>`<li><span class="n">${pos.cur.ti+k+2}</span><span class="t">${escapeHtml(t.title)}</span><span class="d">${escapeHtml(t.due||'')}</span></li>`).join('')
+            : `<li><span class="t" style="color:var(--ink-3)">이 지도의 마지막 칸이에요</span></li>`}
         </ul>
-        <p class="sum-tip">칸을 누르면 세부 할 일이 여기 열리고, 다 깨면 캐릭터가 한 칸 앞으로 걸어가요.</p>
+        <p class="sum-tip">칸을 누르면 세부 할 일이 여기 열리고, 다 체크하면 장기말이 다음 칸으로 걸어가요.<br>지도는 위에서 아래로 계속 쌓여 있어요.</p>
       </div>`;
     return;
   }
+  if(state.detailId === '__new__'){ renderNewTileForm(); return; }
+  if(state.detailId === '__newch__'){ renderNewChapterForm(); return; }
+
   const found = findTile(state.detailId);
   if(!found){ box.innerHTML = ''; return; }
-  const {tile:t, journey:j} = found;
+  const {tile:t, journey:j, ci} = found;
   const done = isCleared(t);
   const pr = progressOf(t);
   const pct = pr.total ? Math.round(pr.done/pr.total*100) : (done?100:0);
+  const chTiles = tilesOf(j);
+  const ti = chTiles.findIndex(x=>x.id===t.id);
   const isCustom = String(t.id).startsWith('u');
 
+  const editBtn = `<button class="edit-pill" data-act="edit-toggle" aria-pressed="${state.editing}">${state.editing?'완료':'편집'}</button>`;
+  const titleHtml = state.editing
+    ? `<input class="title-input" data-act="rename-tile" data-id="${t.id}" value="${escapeAttr(t.title)}" aria-label="마일스톤 이름">`
+    : `<h3>${escapeHtml(t.title)}</h3>`;
+
   if(t.children){
-    const kids = t.children.map(c=>{
+    const kids = childrenOf(t);
+    const kidsHtml = kids.map((c,k)=>{
       const cdone = childCleared(c);
-      const ctasks = c.tasks.map(k=>{
-        const on = taskDone(c.id, k.id);
-        return `<li class="small${on?' on':''}" data-act="toggle-child-task" data-cid="${c.id}" data-task="${k.id}" role="checkbox" aria-checked="${on}" tabindex="0">
-          <span class="chk" aria-hidden="true">✓</span><span class="tx">${escapeHtml(k.text)}</span></li>`;
-      }).join('');
-      return `<div class="chapter">
+      const ctasks = tasksOf(c).map(x=>taskRow(c, x, true)).join('');
+      return `<div class="chap-block">
         <div class="child-head${cdone?' on':''}">
-          <button class="chk" data-act="toggle-child" data-cid="${c.id}" aria-label="${escapeAttr(c.title)} 완료">✓</button>
+          <span class="chk" data-act="toggle-child" data-oid="${c.id}" role="checkbox" aria-checked="${cdone}" tabindex="0">✓</span>
           <b>${escapeHtml(c.title)}</b>
           <span class="child-due">${escapeHtml(c.due||'')}</span>
+          ${state.editing?`<span class="tctl">
+            <button type="button" data-act="child-up" data-oid="${t.id}" data-cid="${c.id}" aria-label="위로">▲</button>
+            <button type="button" data-act="child-down" data-oid="${t.id}" data-cid="${c.id}" aria-label="아래로">▼</button>
+            <button type="button" class="danger" data-act="child-del" data-oid="${t.id}" data-cid="${c.id}" aria-label="삭제">✕</button>
+          </span>`:''}
         </div>
-        <ul class="tasks small">${ctasks}</ul>
+        <ul class="tasks small">${ctasks || ''}</ul>
+        <form class="add-task" data-act="add-task" data-oid="${c.id}">
+          <input type="text" name="task" placeholder="세부 할 일 추가" aria-label="세부 할 일 추가" autocomplete="off">
+          <button type="submit" aria-label="추가">+</button>
+        </form>
       </div>`;
     }).join('');
 
     box.innerHTML = `
       <div class="d-top">
-        <div class="d-badge tint-${t.tint}">${t.emoji||'🎯'}</div>
+        <div class="d-badge tint-${t.tint||'mint'}">${t.emoji||'🎯'}</div>
         <div class="d-head">
           <p class="d-kicker">${escapeHtml(j.label)} · ${escapeHtml(t.due||'')}</p>
-          <h3>${escapeHtml(t.title)}</h3>
+          ${titleHtml}
         </div>
         <button class="d-close" data-act="close" aria-label="닫기">✕</button>
       </div>
@@ -1133,230 +1505,230 @@ function renderDetail(){
       <p class="d-count">세부 목표 ${pr.done}/${pr.total} 완료</p>
       <span class="field-label">메모</span>
       <textarea class="note" data-act="note" data-id="${t.id}" placeholder="이 챕터에 대한 메모">${escapeHtml(store.get(t.id).n||t.note||'')}</textarea>
-      ${kids}
+      <div class="sec-head"><span class="field-label">세부 목표</span>${editBtn}</div>
+      ${kidsHtml}
+      ${state.editing?`<form class="add-task" data-act="add-child" data-oid="${t.id}" style="margin-top:12px">
+          <input type="text" name="ctitle" placeholder="새 세부 목표 이름" aria-label="새 세부 목표 이름" autocomplete="off">
+          <button type="submit" aria-label="세부 목표 추가">+</button>
+        </form>`:''}
+      <div class="muse-check">
+        <span class="mc-i" aria-hidden="true">🔍</span>
+        <span><b>뮤즈</b> · 최종 팩트체크</span>
+        <span class="mc-s">세부 목표의 날짜·수치가 본문과 맞는지, 빠진 칸이나 두 번 적힌 목표가 없는지 맨 마지막에 확인합니다.</span>
+      </div>
       <div class="d-acts">
         ${done
           ? `<button class="btn-ghost" data-act="undo" data-id="${t.id}">되돌리기</button>`
           : `<button class="btn-primary gold" data-act="clear" data-id="${t.id}">챕터 클리어 · 한 칸 전진</button>`}
-      </div>`;
+      </div>
+      <div class="tile-row">
+        <button data-act="tile-up" data-id="${t.id}" ${ti<=0?'disabled':''}>▲ 위로</button>
+        <button data-act="tile-down" data-id="${t.id}" ${ti>=chTiles.length-1?'disabled':''}>▼ 아래로</button>
+        <button class="danger" data-act="tile-del" data-id="${t.id}">이 칸 삭제</button>
+      </div>
+      <button class="btn-ghost" data-act="close" style="margin-top:8px">닫기</button>`;
     return;
   }
 
-  const tasks = (t.tasks||[]).map(k=>{
-    const on = taskDone(t.id, k.id);
-    return `<li class="${on?'on':''}" data-act="toggle-task" data-id="${t.id}" data-task="${k.id}" role="checkbox" aria-checked="${on}">
-      <span class="chk" aria-hidden="true">✓</span><span class="tx">${escapeHtml(k.text)}</span></li>`;
-  }).join('');
-
   box.innerHTML = `
     <div class="d-top">
-      <div class="d-badge tint-${t.tint}">${t.emoji||'🎯'}</div>
+      <div class="d-badge tint-${t.tint||'mint'}">${t.emoji||'🎯'}</div>
       <div class="d-head">
         <p class="d-kicker">${escapeHtml(j.label)} · 마감 ${escapeHtml(t.due||'—')}</p>
-        <h3>${escapeHtml(t.title)}</h3>
+        ${titleHtml}
       </div>
       <button class="d-close" data-act="close" aria-label="닫기">✕</button>
     </div>
     <div class="d-bar"><i style="width:${pct}%"></i></div>
-    <p class="d-count">${done?'✅ 클리어한 목표':'세부 할 일 '+pr.done+'/'+pr.total}</p>
+    <p class="d-count">${done?'✅ 클리어한 목표':`세부 할 일 ${pr.done}/${pr.total}`}</p>
     <span class="field-label">메모</span>
     <textarea class="note" data-act="note" data-id="${t.id}" placeholder="마감일·연락처·다음 단계">${escapeHtml(store.get(t.id).n||t.note||'')}</textarea>
-    <span class="field-label">세부 할 일</span>
-    <ul class="tasks">${tasks}</ul>
-    <form class="add-task" data-act="add-task" data-id="${t.id}">
-      <input type="text" name="task" placeholder="세부 할 일 추가" aria-label="세부 할 일 추가" autocomplete="off">
+    <div class="sec-head"><span class="field-label">체크박스</span>${editBtn}</div>
+    <ul class="tasks">${taskListHtml(t, false)}</ul>
+    <form class="add-task" data-act="add-task" data-oid="${t.id}">
+      <input type="text" name="task" placeholder="${state.editing?'새 체크박스 이름':'체크박스 추가'}" aria-label="체크박스 추가" autocomplete="off">
       <button type="submit" aria-label="추가">+</button>
     </form>
+    <div class="muse-check">
+      <span class="mc-i" aria-hidden="true">🔍</span>
+      <span><b>뮤즈</b> · 최종 팩트체크</span>
+      <span class="mc-s">마감일과 메모의 날짜가 어긋나는지, 같은 목표가 두 번 들어 있지 않은지 맨 마지막에 확인합니다.</span>
+    </div>
     <div class="d-acts">
       ${done
         ? `<button class="btn-ghost" data-act="undo" data-id="${t.id}">되돌리기</button>`
         : `<button class="btn-primary gold" data-act="clear" data-id="${t.id}">목표 달성 · 한 칸 전진</button>`}
-      <button class="btn-ghost" data-act="close">닫기</button>
     </div>
-    ${isCustom ? `<button class="d-del" data-act="delete" data-id="${t.id}">이 목표 삭제</button>`:''}`;
+    <div class="tile-row">
+      <button data-act="tile-up" data-id="${t.id}" ${ti<=0?'disabled':''}>▲ 위로</button>
+      <button data-act="tile-down" data-id="${t.id}" ${ti>=chTiles.length-1?'disabled':''}>▼ 아래로</button>
+      <button class="danger" data-act="tile-del" data-id="${t.id}">이 칸 삭제</button>
+    </div>
+    <button class="btn-ghost" data-act="close" style="margin-top:8px">닫기</button>`;
 }
 
-/* ───────────────────────── actions ───────────────────────── */
-function afterChange(prevIdx){
-  renderStats(); renderTabs();
-  const j = journey(state.tab);
-  const tiles = tilesOf(j);
-  const nextIdx = walkerIndex(tiles);
-  const moved = prevIdx !== nextIdx;
-  renderBoard(moved);
-  if(state.detailId) renderDetail();
-  return moved;
-}
-
-function onClick(e){
-  const close = e.target.closest('[data-act="close"]');
-  if(close){ closeDetail(); return; }
-
-  const clearBtn = e.target.closest('[data-act="clear"]');
-  if(clearBtn){
-    const id = clearBtn.dataset.id;
-    const prev = walkerIndex(tilesOf(journey(state.tab)));
-    const found = findTile(id);
-    const s = store.get(id);
-    s.c = 1;
-    store.set(id, s);
-    if(found && found.tile.children){
-      found.tile.children.forEach(c=>{
-        const cs = store.get(c.id) || {};
-        cs.c = 1; cs.t = cs.t || {};
-        c.tasks.forEach(k=>{ cs.t[k.id] = 1; });
-        store.set(c.id, cs);
-      });
-    } else if(found && found.tile.tasks){
-      s.t = s.t || {};
-      found.tile.tasks.forEach(k=>{ s.t[k.id] = 1; });
-      store.set(id, s);
-    }
-    const moved = afterChange(prev);
-    celebrate(moved);
-    return;
-  }
-
-  const undoBtn = e.target.closest('[data-act="undo"]');
-  if(undoBtn){
-    const id = undoBtn.dataset.id;
-    const found = findTile(id);
-    const s = store.get(id);
-    s.c = 0;
-    store.set(id, s);
-    if(found && found.tile.children){
-      found.tile.children.forEach(c=>{
-        const cs = store.get(c.id) || {};
-        cs.c = 0; cs.t = {};
-        store.set(c.id, cs);
-      });
-    }
-    const prev = walkerIndex(tilesOf(journey(state.tab)));
-    afterChange(prev);
-    toast('되돌렸어요');
-    return;
-  }
-
-  const delBtn = e.target.closest('[data-act="delete"]');
-  if(delBtn){
-    const id = delBtn.dataset.id;
-    store.setCustom(store.custom().filter(c=>c.id!==id));
-    localStorage.removeItem(PFX+'m.'+id);
-    closeDetail();
-    toast('목표를 삭제했어요');
-    return;
-  }
-
-  const taskLi = e.target.closest('[data-act="toggle-task"]');
-  if(taskLi){
-    const id = taskLi.dataset.id, tid = taskLi.dataset.task;
-    const prev = walkerIndex(tilesOf(journey(state.tab)));
-    const on = !taskDone(id, tid);
-    setTask(id, tid, on);
-    const found = findTile(id);
-    const tileNowDone = found ? isCleared(found.tile) : false;
-    // 모든 할 일이 끝나면 자동 클리어
-    if(tileNowDone){
-      const s = store.get(id); if(!s.c){ s.c = 1; store.set(id, s); }
-    }
-    const moved = afterChange(prev);
-    if(moved && tileNowDone) celebrate(true);
-    return;
-  }
-
-  const childTask = e.target.closest('[data-act="toggle-child-task"]');
-  if(childTask){
-    const cid = childTask.dataset.cid, tid = childTask.dataset.task;
-    const prev = walkerIndex(tilesOf(journey(state.tab)));
-    const on = !taskDone(cid, tid);
-    setTask(cid, tid, on);
-    const moved = afterChange(prev);
-    if(moved) celebrate(true);
-    return;
-  }
-
-  const childBtn = e.target.closest('[data-act="toggle-child"]');
-  if(childBtn){
-    const cid = childBtn.dataset.cid;
-    const parent = state.detailId;
-    const prev = walkerIndex(tilesOf(journey(state.tab)));
-    const s = store.get(cid);
-    s.c = s.c ? 0 : 1;
-    // 수동 클리어면 세부 할 일도 모두 체크
-    if(s.c){
-      const found = findTile(parent);
-      const c = found && found.tile.children ? found.tile.children.find(x=>x.id===cid) : null;
-      if(c){ s.t = s.t||{}; c.tasks.forEach(k=>s.t[k.id]=1); }
-    }
-    store.set(cid, s);
-    const moved = afterChange(prev);
-    if(moved) celebrate(true);
-    return;
-  }
-
-  const tile = e.target.closest('.tile');
-  if(tile){ openDetail(tile.dataset.id); return; }
-}
-
-function onSubmit(e){
-  const form = e.target.closest('[data-act="add-task"]');
-  if(!form) return;
-  e.preventDefault();
-  const id = form.dataset.id;
-  const input = form.querySelector('input[name="task"]');
-  const text = (input.value||'').trim();
-  if(!text) return;
-  const found = findTile(id);
-  if(!found) return;
-  const tid = 'x' + Date.now().toString(36);
-  if(found.tile.children){
-    toast('챕터에는 세부 목표 단위로 추가해 주세요');
-    return;
-  }
-  found.tile.tasks.push({id:tid, text});
-  if(String(id).startsWith('u')){
-    const list = store.custom();
-    const c = list.find(x=>x.id===id);
-    if(c){ c.tasks.push({id:tid, text}); store.setCustom(list); }
-  } else {
-    const s = store.get(id);
-    s.extra = s.extra || [];
-    s.extra.push({id:tid, text});
-    store.set(id, s);
-  }
-  input.value = '';
-  afterChange(walkerIndex(tilesOf(journey(state.tab))));
+/* ── add tile ── */
+function openAdd(ci){
+  state.detailId = '__new__';
+  state.editing = false;
+  state.addMode = { ci, emoji:EMOJIS[0] };
   renderDetail();
+  el('detail').classList.add('open');
+  document.body.style.overflow = window.innerWidth < 1000 ? 'hidden' : '';
+}
+function renderNewTileForm(){
+  const ci = state.addMode ? state.addMode.ci : 0;
+  const j = chapterAt(ci) || chapters()[0];
+  const box = el('sheetInner');
+  const picked = state.addMode ? state.addMode.emoji : EMOJIS[0];
+  box.innerHTML = `
+    <div class="d-top">
+      <div class="d-badge" style="background:var(--gold-soft)">🎯</div>
+      <div class="d-head">
+        <p class="d-kicker">${escapeHtml(j.label||'지도')}에 추가</p>
+        <h3>새 마일스톤</h3>
+      </div>
+      <button class="d-close" data-act="close" aria-label="닫기">✕</button>
+    </div>
+    <form class="new-form" id="newForm">
+      <label><span class="lb">마일스톤 이름</span>
+        <input name="title" required maxlength="40" placeholder="예: 아마존 US 리스팅 오픈" autocomplete="off"></label>
+      <label><span class="lb">마감 · 기간</span>
+        <input name="due" maxlength="16" placeholder="예: 12/20, 2027 1-4월" autocomplete="off"></label>
+      <label><span class="lb">아이콘</span>
+        <div class="emoji-row" id="emojiRow">${EMOJIS.map(e=>`<button type="button" data-emoji="${e}" aria-pressed="${e===picked}">${e}</button>`).join('')}</div></label>
+      <label><span class="lb">메모</span>
+        <textarea name="note" maxlength="200" placeholder="왜 이 목표가 필요한지, 다음 단계"></textarea></label>
+      <div class="d-acts">
+        <button class="btn-primary" type="submit">지도에 칸 만들기</button>
+        <button class="btn-ghost" type="button" data-act="close">취소</button>
+      </div>
+    </form>`;
+  const form = el('newForm');
+  form.addEventListener('submit', ev=>{
+    ev.preventDefault();
+    const title = form.title.value.trim();
+    if(!title) return;
+    const emojiBtn = el('emojiRow').querySelector('[aria-pressed="true"]');
+    const tints = ['butter','peach','mint','sky','rose','lilac'];
+    const item = {
+      id: 'u' + Date.now().toString(36),
+      journey: j.id,
+      emoji: emojiBtn ? emojiBtn.dataset.emoji : '🎯',
+      tint: tints[store.custom().length % tints.length],
+      title,
+      due: form.due.value.trim(),
+      note: form.note.value.trim(),
+      tasks: []
+    };
+    const list = store.custom(); list.push(item); store.setCustom(list);
+    state.detailId = item.id;
+    renderAll(false);
+    renderDetail();
+    toast('칸을 만들었어요. 체크박스를 더해 보세요');
+  });
+  el('emojiRow').addEventListener('click', ev=>{
+    const b = ev.target.closest('button[data-emoji]'); if(!b) return;
+    [...el('emojiRow').children].forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
+  });
+  setTimeout(()=>{ if(window.innerWidth>=1000) form.title.focus(); }, 240);
 }
 
-function onInput(e){
-  const ta = e.target.closest('textarea[data-act="note"]');
-  if(!ta) return;
-  const id = ta.dataset.id;
-  clearTimeout(ta._t);
-  ta._t = setTimeout(()=>{
-    const s = store.get(id); s.n = ta.value; store.set(id, s);
-  }, 350);
+/* ── add chapter ── */
+function openAddChapter(){
+  state.detailId = '__newch__';
+  state.editing = false;
+  state.addMode = { emoji:'🗺️' };
+  renderDetail();
+  el('detail').classList.add('open');
+  document.body.style.overflow = window.innerWidth < 1000 ? 'hidden' : '';
+}
+function renderNewChapterForm(){
+  const box = el('sheetInner');
+  const picked = state.addMode ? state.addMode.emoji : '🗺️';
+  box.innerHTML = `
+    <div class="d-top">
+      <div class="d-badge" style="background:var(--gold-soft)">🗺️</div>
+      <div class="d-head">
+        <p class="d-kicker">새 지도</p>
+        <h3>새 챕터 지도</h3>
+      </div>
+      <button class="d-close" data-act="close" aria-label="닫기">✕</button>
+    </div>
+    <form class="new-form" id="newChForm">
+      <div class="two-col">
+        <label><span class="lb">이름 (탭에 표시)</span>
+          <input name="label" required maxlength="10" placeholder="예: 내년 준비" autocomplete="off"></label>
+        <label><span class="lb">진행 기간</span>
+          <input name="caption" maxlength="30" placeholder="예: 2027년 1분기" autocomplete="off"></label>
+      </div>
+      <label><span class="lb">지도 제목</span>
+        <input name="title" required maxlength="30" placeholder="예: 2027 1분기 스퍼트" autocomplete="off"></label>
+      <label><span class="lb">아이콘</span>
+        <div class="emoji-row" id="chEmojiRow">${['🗺️','🚀','🌱','🏗️','💡','🤝'].map(e=>`<button type="button" data-emoji="${e}" aria-pressed="${e===picked}">${e}</button>`).join('')}</div></label>
+      <div class="d-acts">
+        <button class="btn-primary" type="submit">지도 추가</button>
+        <button class="btn-ghost" type="button" data-act="close">취소</button>
+      </div>
+    </form>`;
+  const form = el('newChForm');
+  form.addEventListener('submit', ev=>{
+    ev.preventDefault();
+    const label = form.label.value.trim();
+    const title = form.title.value.trim();
+    if(!label || !title) return;
+    const emojiBtn = el('chEmojiRow').querySelector('[aria-pressed="true"]');
+    const ch = {
+      id: 'ch' + Date.now().toString(36),
+      label, title,
+      emoji: emojiBtn ? emojiBtn.dataset.emoji : '🗺️',
+      kicker: '내 지도',
+      caption: form.caption.value.trim() || '',
+      tiles: []
+    };
+    const list = store.arr('chapters'); list.push(ch); store.setArr('chapters', list);
+    const ci = chapters().length - 1;
+    openSet.add(ci); saveOpen();
+    closeDetail();
+    renderAll(false);
+    setTimeout(()=>jumpToChapter(ci), 80);
+    toast('새 지도를 아래에 만들었어요');
+  });
+  el('chEmojiRow').addEventListener('click', ev=>{
+    const b = ev.target.closest('button[data-emoji]'); if(!b) return;
+    [...el('chEmojiRow').children].forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
+  });
+  setTimeout(()=>{ if(window.innerWidth>=1000) form.label.focus(); }, 240);
 }
 
-/* ───────────────────────── feedback ───────────────────────── */
-let toastT;
-function toast(msg){
-  let t = document.querySelector('.toast');
-  if(!t){ t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
-  t.textContent = msg;
-  requestAnimationFrame(()=>t.classList.add('show'));
-  clearTimeout(toastT);
-  toastT = setTimeout(()=>t.classList.remove('show'), 2300);
+/* ───────────────────────── main render ───────────────────────── */
+function renderAll(animate){
+  renderStats();
+  renderNowline();
+  renderChapNav();
+  renderSections();
+  layoutAll(animate);
+}
+
+function mutate(fn, beforeIdx){
+  const before = (beforeIdx === undefined) ? walkerPos().index : beforeIdx;
+  if(fn) fn();
+  const afterPos = walkerPos();
+  const moved = before !== afterPos.index;
+  renderStats();
+  renderNowline();
+  renderChapNav();
+  renderSections();
+  layoutAll(moved);
+  if(state.detailId && state.detailId !== '__new__' && state.detailId !== '__newch__') renderDetail();
+  return { moved, pos: afterPos };
 }
 
 function celebrate(moved){
-  const j = journey(state.tab);
-  const tiles = tilesOf(j);
-  const idx = walkerIndex(tiles);
+  const pos = walkerPos();
   const sheetOpen = el('detail').classList.contains('open') && window.innerWidth < 1000;
   const r = sheetOpen
-    ? {left: window.innerWidth/2 - 40, top: 120, width: 80, height: 10}
+    ? { left: window.innerWidth/2 - 40, top: 120, width: 80, height: 10 }
     : el('walker').getBoundingClientRect();
   const marks = ['✨','🎉','⭐️','💫'];
   for(let i=0;i<7;i++){
@@ -1370,73 +1742,323 @@ function celebrate(moved){
     document.body.appendChild(s);
     setTimeout(()=>s.remove(), 950);
   }
-  if(tiles.every(isCleared)){ toast('🏁 이번 여정 완주! 모든 칸을 클리어했어요'); return; }
-  if(moved) toast('🎉 한 칸 전진! 「' + tiles[idx].title + '」');
-  else toast('✅ 클리어! 앞 칸부터 깨면 캐릭터가 한 칸씩 걸어가요');
+  if(!pos.cur) return;
+  const chTiles = tilesOf(chapterAt(pos.cur.ci));
+  if(chTiles.length && chTiles.every(isCleared)){ toast('🏁 「' + chapterAt(pos.cur.ci).title + '」 완주! 아래 지도가 열려요'); return; }
+  if(moved) toast('🎉 장기말 이동! 「' + pos.cur.t.title + '」');
+  else toast('✅ 클리어! 남은 칸을 하나씩 깨 보세요');
 }
 
-/* ───────────────────────── add milestone ───────────────────────── */
-function openAdd(){
-  const j = journey(state.tab);
-  state.detailId = '__new__';
-  const box = el('sheetInner');
-  box.innerHTML = `
-    <div class="d-top">
-      <div class="d-badge" style="background:var(--gold-soft)">🎯</div>
-      <div class="d-head">
-        <p class="d-kicker">${escapeHtml(j.label)}에 추가</p>
-        <h3>새 목표</h3>
-      </div>
-      <button class="d-close" data-act="close" aria-label="닫기">✕</button>
-    </div>
-    <form class="new-form" id="newForm">
-      <label><span class="lb">목표 이름</span>
-        <input name="title" required maxlength="40" placeholder="예: 아마존 US 리스팅 오픈" autocomplete="off"></label>
-      <label><span class="lb">마감 · 기간</span>
-        <input name="due" maxlength="16" placeholder="예: 12/20, 2027 1-4월" autocomplete="off"></label>
-      <label><span class="lb">아이콘</span>
-        <div class="emoji-row" id="emojiRow">${EMOJIS.map((e,i)=>`<button type="button" data-emoji="${e}" aria-pressed="${i===0}">${e}</button>`).join('')}</div></label>
-      <label><span class="lb">메모</span>
-        <textarea name="note" maxlength="200" placeholder="왜 이 목표가 필요한지, 다음 단계"></textarea></label>
-      <div class="d-acts">
-        <button class="btn-primary" type="submit">맵에 칸 만들기</button>
-        <button class="btn-ghost" type="button" data-act="close">취소</button>
-      </div>
-    </form>`;
-  el('detail').classList.add('open');
-  document.body.style.overflow = window.innerWidth < 1000 ? 'hidden' : '';
-  el('newForm').addEventListener('submit', addMilestone);
-  el('emojiRow').addEventListener('click', ev=>{
-    const b = ev.target.closest('button[data-emoji]'); if(!b) return;
-    [...el('emojiRow').children].forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
-  });
-  setTimeout(()=>{ const i = box.querySelector('input[name="title"]'); if(i && window.innerWidth>=1000) i.focus(); }, 260);
+/* ───────────────────────── actions ───────────────────────── */
+function afterMove(result, opts){
+  opts = opts || {};
+  if(opts.follow === false) return;
+  const sheetOpen = el('detail').classList.contains('open') && window.innerWidth < 1000;
+  const delay = sheetOpen ? 620 : 80;
+  setTimeout(()=>{
+    if(sheetOpen && opts.closeSheet !== false && el('detail').classList.contains('open')) closeDetail();
+    setTimeout(()=>followWalker(), 90);
+  }, delay);
 }
 
-function addMilestone(ev){
-  ev.preventDefault();
-  const f = ev.target;
-  const title = f.title.value.trim();
-  if(!title) return;
-  const emojiBtn = el('emojiRow').querySelector('[aria-pressed="true"]') || el('emojiRow').firstElementChild;
-  const j = journey(state.tab);
-  const tints = ['butter','peach','mint','sky','rose','lilac'];
-  const item = {
-    id: 'u' + Date.now().toString(36),
-    journey: j.id,
-    emoji: emojiBtn ? emojiBtn.dataset.emoji : '🎯',
-    tint: tints[store.custom().length % tints.length],
-    title,
-    due: f.due.value.trim(),
-    note: f.note.value.trim(),
-    tasks: []
-  };
-  const list = store.custom(); list.push(item); store.setCustom(list);
-  state.detailId = item.id;
-  afterChange(walkerIndex(tilesOf(journey(state.tab))));
-  renderDetail();
-  toast('칸을 만들었어요. 세부 할 일을 더해 보세요');
+function onClick(e){
+  /* ── edit controls ── */
+  const t = e.target.closest('[data-act]');
+  if(!t) return;
+  const act = t.dataset.act;
+
+  if(act === 'close'){ closeDetail(); return; }
+  if(act === 'edit-toggle'){ state.editing = !state.editing; renderDetail(); return; }
+
+  if(act === 'toggle-task' || act === 'toggle-child-task'){
+    const oid = t.dataset.oid, tid = t.dataset.task;
+    const before = walkerPos().index;
+    const on = !taskDone(oid, tid);
+    setTask(oid, tid, on);
+    const owner = ownerOf(oid);
+    if(owner){
+      const s = store.get(oid);
+      const all = tasksOf(owner).length > 0 && tasksOf(owner).every(k=>taskDone(oid, k.id));
+      if(all) s.c = 1;
+      else if(s.c === 1) s.c = 0;
+      store.set(oid, s);
+      /* 부모(챕터형) 진행 상태 동기화 */
+      const parent = findTileByChild(oid);
+      if(parent){
+        const ps = store.get(parent.id);
+        const kids = childrenOf(parent);
+        if(kids.length && kids.every(childCleared)) ps.c = 1;
+        else if(ps.c === 1) ps.c = 0;
+        store.set(parent.id, ps);
+      }
+    }
+    const res = mutate(()=>{}, before);
+    if(res.moved && on){ celebrate(true); }
+    afterMove(res, { follow: res.moved && on === true, closeSheet: on === true });
+    return;
+  }
+
+  if(act === 'clear'){
+    const id = t.dataset.id;
+    const found = findTile(id);
+    if(!found) return;
+    const beforeIdx = walkerPos().index;
+    const s = store.get(id);
+    s.c = 1;
+    if(found.tile.children){
+      childrenOf(found.tile).forEach(c=>{
+        const cs = store.get(c.id) || {};
+        cs.c = 1; cs.t = cs.t || {};
+        tasksOf(c).forEach(k=>{ cs.t[k.id] = 1; });
+        store.set(c.id, cs);
+      });
+    } else {
+      s.t = s.t || {};
+      tasksOf(found.tile).forEach(k=>{ s.t[k.id] = 1; });
+    }
+    store.set(id, s);
+    const res = mutate(()=>{}, beforeIdx);
+    celebrate(res.moved);
+    afterMove(res);
+    return;
+  }
+
+  if(act === 'undo'){
+    const id = t.dataset.id;
+    const found = findTile(id);
+    const beforeIdx = walkerPos().index;
+    const s = store.get(id);
+    s.c = 0;
+    store.set(id, s);
+    if(found && found.tile.children){
+      childrenOf(found.tile).forEach(c=>{
+        const cs = store.get(c.id) || {};
+        cs.c = 0; cs.t = {};
+        store.set(c.id, cs);
+      });
+    }
+    const res = mutate(()=>{}, beforeIdx);
+    toast('되돌렸어요 — 장기말도 한 칸 뒤로');
+    afterMove(res, { closeSheet:false });
+    return;
+  }
+
+  if(act === 'toggle-child'){
+    const cid = t.dataset.oid;
+    const beforeIdx = walkerPos().index;
+    const s = store.get(cid);
+    s.c = s.c === 1 ? 0 : 1;
+    if(s.c === 1){
+      const c = findChild(cid);
+      if(c){ s.t = s.t||{}; tasksOf(c).forEach(k=>{ s.t[k.id] = 1; }); }
+    }
+    store.set(cid, s);
+    const parent = findTileByChild(cid);
+    if(parent){
+      const ps = store.get(parent.id);
+      const kids = childrenOf(parent);
+      if(kids.length && kids.every(childCleared)) ps.c = 1; else if(ps.c===1) ps.c = 0;
+      store.set(parent.id, ps);
+    }
+    const res = mutate(()=>{}, beforeIdx);
+    if(res.moved && s.c === 1) celebrate(true);
+    afterMove(res, { follow: res.moved && s.c === 1, closeSheet: s.c === 1 });
+    return;
+  }
+
+  /* ── task order / delete / rename ── */
+  if(act === 'task-up' || act === 'task-down'){
+    moveItem(t.dataset.oid, t.dataset.task, act === 'task-up' ? -1 : 1, 'task');
+    return;
+  }
+  if(act === 'task-del'){
+    delTask(t.dataset.oid, t.dataset.task);
+    return;
+  }
+
+  /* ── child order / delete ── */
+  if(act === 'child-up' || act === 'child-down'){
+    moveItem(t.dataset.oid, t.dataset.cid, act === 'child-up' ? -1 : 1, 'child');
+    return;
+  }
+  if(act === 'child-del'){
+    const parent = findTile(t.dataset.oid);
+    if(!parent) return;
+    const beforeIdx = walkerPos().index;
+    const del = store.arr('delt'); if(!del.includes(t.dataset.cid)) del.push(t.dataset.cid); store.setArr('delt', del);
+    const ps = store.get(parent.tile.id);
+    if(ps.c === 1){ ps.c = 0; store.set(parent.tile.id, ps); }
+    const res = mutate(()=>{}, beforeIdx);
+    toast('세부 목표를 지웠어요');
+    afterMove(res, { follow:false });
+    return;
+  }
+
+  /* ── tile order / delete ── */
+  if(act === 'tile-up' || act === 'tile-down'){
+    const id = t.dataset.id;
+    const found = findTile(id);
+    if(!found) return;
+    const beforeIdx = walkerPos().index;
+    const list = tilesOf(found.journey).map(x=>x.id);
+    const i = list.indexOf(id);
+    const j = i + (act === 'tile-up' ? -1 : 1);
+    if(i < 0 || j < 0 || j >= list.length) return;
+    [list[i], list[j]] = [list[j], list[i]];
+    store.setOrder(found.journey.id, list);
+    const res = mutate(()=>{}, beforeIdx);
+    toast('순서를 바꿨어요');
+    afterMove(res, { follow:false });
+    return;
+  }
+  if(act === 'tile-del'){
+    const id = t.dataset.id;
+    const found = findTile(id);
+    if(!found) return;
+    const beforeIdx = walkerPos().index;
+    if(String(id).startsWith('u')){
+      store.setCustom(store.custom().filter(c=>c.id !== id));
+    } else {
+      const del = store.arr('delt'); if(!del.includes(id)) del.push(id); store.setArr('delt', del);
+    }
+    closeDetail();
+    renderAll(walkerPos().index !== beforeIdx);
+    toast('칸을 지웠어요');
+    return;
+  }
 }
+
+function findTileByChild(cid){
+  for(const j of chapters()){
+    for(const t of tilesOf(j)){
+      if(!t.children) continue;
+      if(childrenOf(t).some(c=>c.id === cid)) return t;
+    }
+  }
+  return null;
+}
+
+function moveItem(ownerId, itemId, dir, kind){
+  const owner = kind === 'child' ? findTile(ownerId)?.tile : ownerOf(ownerId);
+  if(!owner) return;
+  const beforeIdx = walkerPos().index;
+  const list = (kind === 'child' ? childrenOf(owner) : tasksOf(owner)).map(x=>x.id);
+  const i = list.indexOf(itemId);
+  const j = i + dir;
+  if(i < 0 || j < 0 || j >= list.length) return;
+  [list[i], list[j]] = [list[j], list[i]];
+  store.setTorder(owner.id, list);
+  const res = mutate(()=>{}, beforeIdx);
+  afterMove(res, { follow:false });
+}
+
+function delTask(ownerId, taskId){
+  const owner = ownerOf(ownerId);
+  if(!owner) return;
+  const beforeIdx = walkerPos().index;
+  const key = ownerId + '/' + taskId;
+  const del = store.arr('deltask');
+  if(!del.includes(key)){ del.push(key); store.setArr('deltask', del); }
+  /* 직접 추가한 체크박스면 extra에서도 제거 */
+  const s = store.get(ownerId);
+  if(Array.isArray(s.extra)){ s.extra = s.extra.filter(x=>x.id !== taskId); store.set(ownerId, s); }
+  /* 남은 체크박스가 모두 완료면 클리어 유지 */
+  const remain = tasksOf(owner);
+  if(remain.length && remain.every(k=>taskDone(ownerId, k.id))){ const s2 = store.get(ownerId); s2.c = 1; store.set(ownerId, s2); }
+  else { const s3 = store.get(ownerId); if(s3.c === 1){ s3.c = 0; store.set(ownerId, s3); } }
+  const res = mutate(()=>{}, beforeIdx);
+  toast('체크박스를 지웠어요');
+  afterMove(res, { follow:false });
+}
+
+function onSubmit(e){
+  const form = e.target.closest('[data-act]');
+  if(!form) return;
+  const act = form.dataset.act;
+
+  if(act === 'add-task'){
+    e.preventDefault();
+    const oid = form.dataset.oid;
+    const input = form.querySelector('input[name="task"]');
+    const text = (input.value||'').trim();
+    if(!text) return;
+    const owner = ownerOf(oid);
+    if(!owner) return;
+    const beforeIdx = walkerPos().index;
+    const tid = 'x' + Date.now().toString(36);
+    const s = store.get(oid);
+    s.extra = s.extra || [];
+    s.extra.push({id:tid, text});
+    if(s.c === 1) delete s.c;   /* 새 체크박스가 생기면 다시 진행 중 */
+    store.set(oid, s);
+    const torder = tasksOf(owner).map(k=>k.id);
+    if(!torder.includes(tid)) torder.push(tid);
+    store.setTorder(oid, torder);
+    const res = mutate(()=>{}, beforeIdx);
+    const fresh = el('sheetInner').querySelector(`form[data-act="add-task"][data-oid="${oid}"] input[name="task"]`);
+    if(fresh && window.innerWidth >= 1000) fresh.focus();
+    afterMove(res, { follow:false });
+    return;
+  }
+
+  if(act === 'add-child'){
+    e.preventDefault();
+    const oid = form.dataset.oid;
+    const input = form.querySelector('input[name="ctitle"]');
+    const text = (input.value||'').trim();
+    if(!text) return;
+    const parent = findTile(oid);
+    if(!parent || !parent.tile.children) return;
+    const beforeIdx = walkerPos().index;
+    const cid = 'k' + Date.now().toString(36);
+    const kids = store.arr('kids.'+oid);
+    kids.push({ id:cid, title:text, due:'', tasks:[] });
+    store.setArr('kids.'+oid, kids);
+    const ord = childrenOf(parent.tile).map(c=>c.id);
+    if(!ord.includes(cid)) ord.push(cid);
+    store.setTorder(oid, ord);
+    const ps = store.get(oid); if(ps.c === 1){ ps.c = 0; store.set(oid, ps); }
+    const res = mutate(()=>{}, beforeIdx);
+    toast('세부 목표를 추가했어요');
+    afterMove(res, { follow:false });
+    return;
+  }
+}
+
+function onInput(e){
+  const ta = e.target.closest('textarea[data-act="note"]');
+  if(!ta) return;
+  const id = ta.dataset.id;
+  clearTimeout(ta._t);
+  ta._t = setTimeout(()=>{
+    const s = store.get(id); s.n = ta.value; store.set(id, s);
+  }, 350);
+}
+
+function onChange(e){
+  const ti = e.target.closest('input[data-act="rename-tile"]');
+  if(ti){
+    const id = ti.dataset.id;
+    const v = (ti.value||'').trim();
+    if(!v) return;
+    const s = store.get(id); s.title = v; store.set(id, s);
+    renderStats(); renderNowline(); renderChapNav(); renderSections(); layoutAll(false);
+    return;
+  }
+  const inp = e.target.closest('input[data-act="rename-task"]');
+  if(!inp) return;
+  const oid = inp.dataset.oid, tid = inp.dataset.task;
+  const text = (inp.value||'').trim();
+  if(!text) return;
+  const owner = ownerOf(oid);
+  if(!owner) return;
+  /* 기본 체크박스는 extra 오버라이드로 이름을 바꾼다 */
+  const s = store.get(oid);
+  s.ren = s.ren || {};
+  s.ren[tid] = text;
+  store.set(oid, s);
+}
+
 
 /* ───────────────────────── reset ───────────────────────── */
 let resetArm = 0;
@@ -1444,91 +2066,100 @@ function armReset(){
   const now = Date.now();
   if(now - resetArm < 4000){ doReset(); resetArm = 0; return; }
   resetArm = now;
-  [el('resetBtn'), el('resetBtn2')].forEach(b=>{
-    b.dataset.armed = '1'; b.textContent = '한 번 더 누르면 초기화';
-  });
+  const b = el('resetBtn');
+  b.dataset.armed = '1'; b.textContent = '한 번 더 누르면 초기화';
   setTimeout(()=>{
     if(Date.now() - resetArm >= 3900){
       resetArm = 0;
-      [el('resetBtn'), el('resetBtn2')].forEach(b=>{
-        b.dataset.armed = '0';
-      });
-      el('resetBtn').textContent = '초기화';
-      el('resetBtn2').textContent = '전체 초기화';
+      b.dataset.armed = '0'; b.textContent = '초기화';
     }
   }, 4100);
-  toast('진행 기록을 모두 지워요. 한 번 더 누르면 초기화');
+  toast('진행 기록·편집을 모두 지워요. 한 번 더 누르면 초기화');
 }
 function doReset(){
   store.clearAll();
-  [el('resetBtn'), el('resetBtn2')].forEach(b=>b.dataset.armed='0');
-  el('resetBtn').textContent = '초기화';
-  el('resetBtn2').textContent = '전체 초기화';
+  const b = el('resetBtn');
+  b.dataset.armed = '0'; b.textContent = '초기화';
   closeDetail();
-  renderTabs(); renderStats(); renderBoard(false);
+  openSet = new Set();
+  saveOpen();
+  renderAll(false);
   toast('처음 상태로 되돌렸어요');
 }
 
-/* ───────────────────────── utils ───────────────────────── */
-function escapeHtml(s){
-  return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-const escapeAttr = escapeHtml;
-
-/* ───────────────────────── init ───────────────────────── */
-function setTab(id){
-  state.tab = id;
-  try{ sessionStorage.setItem(PFX+'tab', id); }catch(e){}
-  closeDetailSilent();
-  renderTabs(); renderStats(); renderBoard(false);
-}
-function closeDetailSilent(){
-  state.detailId = null;
-  el('detail').classList.remove('open');
-  document.body.style.overflow = '';
-  renderDetail();
-}
-
-el('tabs').addEventListener('click', e=>{
-  const b = e.target.closest('[data-tab]');
-  if(b) setTab(b.dataset.tab);
+/* ───────────────────────── events ───────────────────────── */
+el('sections').addEventListener('click', e=>{
+  const addB = e.target.closest('[data-addtile]');
+  if(addB){ openAdd(+addB.dataset.addtile); return; }
+  const delCh = e.target.closest('[data-delch]');
+  if(delCh){
+    const ci = +delCh.dataset.delch;
+    const ch = chapterAt(ci);
+    if(!ch) return;
+    if(!delCh.dataset.armed){
+      delCh.dataset.armed = '1'; delCh.textContent = '한 번 더 누르면 삭제';
+      setTimeout(()=>{ if(delCh.isConnected && delCh.dataset.armed){ delCh.dataset.armed = ''; delCh.textContent = '이 지도 삭제'; } }, 3600);
+      return;
+    }
+    store.setArr('chapters', store.arr('chapters').filter(x=>x.id !== ch.id));
+    store.setCustom(store.custom().filter(c=>c.journey !== ch.id));
+    openSet.delete(ci); saveOpen();
+    renderAll(false);
+    toast('지도를 지웠어요');
+    return;
+  }
+  const toggle = e.target.closest('.ch-togglebtn') || e.target.closest('.ch-seal');
+  if(toggle){
+    const ci = +toggle.dataset.ci;
+    const sec = document.querySelector('.chapter[data-ci="'+ci+'"]');
+    if(!sec) return;
+    const nowOpen = !sec.classList.contains('open');
+    sec.classList.toggle('open', nowOpen);
+    if(nowOpen) openSet.add(ci); else openSet.delete(ci);
+    saveOpen();
+    setTimeout(()=>{ layoutAll(false); }, 500);
+    return;
+  }
+  const tile = e.target.closest('.tile');
+  if(tile){ openDetail(tile.dataset.id); return; }
 });
-el('board').addEventListener('click', onClick);
+
+el('chapnav').addEventListener('click', e=>{
+  const c = e.target.closest('[data-chip]');
+  if(c) jumpToChapter(+c.dataset.chip);
+});
+
 el('sheet').addEventListener('click', onClick);
 el('sheet').addEventListener('submit', onSubmit);
 el('sheet').addEventListener('input', onInput);
+el('sheet').addEventListener('change', onChange);
 el('sheet').addEventListener('keydown', e=>{
-  const li = e.target.closest('[data-act="toggle-task"],[data-act="toggle-child-task"]');
-  if(li && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); li.click(); }
+  const li = e.target.closest('[role="checkbox"]');
+  if(li && !e.target.closest('input') && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); li.click(); }
 });
 el('scrim').addEventListener('click', closeDetail);
 document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && el('detail').classList.contains('open')) closeDetail(); });
-el('addBtn').addEventListener('click', openAdd);
 el('resetBtn').addEventListener('click', armReset);
-el('resetBtn2').addEventListener('click', armReset);
+el('addMapBtn').addEventListener('click', openAddChapter);
+el('nowline').addEventListener('click', ()=>followWalker(true));
+el('locBtn').addEventListener('click', ()=>followWalker(true));
 
 let rT;
 window.addEventListener('resize', ()=>{
-  clearTimeout(rT); rT = setTimeout(()=>renderBoard(false), 140);
+  clearTimeout(rT);
+  rT = setTimeout(()=>{ renderSections(); layoutAll(false); }, 150);
 });
 
-function hydrate(){
-  JOURNEYS.forEach(j=>{
-    j.tiles.forEach(t=>{
-      if(!t.tasks) return;
-      const s = store.get(t.id);
-      if(s && Array.isArray(s.extra)){
-        s.extra.forEach(x=>{
-          if(!t.tasks.some(k=>k.id===x.id)) t.tasks.push({id:x.id, text:x.text});
-        });
-      }
-    });
-  });
-}
-
-hydrate();
-setTab(state.tab);
-if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>renderBoard(false));
+/* ───────────────────────── init ───────────────────────── */
+el('walker').classList.add('notrans');
+renderAll(false);
+renderDetail();
+requestAnimationFrame(()=>{ layoutAll(false); setTimeout(()=>el('walker').classList.remove('notrans'), 60); });
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ renderSections(); layoutAll(false); });
+setTimeout(()=>{
+  const pos = walkerPos();
+  if(pos.cur && !el('detail').classList.contains('open')) followWalker(false);
+}, 500);
 </script>
 
 <nav class="cocu-nav" aria-label="코쿠 포털 이동">
