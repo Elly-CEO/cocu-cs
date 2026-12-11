@@ -1709,7 +1709,7 @@ html.cocu-locked .cocu-lock-screen{display:grid}
       }
       var a = pts[i - 1], b = pts[i];
       var dx = b.x - a.x, dy = b.y - a.y;
-      var ms = Math.max(240, Math.min(760, Math.sqrt(dx * dx + dy * dy) * 26));
+      var ms = Math.max(300, Math.min(900, Math.sqrt(dx * dx + dy * dy) * 34));
       t.el.style.setProperty("--d", ms + "ms");
       t.el.style.setProperty("--flip", dx < 0 ? 1 : -1);
       t.el.style.left = b.x + "%";
