@@ -107,6 +107,7 @@
     }
     .seg {
       display: inline-flex;
+      align-items: stretch;
       background: var(--surface-2);
       padding: 3px;
       border-radius: 10px;
@@ -119,9 +120,27 @@
       font-family: inherit;
       font-size: 12px;
       font-weight: 600;
+      line-height: 1.25;
       padding: 6px 10px;
       border-radius: 7px;
       cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-width: 0;
+      /* 띄어쓰기 단위로만 줄바꿈 — 낱글자가 다음 줄로 떨어지지 않게 */
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .seg button .ln { display: block; }
+
+    /* 폰 폭에서는 모드 버튼 4개를 같은 폭으로 나눠 두 줄씩 */
+    @media (max-width: 560px) {
+      .controls { width: 100%; }
+      .seg[role="tablist"] { display: flex; flex: 1 1 100%; }
+      .seg[role="tablist"] button { flex: 1 1 0; padding: 6px 4px; }
     }
     .seg button.active {
       background: var(--surface);
@@ -1721,13 +1740,73 @@ html.cocu-locked .cocu-lock-screen{display:grid}
       `;
     }
 
+    // 상단 모드 버튼 글자를 띄어쓰기 단위 두 줄로 나눔 (낱글자가 떨어지지 않게)
+    function segLines(text) {
+      let parts = String(text || "").trim().split(/\s+/).filter(Boolean);
+      if (!parts.length) return [""];
+      // 맨 앞이 이모지 하나뿐이면 다음 낱말과 붙여 "📘 CS" 처럼 한 줄로
+      if (parts.length > 1 && /^[\p{Extended_Pictographic}\uFE0F\u200D]+$/u.test(parts[0])) {
+        parts = [parts[0] + " " + parts[1], ...parts.slice(2)];
+      }
+      const CJK = /[\u1100-\u11FF\u3130-\u318F\uA960-\uA97F\uAC00-\uD7A3\u3000-\u9FFF\uFF00-\uFFEF]/;
+      const width = (s) => [...s].reduce((n, ch) => n + (CJK.test(ch) ? 1 : 0.55), 0);
+      const splitAt = (units) => {
+        let best = 1, bestScore = Infinity;
+        for (let i = 1; i < units.length; i++) {
+          const a = width(units.slice(0, i).join(""));
+          const b = width(units.slice(i).join(""));
+          const score = Math.max(a, b) + Math.abs(a - b) * 0.1;
+          if (score <= bestScore) { bestScore = score; best = i; }
+        }
+        return [units.slice(0, best).join(""), units.slice(best).join("")];
+      };
+
+      if (parts.length >= 2) {
+        let best = 1, bestScore = Infinity;
+        for (let i = 1; i < parts.length; i++) {
+          const a = width(parts.slice(0, i).join(" "));
+          const b = width(parts.slice(i).join(" "));
+          const score = Math.max(a, b) + Math.abs(a - b) * 0.1;
+          if (score <= bestScore) { bestScore = score; best = i; }
+        }
+        return [parts.slice(0, best).join(" "), parts.slice(best).join(" ")];
+      }
+
+      // 띄어쓰기가 없는 한 낱말(일본어·긴 단어)은 글자 폭을 반으로 나눠 두 줄로.
+      // 영문·숫자는 뭉쳐서 끊고(CS, SEO...), 4자 이하는 한 줄로 둡니다.
+      const units = [];
+      for (const ch of [...parts[0]]) {
+        const prev = units[units.length - 1];
+        const ascii = /[0-9A-Za-z+#&.'-]/;
+        if (prev !== undefined && ascii.test(ch) && ascii.test(prev[prev.length - 1])) {
+          units[units.length - 1] = prev + ch;
+        } else {
+          units.push(ch);
+        }
+      }
+      if (units.length < 5) return [parts[0]];
+      return splitAt(units);
+    }
+
+    function setSegLabel(id, text) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = "";
+      segLines(text).forEach((line) => {
+        const s = document.createElement("span");
+        s.className = "ln";
+        s.textContent = line;
+        el.appendChild(s);
+      });
+    }
+
     function render() {
       const t = I18N[state.lang];
       document.getElementById("ui-brand-title").textContent = t.brandTitle;
-      document.getElementById("mode-admin").textContent = t.modeAdmin;
-      document.getElementById("mode-customer").textContent = t.modeCustomer;
-      document.getElementById("mode-intake").textContent = t.modeIntake;
-      document.getElementById("mode-guide").textContent = t.modeGuide;
+      setSegLabel("mode-admin", t.modeAdmin);
+      setSegLabel("mode-customer", t.modeCustomer);
+      setSegLabel("mode-intake", t.modeIntake);
+      setSegLabel("mode-guide", t.modeGuide);
       document.getElementById("deploy-title").textContent = t.deployTitle;
       document.getElementById("deploy-desc").textContent = t.deployDesc;
       document.getElementById("deploy-btn").textContent = t.deployBtn;
