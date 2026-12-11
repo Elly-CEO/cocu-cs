@@ -581,6 +581,14 @@
     .av.flying .st img.f1{opacity:0}
   }
 
+  /* ── 회의실 소집: 카메라가 유리 회의실로 살짝 들어간다 ── */
+  .stage > img,.avatars{transition:transform .95s cubic-bezier(.3,.85,.3,1)}
+  .stage.zoom-meet > img{transform:scale(1.75);transform-origin:20% 32%}
+  .stage.zoom-meet .avatars{transform:scale(1.75);transform-origin:20% 32%}
+  .stage.zoom-meet .tags,.stage.zoom-meet .stacks,.stage.zoom-meet .flow-layer{opacity:0;transition:opacity .45s ease}
+  .stage.zoom-meet .spot{pointer-events:none}
+  .stage.zoom-meet .meet-glow,.stage.zoom-meet .meet-dim{opacity:0}
+
   /* ── 회의실 상세: 소집 · 단톡방 ── */
   .meetbox{
     margin-top:13px;padding:14px 14px 13px;border-radius:18px;
@@ -1310,7 +1318,7 @@ html.cocu-locked .cocu-lock-screen{display:grid}
       home:{x:46.0,y:80.0}, seat:{x:23.5,y:31.5}, seatCut:0,
       path:[{x:34,y:72},{x:24,y:60},{x:15,y:56}] }
   ];
-  var SEAT_SC = .58;
+  var SEAT_SC = .46;
   var BUBBLE_ORDER = ["hq","claude","gpt","gem","j2","k1","k2","muse"];
   var WAR_KEY = "cocu_war_room_url";
   var MEET_KEY = "cocu_office_meeting";
@@ -1911,6 +1919,7 @@ html.cocu-locked .cocu-lock-screen{display:grid}
     stopPatrol();
     meeting = true;
     document.body.classList.add("meeting");
+    setTimeout(function(){ if (meeting) stage.classList.add("zoom-meet"); }, 260);
     try { localStorage.setItem(MEET_KEY, "on"); } catch(e){}
     syncMeetUI();
     TEAM.forEach(function(t){ if (t.el) t.el.classList.add("shown"); });
@@ -1961,6 +1970,7 @@ html.cocu-locked .cocu-lock-screen{display:grid}
     if (!meeting) return;
     meeting = false;
     document.body.classList.remove("meeting");
+    stage.classList.remove("zoom-meet");
     try { localStorage.setItem(MEET_KEY, "off"); } catch(e){}
     syncMeetUI();
     stopBubbles();
@@ -2545,6 +2555,7 @@ html.cocu-locked .cocu-lock-screen{display:grid}
     stopPatrol();
     meeting = true;
     document.body.classList.add("meeting");
+    stage.classList.add("zoom-meet");
     seatAll(true);
     startBubbles(900);
   }
