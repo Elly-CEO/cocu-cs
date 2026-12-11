@@ -531,7 +531,7 @@
     box-shadow:0 1px 3px rgba(40,26,8,.22);
     transition:opacity .25s ease;
   }
-  .av.walking .nm,.av.seated .nm{opacity:0}
+  .av.walking .nm,.av.seated .nm,.av.patrol .nm{opacity:0}
   .av .bub{
     position:absolute;left:50%;bottom:calc(100% + 6px);
     transform:translate(-50%,5px) scale(.86);
@@ -561,6 +561,27 @@
   .av.talk .dsc{box-shadow:0 3px 8px rgba(54,34,8,.30),0 0 0 2px rgba(255,206,124,.95),0 0 18px rgba(255,190,92,.72)}
   body.motion .av.talk .dsc{animation:talkPulse 2.3s ease-in-out infinite}
   @keyframes talkPulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-7%)}}
+
+  /* ── 막내 뮤즈 순찰: 팀원 책상 위를 날아다니며 팩트체크 ── */
+  .av .dsc img.avp{
+    width:88%;height:88%;border-radius:50%;object-fit:cover;display:block;
+  }
+  .av.flying .dsc{animation:flyBob 1.15s ease-in-out infinite}
+  @keyframes flyBob{
+    0%,100%{transform:translateY(-7%) rotate(-5deg)}
+    50%{transform:translateY(7%) rotate(5deg)}
+  }
+  .av.flying .nm{opacity:0}
+  .av.peek .dsc{
+    box-shadow:0 3px 7px rgba(54,34,8,.33),0 0 0 1.4px rgba(122,90,248,.62),
+               0 0 13px rgba(122,90,248,.36),inset 0 -3px 6px rgba(120,88,40,.12);
+  }
+  body.motion .av.peek .dsc>span{animation:museScan 1.7s ease-in-out infinite}
+  @keyframes museScan{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+  @media (prefers-reduced-motion: reduce){
+    body.motion .av.peek .dsc>span{animation:none!important}
+    .av.flying .dsc{animation:none!important}
+  }
 
   /* ── 회의실 상세: 소집 · 단톡방 ── */
   .meetbox{
@@ -973,7 +994,7 @@ html.cocu-locked .cocu-lock-screen{display:grid}
   <header class="hero card">
     <span class="badge"><span class="wm">COCU</span><span class="ws">Workspace</span></span>
     <h1>대표님, <em>8명의 AI 팀원</em>의<br>책상 위 서류가 이렇게 쌓였어요</h1>
-    <p class="sub">책상 위 서류 더미는 그 팀원이 맡은 일 건수, 점선은 지금 오가는 서류예요. 캐릭터나 흐름을 탭하면 자세히 열립니다.</p>
+    <p class="sub">책상 위 서류 더미는 그 팀원이 맡은 일 건수, 점선은 지금 오가는 서류예요. 캐릭터나 흐름을 탭하면 자세히 열립니다. 막내 뮤즈는 자기 책상 없이 팀원들 옆을 돌며 팩트체크 중이에요.</p>
     <div class="chips">
       <button class="chip" id="motionBtn" type="button" aria-pressed="true">
         <span class="mdot"></span><span id="motionLabel">모션 ON</span>
@@ -1057,6 +1078,12 @@ html.cocu-locked .cocu-lock-screen{display:grid}
 <script>
 (function(){
   "use strict";
+
+  /* ── 막내 뮤즈 캐릭터 ──────────────────────────────────────────
+     오피스 아바타·명단·회의실 좌석칩·상세 카드에 모두 이 값이 쓰입니다.
+     앵무새(🦜) ↔ 아기 부엉이(🦉)를 고르실 때는 아래 한 줄만 바꾸면 됩니다.
+     (단톡방 war-room의 SVG 얼굴과 마일스톤 미니맵의 배지는 각 파일에서 따로 바꿉니다) */
+  var MUSE_CHAR = { emoji:"🦜", animal:"앵무새" };
 
   /* ── 기본 데이터: 2026-12-06 현재 코쿠 진행/대기 업무 ── */
   var PARTS = [
@@ -1164,7 +1191,7 @@ html.cocu-locked .cocu-lock-screen{display:grid}
     },
     {
       id:"muse", no:"PART 08", name:"뮤즈", sub:"막내 · 최종 교차 검증 / 팩트체크",
-      title:"막내 · 최종 교차 검증 / 팩트체크", animal:"수리부엉이",
+      title:"막내 · 최종 교차 검증 / 팩트체크", animal:MUSE_CHAR.animal,
       lens:"날짜·수치·이름이 앞뒤에서 어긋나거나, 빠진 칸·겹치는 내용이 어디인가?",
       status:"검수 대기", kind:"wait", x:43.0, y:74.0, w:11.5, h:10.0, mote:true,
       sx:null, sy:null,
@@ -1273,7 +1300,7 @@ html.cocu-locked .cocu-lock-screen{display:grid}
     { id:"k2", name:"키링2", emoji:"🦦", t:"대외지원 서포터", tint:"#F3E8DA", a:"rgba(141,115,85,.55)",
       say:"조회 맡아둘게요", home:{x:58.5,y:68.0}, seat:{x:31.6,y:25.0},
       path:[{x:55.0,y:60.0},{x:50.0,y:52.0},{x:46.5,y:46.5},{x:45.5,y:42.0},{x:42.6,y:33.5},{x:41.4,y:25.6}] },
-    { id:"muse", name:"뮤즈", emoji:"🔍", t:"막내 · 최종 교차 검증 / 팩트체크", tint:"#EDE9FE", a:"rgba(122,90,248,.5)",
+    { id:"muse", name:"뮤즈", emoji:MUSE_CHAR.emoji, img:"muse-parrot.png", t:"막내 · 최종 교차 검증 / 팩트체크", tint:"#EDE9FE", a:"rgba(122,90,248,.5)",
       say:"맨 마지막에 볼게요", home:{x:48.6,y:79.0}, seat:{x:36.4,y:29.8},
       path:[{x:47.0,y:72.0},{x:45.0,y:64.0},{x:43.0,y:56.0},{x:42.0,y:48.0},{x:41.0,y:41.0},{x:39.0,y:34.0},{x:37.2,y:30.2}] }
   ];
@@ -1608,7 +1635,9 @@ html.cocu-locked .cocu-lock-screen{display:grid}
       el.innerHTML =
         '<span class="sh"></span>' +
         '<span class="bub">' + esc(t.say) + '</span>' +
-        '<span class="dsc"><span>' + t.emoji + '</span></span>' +
+        '<span class="dsc">' + (t.img
+            ? '<img class="avp" src="' + t.img + '" alt="">'
+            : '<span>' + t.emoji + '</span>') + '</span>' +
         '<span class="nm">' + esc(t.name) + '</span>';
       avatarLayer.appendChild(el);
       t.el = el;
@@ -1669,6 +1698,129 @@ html.cocu-locked .cocu-lock-screen{display:grid}
     });
   }
 
+  /* ── 막내 뮤즈 순찰 엔진 ────────────────────────────────────
+     뮤즈는 고정 책상 없이 아기 앵무새로 팀원들 책상 위를 날아다니며
+     숫자·날짜를 확인하고, 한 바퀴를 다 돌면 대표님 어깨 옆으로 날아와 보고합니다.
+     좌표는 stage 기준 %(office.png 1:1) — 팀원 home에서 한 칸 비켜 선 자리라
+     책상·다른 아바타를 가리지 않습니다. 회의 소집 중(meeting)에는 멈춥니다. */
+  var MUSE_PATROL = [
+    { x:75.4, y:39.6, hold:2500, say:"자비스1 · 숫자 대조 중" },
+    { x:61.4, y:58.6, hold:2400, say:"클로드 문서 · 날짜 맞나" },
+    { x:52.6, y:71.2, hold:2300, say:"키링2 조회 · 이름 확인" },
+    { x:36.4, y:71.4, hold:2200, say:"키링1 · 빠진 칸 없나" },
+    { x:18.6, y:68.4, hold:2400, say:"제미나이 · 출처 볼게요" },
+    { x:25.0, y:57.8, hold:2200, say:"자비스2 · 시간 맞춰요" },
+    { x:42.4, y:58.4, hold:2300, say:"GPT · 수치 어긋났어요" }
+  ];
+  /* 대표님 자리(office.png 오른쪽 소파) — 어깨 옆에 앉아 보고하는 자리 */
+  var MUSE_REPORT = { x:75.4, y:63.8, hold:3400, report:true };
+  var MUSE_SAYS = [
+    "대표님, 팩트체크 완료!",
+    "방금 체크 다 했어요!",
+    "대표님, 날짜·수치 다 맞아요",
+    "이상한 숫자 없었어요"
+  ];
+  /* 책상 7곳을 쭉 훑고 → 대표님께 보고 → 반대 방향으로 돌아오는 왕복 노선 */
+  var MUSE_ROUTE = (function(){
+    var r = MUSE_PATROL.slice();
+    r.push(MUSE_REPORT);
+    for (var i = MUSE_PATROL.length - 2; i >= 1; i--) r.push(MUSE_PATROL[i]);
+    return r;
+  })();
+  var patrolOn = false, patrolIdx = 0, patrolTimer = null, reportSeq = 0;
+
+  function museTeam(){
+    for (var i = 0; i < TEAM.length; i++){ if (TEAM[i].id === "muse") return TEAM[i]; }
+    return null;
+  }
+
+  function museBubble(m, text){
+    if (!m || !m.el) return;
+    var bub = m.el.querySelector(".bub");
+    if (bub) bub.textContent = text;
+  }
+
+  function patrolNear(px, py){
+    var best = 0, bd = Infinity;
+    for (var i = 0; i < MUSE_PATROL.length; i++){
+      var dx = MUSE_PATROL[i].x - px, dy = MUSE_PATROL[i].y - py;
+      var d = dx * dx + dy * dy;
+      if (d < bd){ bd = d; best = i; }
+    }
+    return best;
+  }
+
+  function stopPatrol(){
+    clearTimeout(patrolTimer);
+    patrolTimer = null;
+    patrolOn = false;
+    var m = museTeam();
+    if (!m || !m.el) return;
+    clearTimeout(m.timer);
+    m.el.classList.remove("walking", "talk", "peek", "patrol", "flying", "low");
+    museBubble(m, m.say);
+  }
+
+  function patrolStep(){
+    if (!patrolOn || meeting) return;
+    var m = museTeam();
+    if (!m || !m.el) return;
+    var p = MUSE_ROUTE[patrolIdx % MUSE_ROUTE.length];
+    var text = p.report
+      ? MUSE_SAYS[reportSeq++ % MUSE_SAYS.length]
+      : p.say;
+    var px = parseFloat(m.el.style.left), py = parseFloat(m.el.style.top);
+    if (!isFinite(px)) px = m.home.x;
+    if (!isFinite(py)) py = m.home.y;
+    var dx = p.x - px, dy = p.y - py;
+    var dist = Math.sqrt(dx * dx + dy * dy);
+    var ms = Math.round(Math.max(650, Math.min(1900, dist * 70)));   /* 날아가는 속도 */
+    clearTimeout(m.timer);
+    m.el.classList.add("patrol", "flying");
+    m.el.classList.remove("seated", "talk", "peek", "walking");
+    m.el.classList.toggle("low", !p.report);
+    m.el.style.zIndex = String(60 + Math.round(p.y));
+    m.el.style.setProperty("--d", ms + "ms");
+    m.el.style.left = p.x + "%";
+    m.el.style.top = p.y + "%";
+    patrolTimer = setTimeout(function(){
+      if (!patrolOn || meeting) return;
+      m.el.classList.add("peek");
+      museBubble(m, text);
+      m.el.classList.add("talk");
+      patrolTimer = setTimeout(function(){
+        if (!patrolOn || meeting) return;
+        m.el.classList.remove("talk", "peek");
+        patrolIdx = (patrolIdx + 1) % MUSE_ROUTE.length;
+        patrolStep();
+      }, p.hold || 2300);
+    }, ms + 160);
+  }
+
+  function startPatrol(delay){
+    var m = museTeam();
+    if (!m || !m.el || meeting) return;
+    if (!document.body.classList.contains("motion")) return;
+    stopPatrol();
+    var px = parseFloat(m.el.style.left), py = parseFloat(m.el.style.top);
+    if (!isFinite(px)) px = m.home.x;
+    if (!isFinite(py)) py = m.home.y;
+    patrolIdx = patrolNear(px, py);
+    m.el.classList.add("shown", "patrol", "flying");
+    patrolOn = true;
+    patrolTimer = setTimeout(patrolStep, delay || 1200);
+  }
+
+  /* 지금 서 있는 자리를 경로 첫 칸으로 끼워 넣어, 순찰 중 소집되어도
+     허공으로 튀지 않고 걸어서 회의실로 합류하게 합니다. */
+  function fromHere(t, pts){
+    if (!t.el) return pts;
+    var cx = parseFloat(t.el.style.left), cy = parseFloat(t.el.style.top);
+    if (!isFinite(cx) || !isFinite(cy)) return pts;
+    if (Math.abs(cx - t.home.x) < 1.2 && Math.abs(cy - t.home.y) < 1.2) return pts;
+    return [{ x:cx, y:cy }].concat(pts);
+  }
+
   function stopBubbles(){
     clearTimeout(bubTimer);
     bubTimer = null;
@@ -1706,6 +1858,7 @@ html.cocu-locked .cocu-lock-screen{display:grid}
 
   function enterMeeting(){
     if (meeting) return;
+    stopPatrol();
     meeting = true;
     document.body.classList.add("meeting");
     try { localStorage.setItem(MEET_KEY, "on"); } catch(e){}
@@ -1723,7 +1876,7 @@ html.cocu-locked .cocu-lock-screen{display:grid}
       if (!t.el) return;
       setTimeout(function(){
         if (!meeting) return;
-        walk(t, t.toSeat, function(){
+        walk(t, fromHere(t, t.toSeat), function(){
           t.el.classList.add("seated");
           t.el.classList.toggle("low", t.seat.y > 30);
           left--;
@@ -1742,7 +1895,7 @@ html.cocu-locked .cocu-lock-screen{display:grid}
     stopBubbles();
     TEAM.forEach(function(t){ if (t.el) t.el.classList.remove("seated", "low"); });
     var animate = document.body.classList.contains("motion");
-    if (!animate){ homeAll(true); return; }
+    if (!animate){ homeAll(true); startPatrol(600); return; }
     TEAM.forEach(function(t, i){
       if (!t.el) return;
       setTimeout(function(){
@@ -1751,6 +1904,7 @@ html.cocu-locked .cocu-lock-screen{display:grid}
         walk(t, t.toHome, null);
       }, i * 80);
     });
+    patrolTimer = setTimeout(function(){ if (!meeting) startPatrol(300); }, 2600);
   }
 
   function toggleMeeting(){
@@ -1987,9 +2141,12 @@ html.cocu-locked .cocu-lock-screen{display:grid}
     motionLabel.textContent = on ? "모션 ON" : "모션 OFF";
     syncFlowMotion();
     if (!on){
+      stopPatrol();
       TEAM.forEach(function(t){ if (t.el) clearTimeout(t.timer); });
       if (meeting) { seatAll(true); startBubbles(300); }
       else { homeAll(true); }
+    } else if (!meeting){
+      startPatrol(700);
     }
   }
   motionBtn.addEventListener("click", function(){
@@ -2292,6 +2449,7 @@ html.cocu-locked .cocu-lock-screen{display:grid}
   applyMotion(savedMotion === "off" ? false : (savedMotion === "on" ? true : !reduced));
 
   if (savedMeeting === "on"){
+    stopPatrol();
     meeting = true;
     document.body.classList.add("meeting");
     seatAll(true);
