@@ -510,7 +510,7 @@
     position:absolute;left:0;bottom:0;
     height:var(--shpx,90px);width:auto;max-width:none;
     transform:translateX(-50%) scaleX(var(--flip,1));
-    clip-path:inset(0 0 var(--cut,0%) 0);
+    clip-path:var(--clip,none);
     filter:drop-shadow(0 2px 3px rgba(60,38,10,.30));
     transition:opacity .1s linear,clip-path .42s ease;
   }
@@ -523,6 +523,7 @@
     transform:translate(-50%,36%);border-radius:50%;
     background:radial-gradient(closest-side,rgba(54,34,8,.30),rgba(54,34,8,0));
   }
+  .av.seated .sh{opacity:0}
   .av.walking .st{animation:stepBob .38s ease-in-out infinite}
   @keyframes stepBob{
     0%,100%{transform:translateY(0) rotate(-2.4deg)}
@@ -1289,27 +1290,27 @@ html.cocu-locked .cocu-lock-screen{display:grid}
      spr = 투명 배경 3D 캐릭터 스프라이트, h = 화면 높이 대비 키, cut = 앉을 때 하단 잘라내기 */
   var TEAM = [
     { id:"hq", name:"자비스1", emoji:"🐺", t:"COO · 실행총괄실장", spr:"sprites/husky.png",
-      say:"안건 정리!", h:.115, home:{x:66.0,y:34.4}, seat:{x:13.4,y:30.2}, seatCut:.30,
+      say:"안건 정리!", h:.115, home:{x:66.0,y:34.0}, stand:{x:66.0,y:34.7}, seat:{x:13.4,y:30.2}, seatCut:.30,
       path:[{x:60,y:44},{x:50,y:52},{x:36,y:57.5},{x:20,y:56},{x:9,y:51},
             {x:6.6,y:45.4},{x:8.0,y:39},{x:10.5,y:32}] },
     { id:"j2", name:"자비스2", emoji:"🐱", t:"현장운영 매니저", spr:"sprites/cat.png",
-      say:"일정 맞출게요", h:.105, home:{x:28.8,y:52.4}, seat:{x:12.2,y:38.7}, seatCut:.46,
+      say:"일정 맞출게요", h:.105, home:{x:28.8,y:53.27}, stand:{x:28.8,y:54.6}, seat:{x:12.2,y:38.7}, seatCut:.46,
       path:[{x:24,y:57.5},{x:16,y:56},{x:9,y:51},{x:6.6,y:45.4},{x:8.5,y:40.4}] },
     { id:"claude", name:"클로드", emoji:"🦊", t:"CPO · 전략기획·문서 총괄 & 서기", spr:"sprites/fox.png",
-      say:"구조부터 잡죠", h:.122, home:{x:62.3,y:55.6}, seat:{x:18.4,y:27.7}, seatCut:.30,
+      say:"구조부터 잡죠", h:.122, home:{x:62.3,y:54.98}, stand:{x:62.3,y:57.0}, seat:{x:18.4,y:27.7}, seatCut:.30,
       path:[{x:54,y:60},{x:44,y:60.5},{x:30,y:58},{x:16,y:56},{x:9,y:51},
             {x:6.6,y:45.4},{x:7.6,y:39},{x:9.5,y:32},{x:12,y:28}] },
     { id:"gpt", name:"GPT", emoji:"🐶", t:"CMO & 레드팀 디렉터", spr:"sprites/dog.png",
-      say:"리스크 짚을게요", h:.115, home:{x:44.8,y:50.2}, seat:{x:18.0,y:36.6}, seatCut:.46,
+      say:"리스크 짚을게요", h:.115, home:{x:44.8,y:51.76}, stand:{x:44.8,y:53.0}, seat:{x:18.0,y:36.6}, seatCut:.46,
       path:[{x:40,y:56},{x:30,y:57.5},{x:18,y:56},{x:9,y:51},{x:6.6,y:45.4},{x:8.5,y:40.4}] },
     { id:"gem", name:"제미나이", emoji:"🐰", t:"CDO · 리서치·비주얼 총괄", spr:"sprites/rabbit.png",
-      say:"자료 찾았어요", h:.128, home:{x:20.2,y:68.2}, seat:{x:23.2,y:25.3}, seatCut:.30,
+      say:"자료 찾았어요", h:.128, home:{x:20.2,y:66.19}, stand:{x:20.2,y:68.6}, seat:{x:23.2,y:25.3}, seatCut:.30,
       path:[{x:16,y:62},{x:12,y:57},{x:8.5,y:50},{x:6.6,y:45.4},{x:7.6,y:39},{x:9.5,y:32},{x:13,y:28},{x:17,y:26}] },
     { id:"k1", name:"키링1", emoji:"🐼", t:"컨시어지 팀장", spr:"sprites/panda.png",
-      say:"전화 대기 중!", h:.128, home:{x:41.0,y:70.4}, seat:{x:23.4,y:34.4}, seatCut:.46,
+      say:"전화 대기 중!", h:.128, home:{x:41.0,y:70.66}, stand:{x:41.0,y:72.8}, seat:{x:23.4,y:34.4}, seatCut:.46,
       path:[{x:33,y:65},{x:24,y:60},{x:15,y:57},{x:9,y:51},{x:6.6,y:45.4},{x:8.5,y:40.4}] },
     { id:"k2", name:"키링2", emoji:"🦦", t:"대외지원 서포터", spr:"sprites/otter.png",
-      say:"조회 맡아둘게요", h:.128, home:{x:56.0,y:71.0}, seat:{x:27.2,y:23.2}, seatCut:.30,
+      say:"조회 맡아둘게요", h:.128, home:{x:57.2,y:71.93}, stand:{x:57.2,y:73.6}, seat:{x:27.2,y:23.2}, seatCut:.30,
       path:[{x:47,y:65},{x:36,y:60},{x:26,y:58},{x:15,y:56},{x:9,y:51},
             {x:6.6,y:45.4},{x:7.6,y:39},{x:9.5,y:32},{x:13,y:28},{x:18,y:26},{x:23,y:25}] },
     { id:"muse", name:"뮤즈", emoji:MUSE_CHAR.emoji, parrot:true,
@@ -1319,6 +1320,7 @@ html.cocu-locked .cocu-lock-screen{display:grid}
       path:[{x:34,y:72},{x:24,y:60},{x:15,y:56}] }
   ];
   var SEAT_SC = .46;
+  var DESK_CUT = .18, DESK_SC = .66, DESK_SLOPE = .33;   /* 책상 앞모서리에 허리를 맞춘 착석 자세 */
   var BUBBLE_ORDER = ["hq","claude","gpt","gem","j2","k1","k2","muse"];
   var WAR_KEY = "cocu_war_room_url";
   var MEET_KEY = "cocu_office_meeting";
@@ -1633,8 +1635,8 @@ html.cocu-locked .cocu-lock-screen{display:grid}
   var bubTimer = null, bubSeq = 0;
 
   TEAM.forEach(function(t){
-    t.toSeat = [t.home].concat(t.path, [t.seat]);
-    t.toHome = [t.seat].concat(t.path.slice().reverse(), [t.home]);
+    t.toSeat = [(t.stand || t.home)].concat(t.path, [t.seat]);
+    t.toHome = [t.seat].concat(t.path.slice().reverse(), [(t.stand || t.home)]);
   });
 
   /* 스프라이트 키는 stage 높이에 맞춰 px로 계산 (0×0 기준점이라 % 높이가 안 먹음) */
@@ -1648,15 +1650,34 @@ html.cocu-locked .cocu-lock-screen{display:grid}
     if (!t.el) return;
     t.el.style.setProperty("--shpx", (stagePx * (t.h || .09)).toFixed(1) + "px");
   }
-  function poseAvatar(t, cut, sc){
+  function poseAvatar(t, cut, sc, slope){
     if (!t.el) return;
     cut = cut || 0; sc = sc || 1;
+    slope = (slope === undefined) ? DESK_SLOPE : slope;
     t.cutState = cut; t.scState = sc;
     var sh = stagePx * (t.h || .09);
+    var img = t.el.querySelector(".st img.f1");
+    var asp = (img && img.naturalWidth && img.naturalHeight)
+      ? (img.naturalWidth / img.naturalHeight) : .66;
+    var d = slope * asp * 50;                       /* 좌우 끝 높이 차(%) */
+    var fL = 100 - cut * 100 - d, fR = 100 - cut * 100 + d;
     t.el.style.setProperty("--cut", (cut * 100).toFixed(1) + "%");
     t.el.style.setProperty("--sink", (cut * sh * sc).toFixed(1) + "px");
+    t.el.style.setProperty("--clip", cut > 0
+      ? "polygon(0 0,100% 0,100% " + Math.max(0, Math.min(100, fR)).toFixed(1) + "%,0 " +
+        Math.max(0, Math.min(100, fL)).toFixed(1) + "%)"
+      : "none");
     t.el.style.setProperty("--sc", sc);
     t.el.style.setProperty("--bubH", ((1 - cut) * sh * sc + 5).toFixed(1) + "px");
+  }
+  /* 책상 의자에 앉히기 / 일어서기 */
+  function sitAtDesk(t){
+    if (!t.el || t.parrot) return;
+    placeAt(t, t.home, true);
+    t.el.style.zIndex = String(60 + Math.round(t.home.y));
+    t.el.classList.remove("flying", "walking");
+    t.el.classList.add("seated");
+    poseAvatar(t, DESK_CUT, DESK_SC);
   }
   function buildAvatars(){
     TEAM.forEach(function(t){
@@ -1750,8 +1771,9 @@ html.cocu-locked .cocu-lock-screen{display:grid}
         poseAvatar(t, 0, 1);
         return;
       }
-      t.el.classList.remove("seated", "flying", "walking");
-      poseAvatar(t, .24, 1);
+      t.el.classList.remove("flying", "walking");
+      t.el.classList.add("seated");
+      poseAvatar(t, DESK_CUT, DESK_SC);
     });
   }
 
@@ -1994,7 +2016,7 @@ html.cocu-locked .cocu-lock-screen{display:grid}
       setTimeout(function(){
         if (meeting) return;
         if (t.el.classList.contains("walking")) placeAt(t, t.seat, true);
-        walk(t, t.toHome, null);
+        walk(t, fromHere(t, t.toHome), function(){ sitAtDesk(t); });
       }, i * 80);
     });
     patrolTimer = setTimeout(function(){ if (!meeting) startPatrol(300); }, 2600);
