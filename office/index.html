@@ -150,7 +150,7 @@
     background:#F0E7D6;
     isolation:isolate;
   }
-  .stage img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+  .stage > img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
   .stage:after{
     content:"";position:absolute;inset:0;pointer-events:none;border-radius:20px;
     box-shadow:inset 0 0 0 1px rgba(120,95,55,.10);
@@ -503,16 +503,16 @@
     position:absolute;left:0;bottom:0;width:0;height:0;
     transform:translateY(var(--sink,0px)) scale(var(--sc,1));
     transform-origin:50% 100%;
-    clip-path:inset(0 0 var(--cut,0%) 0);
-    transition:transform .52s cubic-bezier(.2,.8,.3,1),clip-path .42s ease;
+    transition:transform .52s cubic-bezier(.2,.8,.3,1);
   }
   .av .st{position:absolute;left:0;bottom:0;width:0;height:0;transform-origin:50% 100%}
   .av .st img{
     position:absolute;left:0;bottom:0;
     height:var(--shpx,90px);width:auto;max-width:none;
     transform:translateX(-50%) scaleX(var(--flip,1));
+    clip-path:inset(0 0 var(--cut,0%) 0);
     filter:drop-shadow(0 2px 3px rgba(60,38,10,.30));
-    transition:opacity .1s linear;
+    transition:opacity .1s linear,clip-path .42s ease;
   }
   .av .st img.f2{opacity:0}
   .av.parrot:not(.flying) .st img.f1{opacity:0}
