@@ -721,7 +721,7 @@ const JOURNEYS = [
     id:'past', label:'지나온 길', emoji:'🛤️', title:'완주한 지도', kicker:'지난 한 달',
     caption:'11/14 ~ 12/14 · 한 달을 다섯 칸에',
     tiles:[
-      {id:'p1', emoji:'🧳', tint:'sky', due:'11/14~11/20', title:'다낭에서 끝낸 특허 대응',
+      {id:'p1', done:1, emoji:'🧳', tint:'sky', due:'11/14~11/20', title:'다낭에서 끝낸 특허 대응',
        note:'출장 중에도 서류가 멈추지 않게 미국 특허 1차 OA 대응을 마무리하고, 3자 계약과 공고문을 원문으로 대조했어요.',
        tasks:[
          {id:'p1a', text:'11/18 미국 특허 1차 OA 쟁점·연장 기한 정리'},
@@ -729,7 +729,7 @@ const JOURNEYS = [
          {id:'p1c', text:'11/19 3자 계약 확인서·RIPC 공고 대조'},
          {id:'p1d', text:'11/21 지재권 현황표 3건 확인 요청'}
        ]},
-      {id:'p2', emoji:'🏭', tint:'peach', due:'11/21~11/27', title:'접수와 이체가 겹친 주',
+      {id:'p2', done:1, emoji:'🏭', tint:'peach', due:'11/21~11/27', title:'접수와 이체가 겹친 주',
        note:'1차 OA 제출, KOTITI 시험 접수, 프리트리 최종 과업지시서까지 서류가 한꺼번에 나간 주였어요.',
        tasks:[
          {id:'p2a', text:'11/23 프리트리 최종 과업지시서 발송'},
@@ -738,7 +738,7 @@ const JOURNEYS = [
          {id:'p2d', text:'11/27 사랑특허 수정 견적 4,300,000원 이체'},
          {id:'p2e', text:'11/27 특허고객번호 확인·수안특허법인 위임'}
        ]},
-      {id:'p3', emoji:'📦', tint:'mint', due:'11/28~12/4', title:'제출과 목업이 몰린 주',
+      {id:'p3', done:1, emoji:'📦', tint:'mint', due:'11/28~12/4', title:'제출과 목업이 몰린 주',
        note:'시흥 결과보고서 제출, 국내상표 25류 출원, 판판대로 홍보 제출, RIPC 4종, 프리트리 파이널 미팅이 사흘 간격으로 이어졌어요.',
        tasks:[
          {id:'p3a', text:'11/28 시흥 결과보고서 제출 (본문 10쪽+증빙 85쪽)'},
@@ -748,7 +748,7 @@ const JOURNEYS = [
          {id:'p3e', text:'12/3 RIPC 현물납부·소득금액증명원 등 4종 발송'},
          {id:'p3f', text:'12/4 프리트리 파이널 미팅·경비 통합본 발송'}
        ]},
-      {id:'p4', emoji:'🧪', tint:'butter', due:'12/5~12/11', title:'성적서와 첫 점검 사이',
+      {id:'p4', done:1, emoji:'🧪', tint:'butter', due:'12/5~12/11', title:'성적서와 첫 점검 사이',
        note:'KOTITI 성적서가 나오고, 외부 웹 포털이 열리고, 매일 14시 CS·배송 점검이 습관이 된 주였어요.',
        tasks:[
          {id:'p4a', text:'12/7 시흥 결과보고서 재발송·이엠365 원단 문의'},
@@ -759,7 +759,7 @@ const JOURNEYS = [
          {id:'p4f', text:'12/11 KOTITI 성적서(항균 99.9%)·시흥 39쪽 보완 발송'},
          {id:'p4g', text:'12/11 모두싸인 코쿠 개별계약서 서명'}
        ]},
-      {id:'p5', emoji:'🌏', tint:'rose', due:'12/12~12/14', title:'세 갈래를 한 주에',
+      {id:'p5', done:1, emoji:'🌏', tint:'rose', due:'12/12~12/14', title:'세 갈래를 한 주에',
        note:'홍콩 K-뷰티 배포, AI 단톡방 릴레이 완성, 법률 서면 정리를 같은 주말에 끝냈어요.',
        tasks:[
          {id:'p5a', text:'12/12 홀릭디자인 문답지 Q1~Q42 임시저장·추출'},
@@ -1122,7 +1122,11 @@ function tasksOf(owner){
   return applyOrder(base, store.arr('torder.'+owner.id));
 }
 
-function taskDone(id, tid){ const s = store.get(id); return !!(s.t && s.t[tid]); }
+function taskDone(id, tid){
+  const ft = findTile(id);
+  if(ft && ft.tile.done) return true;   /* 완주 기록 칸: 기본 완료 */
+  const s = store.get(id); return !!(s.t && s.t[tid]);
+}
 function setTask(id, tid, val){
   const s = store.get(id);
   s.t = s.t || {};
@@ -1142,6 +1146,7 @@ function childCleared(c){
 function isCleared(t){
   const s = store.get(t.id);
   if(s.c === 0) return false;
+  if(t.done) return true;                /* 완주 기록 칸: 기본 완료 */
   if(t.children){
     const kids = childrenOf(t);
     if(!kids.length) return !!s.c;
