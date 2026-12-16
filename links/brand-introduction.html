@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2E1C46">
+<meta name="theme-color" content="#F0E7F9">
 <title>COCU — Brand Introduction (EN)</title>
 <meta name="description" content="COCU brand introduction for buyers and partners — functional underwear and everyday apparel engineered from the fiber up.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,17 +14,17 @@
     --cream:#FAF5ED;
     --cream-2:#F3EADC;
     --sand:#EADCC8;
-    --line:#DCD0E1;
-    --line-soft:#E8DDEC;
+    --line:#E2D7E8;
+    --line-soft:#ECE3F1;
     --ink:#2F1E3D;
     --ink-deep:#221531;
     --ink-2:#46315F;
     --mauve:#67577C;
     --mauve-soft:#736287;
-    --purple:#6B4B96;
-    --lavender:#D9C9EE;
-    --lavender-2:#EFE7F8;
-    --lavender-line:#C3AEE3;
+    --purple:#775A9F;
+    --lavender:#E1D4F2;
+    --lavender-2:#F3ECFA;
+    --lavender-line:#D6C6EC;
     --white:#FFFDF8;
     --serif:"Cormorant Garamond","Noto Serif KR","Noto Serif CJK KR",Georgia,serif;
     --sans:"Inter","Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
@@ -74,22 +74,22 @@
     position:relative;
     padding:54px 26px 44px;
     text-align:center;
-    color:#F8F1FB;
+    color:#33204D;
     background:
-      radial-gradient(120% 95% at 50% 0%, #4E376F 0%, #382650 52%, #2A1B42 100%);
+      radial-gradient(120% 95% at 50% 0%, #F9F4FE 0%, #EDE4F8 54%, #DFCFF2 100%);
     overflow:hidden;
   }
   .cover::before{
     content:""; position:absolute; inset:12px;
-    border:1px solid rgba(216,196,240,.30); border-radius:8px; pointer-events:none;
+    border:1px solid rgba(138,113,181,.30); border-radius:8px; pointer-events:none;
   }
   .cover__eyebrow{
     margin:0 0 18px;
     font-family:var(--serif);
     font-size:12px; letter-spacing:.4em; text-indent:.4em;
-    color:#D6C2F0;
+    color:#6E5299;
   }
-  .cover__logo{display:block; width:112px; height:auto; margin:0 auto 20px}
+  .cover__logo{display:block; width:112px; height:auto; margin:0 auto 20px; filter:drop-shadow(0 8px 16px rgba(88,58,128,.16))}
   .cover h1{
     margin:0;
     font-family:var(--serif);
@@ -97,17 +97,17 @@
     font-size:clamp(29px, 7.6vw, 40px);
     line-height:1.16;
     letter-spacing:.01em;
-    color:#FBF6FF;
+    color:#33204D;
   }
   .cover__sub{
     max-width:440px; margin:12px auto 0;
-    font-size:13.5px; line-height:1.7; color:#D9C5F2;
+    font-size:13.5px; line-height:1.7; color:#5F4A85;
   }
   .cover__meta{
     display:flex; justify-content:center; flex-wrap:wrap; gap:6px 18px;
     margin:24px 0 0; padding:0; list-style:none;
     font-family:var(--serif); font-size:12.5px; letter-spacing:.14em;
-    color:#B9A6D6; text-transform:uppercase;
+    color:#67508F; text-transform:uppercase;
   }
 
   /* Content sheets */
@@ -208,7 +208,7 @@
     flex:0 0 auto; margin-top:2px;
     width:22px; height:22px; border-radius:50%;
     display:flex; align-items:center; justify-content:center;
-    background:var(--ink); color:#EFE3F8;
+    background:#6A4F94; color:#F4ECFC;
     font-family:var(--serif); font-size:12px;
   }
 
@@ -243,11 +243,11 @@
     font-size:13.5px; font-weight:500; color:var(--ink-deep);
   }
   .cta span small{display:block; margin-top:1px; font-size:11.5px; font-weight:400; color:var(--mauve)}
-  .cta--dark{
-    background:linear-gradient(140deg, #4B336E 0%, #322050 100%);
-    border-color:#2B1B45; color:#FBF6FF;
+  .cta--lav{
+    background:linear-gradient(140deg, #F5EFFC 0%, #E3D4F5 100%);
+    border-color:#DCCDF0; color:#33204D;
   }
-  .cta--dark span small{color:#CDBBE6}
+  .cta--lav span small{color:#5C4679}
   .cta__arrow{font-family:var(--serif); font-size:17px; line-height:1; opacity:.8}
 
   .deck-foot{
@@ -285,7 +285,7 @@
     .feature,.products{grid-template-columns:repeat(3,1fr)}
     .facts li{grid-template-columns:32mm 1fr}
     .cta-actions{grid-template-columns:1fr 1fr}
-    .cta--dark{grid-column:1 / -1}
+    .cta--lav{grid-column:1 / -1}
     .deck-foot{padding:3mm 2mm 0}
   }
 </style>
@@ -301,7 +301,7 @@
 
   <header class="cover">
     <p class="cover__eyebrow">BRAND INTRODUCTION · 2026</p>
-    <img class="cover__logo" src="assets/cocu-logo-white.png" alt="COCU" width="354" height="472">
+    <img class="cover__logo" src="assets/cocu-logo-purple.png" alt="COCU" width="354" height="472">
     <h1>Comfort &amp; Confidence<br> for U</h1>
     <p class="cover__sub">Functional underwear and everyday apparel, engineered from the fiber up.</p>
     <ul class="cover__meta">
@@ -404,7 +404,7 @@
     <h2>Wholesale &amp; B2B partnerships</h2>
     <p>From fabric selection to structural design, we help turn your product vision into functional reality — for wholesale, fabric collaboration, joint projects and brand partnerships.</p>
     <div class="cta-actions">
-      <a class="cta cta--dark" href="https://cocuofficial.com/wholesale-b2b" target="_blank" rel="noopener noreferrer">
+      <a class="cta cta--lav" href="https://cocuofficial.com/wholesale-b2b" target="_blank" rel="noopener noreferrer">
         <span>Wholesale &amp; B2B<small>cocuofficial.com/wholesale-b2b</small></span>
         <span class="cta__arrow" aria-hidden="true">↗</span>
       </a>
