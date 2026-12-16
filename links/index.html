@@ -146,21 +146,24 @@
     margin:2px auto 16px;
     filter:drop-shadow(0 8px 16px rgba(88,58,128,.18));
   }
-  .hero__monogram{
+  .hero__avatar{
     position:relative;
-    display:flex; align-items:center; justify-content:center;
-    width:92px; height:92px;
-    margin:2px auto 16px;
+    width:126px; height:126px;
+    margin:4px auto 18px;
+    padding:4px;
     border-radius:50%;
-    background:
-      radial-gradient(circle at 35% 28%, #FFFFFF 0%, #F3ECFB 48%, #E4D5F5 100%);
+    overflow:hidden;
+    background:linear-gradient(160deg,#FFFFFF 0%,#F2EAFA 55%,#E3D3F4 100%);
     border:1px solid rgba(138,113,181,.42);
-    box-shadow:0 0 0 5px rgba(255,255,255,.42), 0 10px 20px -12px rgba(88,58,128,.4);
-    font-family:var(--serif);
-    font-style:italic;
-    font-size:46px;
-    line-height:1;
-    color:#5C447F;
+    box-shadow:0 0 0 5px rgba(255,255,255,.42), 0 12px 22px -12px rgba(88,58,128,.45);
+  }
+  .hero__avatar img{
+    display:block;
+    width:100%; height:100%;
+    object-fit:cover;
+    object-position:center 15%;
+    transform:scale(1.4);
+    transform-origin:56% 20%;
   }
   .hero__title{
     position:relative;
@@ -257,7 +260,8 @@
   .choice{
     position:relative;
     display:flex; flex-direction:column;
-    padding:20px 18px 17px;
+    padding:0 0 17px;
+    overflow:hidden;
     border-radius:22px;
     border:1px solid var(--line-soft);
     box-shadow:0 1px 0 rgba(255,255,255,.8) inset, 0 16px 30px -22px rgba(47,30,61,.42);
@@ -281,19 +285,31 @@
     border-color:#E5D3C5;
     color:#33204D;
   }
-  .choice__top{display:flex; align-items:center; gap:13px}
-  .choice__icon{
-    flex:0 0 auto;
-    width:56px; height:56px;
-    border-radius:18px;
-    display:flex; align-items:center; justify-content:center;
-    background:rgba(255,255,255,.74);
-    border:1px solid rgba(255,255,255,.95);
-    box-shadow:0 6px 14px -8px rgba(47,30,61,.3);
-    font-size:27px; line-height:1;
-    font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
-    font-style:normal;
+  .choice__media{
+    display:block;
+    position:relative;
+    aspect-ratio:4 / 3;
+    overflow:hidden;
+    border-bottom:1px solid rgba(122,94,168,.14);
   }
+  .choice--elly .choice__media img{
+    display:block;
+    width:100%; height:100%;
+    object-fit:cover;
+    object-position:center 15%;
+  }
+  .choice--cocu .choice__media{
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(150deg,#FFFBF4 0%,#F8F0E3 55%,#EFE3F2 100%);
+    border-bottom-color:rgba(122,94,168,.10);
+  }
+  .choice--cocu .choice__media img{
+    display:block;
+    height:62%; width:auto;
+    filter:drop-shadow(0 10px 16px rgba(88,58,128,.16));
+  }
+  .choice__body{display:block; padding:16px 18px 0}
+  .choice__top{display:flex; align-items:center; gap:13px}
   .choice__names{
     display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 9px;
     min-width:0;
@@ -626,9 +642,9 @@
     .section--b2b{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
     .card__title{font-size:14.5px}
     .card__sub{font-size:11.5px}
-    .choice{padding:18px 15px 15px}
+    .choice{padding:0 0 15px}
+    .choice__body{padding:14px 15px 0}
     .choice__name{font-size:22px}
-    .choice__icon{width:50px;height:50px;font-size:24px}
   }
 </style>
 </head>
@@ -647,43 +663,51 @@
       <p class="gate__hint">SELECT A PAGE</p>
       <div class="gate__cards">
         <a class="choice choice--elly" href="#elly" aria-label="정유정 (Elly) 개인 페이지 보기">
-          <span class="choice__top">
-            <span class="choice__icon" aria-hidden="true">👤</span>
-            <span class="choice__names">
-              <span class="choice__name">정유정</span>
-              <span class="choice__en">Elly</span>
-            </span>
-            <span class="choice__arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
+          <span class="choice__media">
+            <img src="assets/elly-profile.jpg" alt="정유정 프로필 사진" width="400" height="400">
           </span>
-          <span class="choice__desc">
-            모델 · 크리에이터 · COCU CEO<br>
-            소셜 미디어 · 언론 · 인터뷰 아카이브<br>
-            2024 실리콘밸리 국제발명페스티벌(SVIIF) <b>은상</b> · 2022 독일 iENA 동상 · 특별상 · 2025 Favikon TOP 20 #6
-          </span>
-          <span class="choice__meta" aria-hidden="true">
-            <span>LinkedIn</span><span>Instagram</span><span>Threads</span><span>TikTok</span><span>YouTube</span><span>Facebook</span>
+          <span class="choice__body">
+            <span class="choice__top">
+              <span class="choice__names">
+                <span class="choice__name">정유정</span>
+                <span class="choice__en">Elly</span>
+              </span>
+              <span class="choice__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </span>
+            <span class="choice__desc">
+              모델 · 크리에이터 · COCU CEO<br>
+              소셜 미디어 · 언론 · 인터뷰 아카이브<br>
+              2024 실리콘밸리 국제발명페스티벌(SVIIF) <b>은상</b> · 2022 독일 iENA 동상 · 특별상 · 2025 Favikon TOP 20 #6
+            </span>
+            <span class="choice__meta" aria-hidden="true">
+              <span>LinkedIn</span><span>Instagram</span><span>Threads</span><span>TikTok</span><span>YouTube</span><span>Facebook</span>
+            </span>
           </span>
         </a>
 
         <a class="choice choice--cocu" href="#cocu" aria-label="코쿠 (COCU) 브랜드 페이지 보기">
-          <span class="choice__top">
-            <span class="choice__icon" aria-hidden="true">✨</span>
-            <span class="choice__names">
-              <span class="choice__name">코쿠</span>
-              <span class="choice__en">COCU</span>
-            </span>
-            <span class="choice__arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
+          <span class="choice__media">
+            <img src="assets/cocu-logo-purple.png" alt="코쿠 (COCU) 로고" width="354" height="472">
           </span>
-          <span class="choice__desc">
-            편안한 자신감 · Comfort &amp; Confidence for U<br>
-            공식몰 · 판매처 · 영문 소개서 · 바이어 문의
-          </span>
-          <span class="choice__meta" aria-hidden="true">
-            <span>공식몰</span><span>판매처</span><span>영문 소개서</span><span>B2B</span><span>문의</span>
+          <span class="choice__body">
+            <span class="choice__top">
+              <span class="choice__names">
+                <span class="choice__name">코쿠</span>
+                <span class="choice__en">COCU</span>
+              </span>
+              <span class="choice__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </span>
+            <span class="choice__desc">
+              편안한 자신감 · Comfort &amp; Confidence for U<br>
+              공식몰 · 판매처 · 영문 소개서 · 바이어 문의
+            </span>
+            <span class="choice__meta" aria-hidden="true">
+              <span>공식몰</span><span>판매처</span><span>영문 소개서</span><span>B2B</span><span>문의</span>
+            </span>
           </span>
         </a>
       </div>
@@ -707,7 +731,9 @@
 
     <header class="hero hero--elly">
       <p class="hero__eyebrow">OFFICIAL LINKS</p>
-      <div class="hero__monogram" aria-hidden="true">E</div>
+      <div class="hero__avatar">
+        <img src="assets/elly-profile.jpg" alt="" width="400" height="400">
+      </div>
       <h1 class="hero__title hero__title--kr">정유정</h1>
       <p class="hero__sub">Elly · Yujeong Jeong</p>
       <div class="hero__rule" aria-hidden="true"></div>
