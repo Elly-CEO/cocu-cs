@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2E2018">
+<title>COCU | 코쿠 공식 링크</title>
+<meta name="description" content="코쿠(COCU) 공식몰, 국내 판매처, 영문 브랜드 소개서와 바이어 문의를 한 곳에서.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="COCU | 코쿠 공식 링크">
+<meta property="og:description" content="공식몰 · 국내 판매처 · 영문 브랜드 소개서 · 바이어 문의">
+<meta property="og:locale" content="ko_KR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FAF5ED;
+    --cream-2:#F3EADC;
+    --sand:#EADCC8;
+    --line:#DFCEB9;
+    --line-soft:#EADCCB;
+    --brown:#33231A;
+    --brown-deep:#2A1C14;
+    --brown-2:#4B3526;
+    --taupe:#75604E;
+    --taupe-soft:#8A7462;
+    --gold:#B6966E;
+    --white:#FFFDF8;
+    --shadow:0 1px 0 rgba(255,255,255,.75) inset, 0 10px 22px -14px rgba(51,35,26,.35);
+    --serif:"Cormorant Garamond","Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo",Georgia,serif;
+    --sans:"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 50% -10%, #EFE5D7 0%, rgba(239,229,215,0) 70%),
+      #E3D7C7;
+    color:var(--brown);
+    font-family:var(--sans);
+    font-size:15px;
+    line-height:1.55;
+    letter-spacing:-.01em;
+  }
+  .page{
+    position:relative;
+    max-width:480px;
+    margin:0 auto;
+    min-height:100vh;
+    background:var(--cream);
+    box-shadow:0 0 60px rgba(42,28,20,.22);
+    overflow:hidden;
+  }
+  .page::before{
+    content:"";
+    position:absolute; inset:0;
+    pointer-events:none;
+    opacity:.55;
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(255,255,255,.5) 0, rgba(255,255,255,0) 45%),
+      radial-gradient(circle at 85% 70%, rgba(182,150,110,.10) 0, rgba(182,150,110,0) 40%);
+  }
+  a{color:inherit;text-decoration:none}
+  a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:14px}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    padding:34px 24px 30px;
+    text-align:center;
+    color:#F8EFE3;
+    background:
+      radial-gradient(120% 90% at 50% 0%, #4A3323 0%, #34241A 52%, #291B13 100%);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:10px;
+    border:1px solid rgba(226,200,166,.28);
+    border-radius:6px;
+    pointer-events:none;
+  }
+  .hero::after{
+    content:"";
+    position:absolute; left:50%; bottom:-78px;
+    width:260px; height:150px; transform:translateX(-50%);
+    background:radial-gradient(ellipse at center, rgba(214,180,139,.20) 0%, rgba(214,180,139,0) 70%);
+    pointer-events:none;
+  }
+  .hero__eyebrow{
+    position:relative;
+    margin:0 0 12px;
+    font-family:var(--serif);
+    font-size:12px;
+    letter-spacing:.42em;
+    text-indent:.42em;
+    color:#D9BE9A;
+  }
+  .hero__logo{
+    position:relative;
+    display:block;
+    width:104px; height:auto;
+    margin:2px auto 16px;
+    filter:drop-shadow(0 4px 12px rgba(0,0,0,.25));
+  }
+  .hero__title{
+    position:relative;
+    margin:0;
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:22px;
+    letter-spacing:.24em;
+    text-indent:.24em;
+    color:#FBF3E7;
+  }
+  .hero__sub{
+    position:relative;
+    margin:8px 0 0;
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:14.5px;
+    letter-spacing:.04em;
+    color:#D3B995;
+  }
+  .hero__rule{
+    position:relative;
+    width:38px; height:1px;
+    margin:18px auto 12px;
+    background:linear-gradient(90deg, transparent, #C6A57C, transparent);
+  }
+  .hero__nav{
+    position:relative;
+    margin:0;
+    font-size:11.5px;
+    letter-spacing:.16em;
+    color:#B79D80;
+  }
+
+  /* ---------- Sections ---------- */
+  main{position:relative;padding:2px 20px 8px}
+  .section{padding:26px 0 6px}
+  .section--b2b{
+    position:relative;
+    margin:22px -20px 0;
+    padding:24px 20px 22px;
+    background:
+      linear-gradient(180deg, rgba(234,220,200,.62) 0%, rgba(243,234,220,.55) 100%);
+    border-top:1px solid var(--line-soft);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .section--b2b + .section{padding-top:28px}
+  .section__head{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+  .section__num{
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:19px;
+    color:var(--gold);
+    line-height:1;
+    min-width:24px;
+  }
+  .section__kicker{
+    margin:0 0 3px;
+    font-family:var(--serif);
+    font-size:11px;
+    letter-spacing:.24em;
+    color:var(--taupe-soft);
+    text-transform:uppercase;
+  }
+  .section__title{
+    margin:0;
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:20px;
+    line-height:1.3;
+    letter-spacing:.01em;
+    color:var(--brown-deep);
+  }
+  .section__desc{
+    margin:-4px 0 14px 36px;
+    font-size:13px;
+    line-height:1.6;
+    color:var(--taupe);
+    word-break:keep-all;
+  }
+
+  /* ---------- Cards ---------- */
+  .cards{display:flex;flex-direction:column;gap:10px}
+  .card{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    min-height:66px;
+    padding:13px 15px 13px 16px;
+    background:var(--white);
+    border:1px solid var(--line-soft);
+    border-radius:16px;
+    box-shadow:var(--shadow);
+    transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .card:active{transform:scale(.985)}
+  @media (hover:hover){
+    .card:hover{
+      transform:translateY(-1px);
+      border-color:#CDB69B;
+      box-shadow:0 1px 0 rgba(255,255,255,.75) inset, 0 14px 26px -16px rgba(51,35,26,.45);
+    }
+  }
+  .card__badge{
+    flex:0 0 auto;
+    width:38px; height:38px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--serif);
+    font-size:19px; font-weight:600;
+    letter-spacing:0;
+    background:var(--cream-2);
+    color:var(--brown-2);
+    border:1px solid rgba(182,150,110,.28);
+  }
+  .card__badge--naver{background:#E5F3E9;color:#0E6B3C;border-color:#CBE4D3}
+  .card__badge--coupang{background:#FBEBE4;color:#B7401E;border-color:#F0D3C7}
+  .card__badge--lotte{background:#F7E7E8;color:#A6222C;border-color:#EBCBCD}
+  .card__badge--kakao{background:#FEE500;color:#3A1D1D;border-color:#EFD600}
+  .card__body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .card__title{
+    font-size:15.5px;
+    font-weight:600;
+    letter-spacing:-.01em;
+    color:var(--brown-deep);
+    line-height:1.35;
+  }
+  .card__sub{
+    font-size:12px;
+    color:var(--taupe);
+    letter-spacing:-.005em;
+    overflow-wrap:anywhere;
+  }
+  .card__end{
+    flex:0 0 auto;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    color:var(--taupe-soft);
+  }
+  .chev{display:block}
+
+  .card--primary{
+    background:linear-gradient(140deg, #3C2A1E 0%, #2E1F16 100%);
+    border-color:#2A1B12;
+    box-shadow:0 12px 24px -14px rgba(42,28,20,.65), inset 0 1px 0 rgba(255,255,255,.07);
+    color:#F9F1E6;
+  }
+  .card--primary .card__title{color:#FCF5EA}
+  .card--primary .card__sub{color:#C9AF8F}
+  .card--primary .card__end{color:#D7BE9B}
+  .pill{
+    display:inline-block;
+    padding:2px 8px;
+    border-radius:999px;
+    font-family:var(--serif);
+    font-size:11px;
+    letter-spacing:.12em;
+    line-height:1.5;
+    border:1px solid rgba(214,186,150,.55);
+    color:#D7BE9B;
+  }
+
+  .card--feature{
+    border-color:#C9AE8D;
+    background:linear-gradient(160deg, #FDF9F2 0%, #F6ECDD 100%);
+  }
+  .card--feature .card__title{
+    font-family:var(--serif);
+    font-size:18px;
+    font-weight:600;
+    letter-spacing:.01em;
+  }
+  .card--feature .card__sub{color:var(--taupe)}
+  .card--feature .card__badge{
+    background:var(--brown);
+    color:#F3E3CD;
+    border-color:var(--brown);
+    font-size:16px;
+  }
+
+  .b2b-hint{
+    margin:10px 2px 0;
+    font-size:12px;
+    color:var(--taupe);
+  }
+  .b2b-hint a{
+    color:var(--brown-2);
+    text-decoration:underline;
+    text-decoration-color:rgba(182,150,110,.75);
+    text-underline-offset:3px;
+  }
+
+  /* ---------- Footer ---------- */
+  .foot{
+    position:relative;
+    padding:26px 20px 34px;
+    text-align:center;
+    color:var(--taupe-soft);
+  }
+  .foot__mark{
+    width:34px; height:auto; opacity:.5;
+    display:block; margin:0 auto 10px;
+  }
+  .foot p{margin:0; font-size:11.5px; letter-spacing:.03em; line-height:1.7}
+  .foot__brand{
+    font-family:var(--serif);
+    font-size:12px;
+    letter-spacing:.28em;
+    text-indent:.28em;
+    color:var(--taupe);
+  }
+
+  @media (max-width:359px){
+    main{padding-left:16px;padding-right:16px}
+    .section--b2b{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
+    .card__title{font-size:14.5px}
+    .card__sub{font-size:11.5px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <p class="hero__eyebrow">OFFICIAL LINKS</p>
+    <img class="hero__logo" src="assets/cocu-logo-white.png" alt="COCU" width="354" height="472">
+    <h1 class="hero__title">편안한 자신감</h1>
+    <p class="hero__sub">Comfort &amp; Confidence for U</p>
+    <div class="hero__rule" aria-hidden="true"></div>
+    <p class="hero__nav">공식몰 · 판매처 · 바이어 문의</p>
+  </header>
+
+  <main>
+    <section class="section" aria-labelledby="sec-store">
+      <div class="section__head">
+        <span class="section__num" aria-hidden="true">01</span>
+        <div>
+          <p class="section__kicker">Official Store</p>
+          <h2 class="section__title" id="sec-store">공식몰</h2>
+        </div>
+      </div>
+      <div class="cards">
+        <a class="card card--primary" href="https://www.cocu.me" target="_blank" rel="noopener noreferrer">
+          <span class="card__body">
+            <span class="card__title">국내 공식몰</span>
+            <span class="card__sub">cocu.me</span>
+          </span>
+          <span class="card__end">
+            <span class="pill">KR</span>
+            <svg class="chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17 17 7M17 7H9M17 7v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+        <a class="card card--primary" href="https://www.cocuofficial.com" target="_blank" rel="noopener noreferrer">
+          <span class="card__body">
+            <span class="card__title">글로벌 공식몰</span>
+            <span class="card__sub">cocuofficial.com</span>
+          </span>
+          <span class="card__end">
+            <span class="pill">EN</span>
+            <svg class="chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17 17 7M17 7H9M17 7v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="sec-retail">
+      <div class="section__head">
+        <span class="section__num" aria-hidden="true">02</span>
+        <div>
+          <p class="section__kicker">Where to Buy</p>
+          <h2 class="section__title" id="sec-retail">국내 판매처</h2>
+        </div>
+      </div>
+      <div class="cards">
+        <a class="card" href="https://smartstore.naver.com/cocu" target="_blank" rel="noopener noreferrer">
+          <span class="card__badge card__badge--naver" aria-hidden="true">N</span>
+          <span class="card__body">
+            <span class="card__title">네이버 스마트스토어</span>
+            <span class="card__sub">smartstore.naver.com/cocu</span>
+          </span>
+          <span class="card__end">
+            <svg class="chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17 17 7M17 7H9M17 7v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+        <a class="card" href="https://www.coupang.com/vp/products/9394290212" target="_blank" rel="noopener noreferrer">
+          <span class="card__badge card__badge--coupang" aria-hidden="true">C</span>
+          <span class="card__body">
+            <span class="card__title">쿠팡</span>
+            <span class="card__sub">코쿠(Cocu) 판매 페이지</span>
+          </span>
+          <span class="card__end">
+            <svg class="chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17 17 7M17 7H9M17 7v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+        <a class="card" href="https://www.lotteon.com/p/product/LO2828933821" target="_blank" rel="noopener noreferrer">
+          <span class="card__badge card__badge--lotte" aria-hidden="true">L</span>
+          <span class="card__body">
+            <span class="card__title">롯데ON</span>
+            <span class="card__sub">여성 노라인 햄팬티 탕가 블랙</span>
+          </span>
+          <span class="card__end">
+            <svg class="chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17 17 7M17 7H9M17 7v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section section--b2b" aria-labelledby="sec-b2b">
+      <div class="section__head">
+        <span class="section__num" aria-hidden="true">03</span>
+        <div>
+          <p class="section__kicker">For Buyers &amp; Partners</p>
+          <h2 class="section__title" id="sec-b2b">영문 브랜드 소개서 · 바이어 문의</h2>
+        </div>
+      </div>
+      <p class="section__desc">해외 바이어와 유통 파트너를 위한 영문 브랜드 소개서와 B2B 문의 창구입니다.</p>
+      <div class="cards">
+        <a class="card card--feature" href="./brand-introduction.html">
+          <span class="card__badge" aria-hidden="true">C</span>
+          <span class="card__body">
+            <span class="card__title">COCU Brand Introduction</span>
+            <span class="card__sub">영문 브랜드 소개서 보기 · ENGLISH</span>
+          </span>
+          <span class="card__end">
+            <svg class="chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+        <a class="card" href="https://cocuofficial.com/wholesale-b2b" target="_blank" rel="noopener noreferrer">
+          <span class="card__badge" aria-hidden="true">B</span>
+          <span class="card__body">
+            <span class="card__title">Wholesale &amp; B2B</span>
+            <span class="card__sub">cocuofficial.com/wholesale-b2b</span>
+          </span>
+          <span class="card__end">
+            <svg class="chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17 17 7M17 7H9M17 7v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+        <a class="card" href="mailto:ceo@cocucorp.com?subject=Wholesale%20%2F%20B2B%20Inquiry%20%E2%80%94%20COCU">
+          <span class="card__badge" aria-hidden="true">@</span>
+          <span class="card__body">
+            <span class="card__title">바이어 이메일 문의</span>
+            <span class="card__sub">ceo@cocucorp.com</span>
+          </span>
+          <span class="card__end">
+            <svg class="chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7.5 12 13l8-5.5M5 18h14a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+      </div>
+      <p class="b2b-hint">PDF 파일로 바로 받기 · <a href="./cocu-brand-introduction-en.pdf" target="_blank" rel="noopener noreferrer">Download PDF (EN)</a></p>
+    </section>
+
+    <section class="section" aria-labelledby="sec-contact">
+      <div class="section__head">
+        <span class="section__num" aria-hidden="true">04</span>
+        <div>
+          <p class="section__kicker">Contact</p>
+          <h2 class="section__title" id="sec-contact">문의하기</h2>
+        </div>
+      </div>
+      <div class="cards">
+        <a class="card" href="https://pf.kakao.com/_dDxoxls/chat" target="_blank" rel="noopener noreferrer">
+          <span class="card__badge card__badge--kakao" aria-hidden="true">K</span>
+          <span class="card__body">
+            <span class="card__title">카카오톡 채널 문의</span>
+            <span class="card__sub">국내 고객 문의 · 1:1 상담</span>
+          </span>
+          <span class="card__end">
+            <span class="pill" style="border-color:#D8C3A9;color:#75604E">KR</span>
+            <svg class="chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17 17 7M17 7H9M17 7v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+        <a class="card" href="mailto:ceo@cocucorp.com?subject=COCU%20Inquiry">
+          <span class="card__badge" aria-hidden="true">@</span>
+          <span class="card__body">
+            <span class="card__title">이메일 문의</span>
+            <span class="card__sub"><span style="white-space:nowrap">해외 문의</span><span style="white-space:nowrap"> · ceo@cocucorp.com</span></span>
+          </span>
+          <span class="card__end">
+            <span class="pill" style="border-color:#D8C3A9;color:#75604E">EN</span>
+            <svg class="chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7.5 12 13l8-5.5M5 18h14a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <img class="foot__mark" src="assets/cocu-logo-dark.png" alt="" width="354" height="472">
+    <p class="foot__brand">COCU</p>
+    <p>© 2026 COCU. All rights reserved.</p>
+  </footer>
+</div>
+</body>
+</html>
