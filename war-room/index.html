@@ -1545,6 +1545,7 @@ var ui = {
   lastSettingsFocus: null,
   memberId: null,
   filterMember: null,
+  filterProject: null,
   speaking: false,
   lightbox: { files: [], index: 0, msgId: null },
   dragDepth: 0
@@ -2792,12 +2793,22 @@ function renderMessages(forceScroll) {
   var html = [];
   var lastDay = null;
   var msgs = room.messages;
+function msgProjectOf(m) {
+  var t = String((m && m.text) || '');
+  if (/홍콩|K-?\s*뷰티|KBEAUTY|KBT|케이뷰티|청담\s*JW|샤오홍슈/i.test(t)) return 'hk';
+  if (m && m.project === 'hk') return 'hk';
+  return 'main';
+}
+  var pid = ui.filterProject;
   var fid = ui.filterMember;
+  if (pid) {
+    msgs = msgs.filter(function (m) { return msgProjectOf(m) === pid; });
+  }
   if (fid) {
     var filtered = msgs.filter(function (m) {
       return fid === 'ceo' ? m.role === 'user' : (m.role === 'assistant' && m.who === fid);
     });
-    if (!filtered.length) {
+    if (!filtered.length && !pid) {
       ui.filterMember = null;
       fid = null;
     } else {
@@ -2805,14 +2816,30 @@ function renderMessages(forceScroll) {
     }
   }
   if (!msgs.length) {
-    html.push(emptyHTML());
-  } else {
-    if (fid) {
-      var fm = TEAM_BY_ID[fid];
+    if (pid || fid) {
+      var pLabel = pid && PROJECTS[pid] ? PROJECTS[pid].label : '';
+      var fLabel = fid && TEAM_BY_ID[fid] ? (TEAM_BY_ID[fid].isUser ? '대표님' : TEAM_BY_ID[fid].name) : '';
+      var title = [pLabel, fLabel].filter(Boolean).join(' · ');
       html.push('<div class="filter-banner">' +
-        '<span><b>' + esc(fm ? (fm.isUser ? '대표님' : fm.name) : fid) + '</b> 발언 <b>' + msgs.length + '건</b> 순서대로 보는 중</span>' +
+        '<span><b>' + esc(title) + '</b> 대화가 아직 없어요</span>' +
         '<span class="spacer"></span>' +
-        '<button type="button" class="btn btn-sm btn-ghost" data-filter-info="' + esc(fid) + '">직책</button>' +
+        '<button type="button" class="btn btn-sm btn-primary" data-filter-clear="1">전체 보기</button>' +
+      '</div>');
+    } else {
+      html.push(emptyHTML());
+    }
+  } else {
+    if (fid || pid) {
+      var parts = [];
+      if (pid && PROJECTS[pid]) parts.push(PROJECTS[pid].label);
+      if (fid) {
+        var fm = TEAM_BY_ID[fid];
+        parts.push((fm ? (fm.isUser ? '대표님' : fm.name) : fid) + ' 발언');
+      }
+      html.push('<div class="filter-banner">' +
+        '<span><b>' + esc(parts.join(' · ')) + '</b> <b>' + msgs.length + '건</b> 모아 보는 중</span>' +
+        '<span class="spacer"></span>' +
+        (fid ? '<button type="button" class="btn btn-sm btn-ghost" data-filter-info="' + esc(fid) + '">직책</button>' : '') +
         '<button type="button" class="btn btn-sm btn-primary" data-filter-clear="1">전체 보기</button>' +
       '</div>');
     } else if (!hasAnyKey()) {
@@ -2992,11 +3019,15 @@ function renderTeamStrip() {
 function renderProjectRow() {
   var host = $('#projectRow');
   if (!host) return;
-  host.innerHTML = '<span class="pr-l">프로젝트</span>' + Object.keys(PROJECTS).map(function (k) {
-    var p = PROJECTS[k];
-    return '<button type="button" class="pr-chip' + (state.settings.project === k ? ' on' : '') + '" data-project="' + k + '">' +
-      '<span class="pr-k">' + esc(p.kind) + '</span>' + esc(p.label) + '</button>';
-  }).join('');
+  var fp = ui.filterProject;
+  host.innerHTML = '<span class="pr-l">프로젝트</span>' +
+    '<button type="button" class="pr-chip' + (!fp ? ' on' : '') + '" data-project="all"><span class="pr-k">모두</span>전체</button>' +
+    Object.keys(PROJECTS).map(function (k) {
+      var p = PROJECTS[k];
+      var active = (fp === k);
+      return '<button type="button" class="pr-chip' + (active ? ' on' : '') + '" data-project="' + k + '">' +
+        '<span class="pr-k">' + esc(p.kind) + '</span>' + esc(p.label) + '</button>';
+    }).join('');
 }
 function renderReplyBar() {
   var bar = $('#replyBar');
@@ -4707,6 +4738,8 @@ function bindEvents() {
     var clearBtn = e.target.closest('[data-filter-clear]');
     if (clearBtn) {
       ui.filterMember = null;
+      ui.filterProject = null;
+      renderProjectRow();
       renderTeamStrip();
       renderMessages(true);
       return;
@@ -4721,17 +4754,28 @@ function bindEvents() {
     }
   });
 
-  /* 프로젝트 전환 */
+  /* 프로젝트 전환 · 필터 */
   $('#projectRow').addEventListener('click', function (e) {
     var b = e.target.closest('[data-project]');
     if (!b) return;
     var id = b.getAttribute('data-project');
-    if (!PROJECTS[id] || state.settings.project === id) return;
+    if (id === 'all' || ui.filterProject === id) {
+      ui.filterProject = null;
+      renderProjectRow();
+      renderMessages(true);
+      toast('전체 대화를 모두 봅니다.', 'ok');
+      return;
+    }
+    if (!PROJECTS[id]) return;
+    ui.filterProject = id;
     state.settings.project = id;
     saveState();
     renderProjectRow();
     renderTeamStrip();
-    toast('프로젝트: ' + PROJECTS[id].label + ' — CEO + AI 8명 직책·관점이 그대로 적용됩니다.', 'ok');
+    renderMessages(false);
+    var box = $('#messages');
+    if (box) box.scrollTop = 0;
+    toast(PROJECTS[id].label + ' 대화만 모아 봅니다.', 'ok');
   });
 
   /* 서기 정리 */
