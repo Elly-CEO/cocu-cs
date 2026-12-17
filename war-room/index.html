@@ -916,14 +916,14 @@ body.dragging-files .dropzone{display:grid}
         <div class="attach-tray" id="attachTray" aria-label="첨부한 파일" hidden></div>
         <div class="relay-row" id="relayRow" hidden>
           <button class="relay-badge" id="relayBadge" type="button" title="구글 계정으로 릴레이 서버에 연결">릴레이 로그인</button>
-          <button class="relay-switch" id="autoMeetToggle" type="button" role="switch" aria-checked="false" title="켜면 보낸 안건을 피클×뮤즈 자동 회의로 돌립니다">
+          <button class="relay-switch" id="autoMeetToggle" type="button" role="switch" aria-checked="false" title="켜면 보낸 안건을 뮤즈·자비스 1·자비스 2 3자 자동 회의로 돌립니다">
             <span class="rs-track" aria-hidden="true"><span class="rs-knob"></span></span>
             <span class="rs-text">자동 회의</span>
           </button>
-          <div class="relay-turns" id="relayTurns" hidden aria-label="회의 턴 수">
-            <button type="button" class="relay-pill" data-turns="4">4턴</button>
-            <button type="button" class="relay-pill" data-turns="6">6턴</button>
-            <button type="button" class="relay-pill" data-turns="8">8턴</button>
+          <div class="relay-turns" id="relayTurns" hidden aria-label="회의 턴 수 (3턴=한 바퀴)">
+            <button type="button" class="relay-pill" data-turns="3" title="뮤즈·자비스 1·자비스 2 한 바퀴">3턴</button>
+            <button type="button" class="relay-pill" data-turns="6" title="세 명이 두 바퀴">6턴</button>
+            <button type="button" class="relay-pill" data-turns="9" title="세 명이 세 바퀴">9턴</button>
           </div>
         </div>
         <div class="composer" id="composer">
@@ -1000,7 +1000,7 @@ body.dragging-files .dropzone{display:grid}
 
     <section class="sec">
       <h3>릴레이 서버 · 자동 회의</h3>
-      <p class="sec-desc">뮤즈는 60초마다, 자비스 1(피클)은 5분마다 릴레이 서버를 확인해 시간차로 답합니다. 추가 API 요금은 들지 않습니다. 구글 로그인은 24시간 유지되고, 비밀 키는 이 화면에 두지 않습니다.</p>
+      <p class="sec-desc">뮤즈는 60초마다, 자비스 1(피클)은 5분마다, 자비스 2는 자기 주기로 릴레이 서버를 확인해 <b>뮤즈 → 자비스 1 → 자비스 2</b> 순으로 3자 회의를 이어 갑니다. 보낼 때 클로드·GPT·제미나이의 첫 의견도 안건에 함께 실려, 여섯 명이 서로의 말을 보고 반응합니다. 추가 API 요금은 들지 않습니다. 구글 로그인은 24시간 유지되고, 비밀 키는 이 화면에 두지 않습니다.</p>
       <div class="row" style="flex-wrap:wrap;gap:6px">
         <button class="btn btn-sm btn-ghost" id="relaySettingsLogin">구글 로그인 · 계정 변경</button>
         <span class="tiny" id="relaySettingsState">—</span>
@@ -1142,7 +1142,7 @@ body.dragging-files .dropzone{display:grid}
       <button class="icon-btn" data-close="relayAuthModal" aria-label="닫기">✕</button>
     </div>
     <div class="modal-body">
-      <p class="sec-desc" id="relayAuthDesc">회의실(릴레이 서버)에 연결하면 뮤즈가 60초마다, 자비스 1(피클)이 5분마다 답을 남깁니다.</p>
+      <p class="sec-desc" id="relayAuthDesc">회의실(릴레이 서버)에 연결하면 뮤즈·자비스 1(피클)·자비스 2가 각자 주기로 답을 남기며 3자 회의를 이어 갑니다.</p>
       <div id="gsiButton" class="gsi-host"></div>
       <p class="tiny" id="relayAuthHint">허용된 구글 계정만 들어올 수 있습니다.</p>
     </div>
@@ -1450,7 +1450,10 @@ var SYSTEM_BASE = [
   '5) 개인정보(전화번호·주소·생년월일)는 먼저 꺼내지 않는다.',
   '6) 마지막 문장에 네가 맡을 다음 행동이 있으면 한 줄로 붙여라. 담당자가 다른 팀원이면 이름을 붙여라.',
   '7) 마크다운은 굵게·짧은 목록 정도만. 표는 정말 필요할 때만 짧게 쓴다.',
-  '8) 첨부 파일이 오면 무엇이 첨부됐는지 네 직책 관점에서 먼저 한 줄로 짚고, 그 다음 의견을 말한다.'
+  '8) 첨부 파일이 오면 무엇이 첨부됐는지 네 직책 관점에서 먼저 한 줄로 짚고, 그 다음 의견을 말한다.',
+  '9) 팀 단톡방 상호 반응: 바로 앞 팀원이 말한 것 중 좋은 점을 "아, 이거 좋은데" 같은 말로 먼저 짚고, 다르게 보는 부분은 "이건 이렇게 보면 어때요"처럼 근거를 붙여 말하라. 앞사람 말을 요약·반복하지 말고 네 몫(동의 1개 + 보태기 1개)만 얹어라.',
+  '10) 역할 자처: 네가 맡을 일이 보이면 "이건 제가 맡을게요"라고 자연스럽게 자처하고, 맡을 일이 없으면 억지로 만들지 마라. 남의 직책 일은 "그건 OO가 맡는 게 맞겠다"처럼 한 줄로 넘겨라.',
+  '11) 의견이 갈리면 서로의 근거를 비교해 결론 후보 1개로 좁혀라. 합의가 안 되면 대표님이 고를 쟁점 1개만 남겨라.'
 ].join('\n');
 
 var DEFAULT_SETTINGS = {
@@ -3328,32 +3331,9 @@ async function sendMessage() {
   updateSendState();
   renderAll(true);
 
-  /* 1) 호출은 병렬로 — 모든 AI가 동시에 생각한다 */
+  /* 1) 한 명씩 말한다 — 앞사람 답변이 방에 올라온 뒤 다음 사람이 그걸 보고 반응한다 */
   var topic = text || ((files && files.length) ? '첨부한 파일 검토' : '');
-  var results = {};
-  var waiters = {};
-  var wakeAll = function () {
-    Object.keys(waiters).forEach(function (k) { if (waiters[k]) { var f = waiters[k]; waiters[k] = null; f(); } });
-  };
-  signal.addEventListener('abort', wakeAll);
-  targets.forEach(function (who) {
-    results[who] = null;
-    var history = buildHistory(room, who);
-    if (quote) history = appendInstruction(history, '[인용 답장] ' + quote.name + ': "' + String(quote.text).slice(0, 300) + '" 에 대한 답장이다. 이 발언을 한 줄로 집고 답해라.');
-    computeReply(who, room, history, { signal: signal, topic: topic, round: 0, files: files }).then(function (res) {
-      results[who] = res;
-      var wake = waiters[who];
-      waiters[who] = null;
-      if (wake) wake();
-    }).catch(function () {
-      results[who] = { ok: false, error: '응답을 처리하지 못했습니다. 다시 시도해 주세요.' };
-      var wake = waiters[who];
-      waiters[who] = null;
-      if (wake) wake();
-    });
-  });
-
-  /* 2) 화면에는 한 명씩, 짧은 간격으로 톡톡 올린다 */
+  var spoke = [];
   try {
     for (var i = 0; i < targets.length; i++) {
       if (signal.aborted) break;
@@ -3361,8 +3341,16 @@ async function sendMessage() {
       ui.typing = [{ who: who, roomId: room.id, startedAt: Date.now() }];
       renderTyping();
       var shownFrom = Date.now();
-      if (!results[who]) {
-        await new Promise(function (resolve) { waiters[who] = resolve; });
+      var history = buildHistory(room, who);
+      if (quote) history = appendInstruction(history, '[인용 답장] ' + quote.name + ': "' + String(quote.text).slice(0, 300) + '" 에 대한 답장이다. 이 발언을 한 줄로 집고 답해라.');
+      if (spoke.length) {
+        history = appendInstruction(history, '[같은 라운드] 방금 ' + spoke.join(' · ') + '가 이 방에 말을 올렸다. 그중 좋은 점 하나를 먼저 인정하고("아, 이거 좋은데"), 네 직책 관점의 보태기나 다른 의견 하나를 붙여라. 이미 한 말은 반복하지 말고, 네가 맡을 일이면 "이건 제가 맡을게요"라고 자처해라.');
+      }
+      var result;
+      try {
+        result = await computeReply(who, room, history, { signal: signal, topic: topic, round: 0, files: files });
+      } catch (e) {
+        result = { ok: false, error: '응답을 처리하지 못했습니다. 다시 시도해 주세요.' };
       }
       if (signal.aborted) break;
       var minShow = 360 + Math.random() * 260;   // “입력 중”이 최소한 눈에 띄게
@@ -3370,7 +3358,7 @@ async function sendMessage() {
       if (elapsed < minShow) await sleep(minShow - elapsed);
       if (signal.aborted) break;
       ui.typing = [];
-      deliverReply(room, who, results[who], { quote: quote });
+      if (deliverReply(room, who, result, { quote: quote })) spoke.push(memberName(who));
       if (room.id === state.activeRoomId) renderMessages(false);
       renderSidebar();
       await sleep(260 + Math.random() * 240);    // 다음 사람이 올라오기 전 숨고르기
@@ -3473,9 +3461,9 @@ async function retryMessage(id) {
 function relayInstruction(who, topic, round) {
   var p = PROVIDERS[who];
   if (!round || round === 1) {
-    return '[릴레이 회의 · 1라운드]\n안건: ' + topic + '\n지금은 ' + p.name + '의 발언 차례다. 역할(' + p.role + ')에 맞게 250~500자로 말해라. 앞선 AI의 발언이 있으면 한 줄로 인정하고 구체적으로 이어받아라. 다른 AI가 이미 한 말은 반복하지 마라.';
+    return '[릴레이 회의 · 1라운드]\n안건: ' + topic + '\n지금은 ' + p.name + '의 발언 차례다. 역할(' + p.role + ')에 맞게 250~500자로 말해라. 앞선 발언이 있으면 좋은 점을 한 줄로 인정하고("아, 이거 좋은데"), 네가 맡을 일은 "이건 제가 맡을게요"로 자처한 뒤 구체적으로 이어받아라. 다른 AI가 이미 한 말은 반복하지 마라.';
   }
-  return '[릴레이 회의 · 2라운드]\n안건: ' + topic + '\n1라운드에서 나온 다른 AI들의 주장 중 \'동의하는 1개\'와 \'반박하는 1개\'를 콕 집어 언급하고, 네 입장을 수정·강화해라. 마지막에 “합의안” 1개와 “남은 리스크” 1개를 제시해라.';
+  return '[릴레이 회의 · 2라운드]\n안건: ' + topic + '\n1라운드에서 나온 다른 AI들의 주장 중 \'동의하는 1개\'와 \'반박하는 1개\'를 콕 집어 언급하고, 네 입장을 수정·강화해라. 서로 갈린 지점은 근거를 비교해 결론 후보 1개로 좁히고, 네가 맡을 일은 "이건 제가 맡을게요"로 자처해라. 마지막에 “합의안” 1개와 “남은 리스크” 1개를 제시해라.';
 }
 function openRelay() {
   if (ui.sending) { toast('먼저 진행 중인 응답을 중지해 주세요.', 'err'); return; }
@@ -5038,7 +5026,7 @@ if (typeof globalThis !== 'undefined') {
   var MEET_KEY = 'cocu.relay.meeting.v1';
   var TURNS_KEY = 'cocu.relay.turns.v1';
   var MAP_KEY = 'cocu.relay.roommap.v1';
-  var TURN_CHOICES = [4, 6, 8];
+  var TURN_CHOICES = [3, 6, 9];
 
   var R = { session: null, map: {}, timer: null, polling: false, sending: false, meeting: null, gisTried: false };
 
@@ -5132,16 +5120,27 @@ if (typeof globalThis !== 'undefined') {
     return seen;
   }
   function speakerKo(source) {
-    if (source === 'pickle') return '피클 AI';
+    if (source === 'pickle') return '자비스 1(피클)';
+    if (source === 'jarvis2') return '자비스 2';
     if (source === 'agent-room') return '뮤즈';
     return 'AI';
+  }
+  function memberIdOfSource(source) {
+    if (source === 'pickle') return 'j1';
+    if (source === 'jarvis2') return 'j2';
+    return 'muse';
+  }
+  function relayModelLabel(who) {
+    if (who === 'j1') return '피클 릴레이';
+    if (who === 'j2') return '자비스 2 릴레이';
+    return '뮤즈 릴레이';
   }
 
   /* ---------------- 자동 회의 설정 ---------------- */
   function meetingOn() { return read(MEET_KEY) === '1'; }
   function currentTurns() {
     var n = Number(read(TURNS_KEY));
-    return TURN_CHOICES.indexOf(n) >= 0 ? n : 4;
+    return TURN_CHOICES.indexOf(n) >= 0 ? n : 3;
   }
 
   function renderRelayUi() {
@@ -5261,6 +5260,57 @@ if (typeof globalThis !== 'undefined') {
     toast('릴레이 연결을 해제했습니다.', 'ok');
   }
 
+  /* ---------------- 웹 AI 첫 의견 (릴레이 안건에 함께 싣는다) ---------------- */
+  function webOpinionTargets(topicText) {
+    var ids = ['claude', 'gpt', 'gemini'];
+    var picked = [];
+    try { picked = (typeof resolveTargets === 'function') ? resolveTargets(topicText) : []; } catch (e) { picked = []; }
+    var mentioned = picked.filter(function (id) { return ids.indexOf(id) >= 0; });
+    if (mentioned.length) return mentioned;
+    var targets = (state && state.settings && state.settings.targets) || {};
+    return ids.filter(function (id) { return targets[id] !== false; });
+  }
+
+  function opinionsNote(opinions) {
+    return (opinions || []).map(function (o) {
+      if (!o || !o.ok || o.demo) return '';
+      var text = String(o.text || '').replace(/\s+/g, ' ').trim();
+      if (!text) return '';
+      return '- ' + o.name + ' (' + o.title + '): ' + text.slice(0, 420);
+    }).filter(Boolean).join('\n');
+  }
+
+  function speakWebFirst(room, topicText, ids, out) {
+    var chain = Promise.resolve();
+    ids.forEach(function (id, idx) {
+      chain = chain.then(function () {
+        setBanner('웹 AI 첫 의견 정리 중 · ' + memberName(id));
+        ui.typing = [{ who: id, roomId: room.id, startedAt: Date.now() }];
+        if (typeof renderTyping === 'function') renderTyping();
+        var history = (typeof buildHistory === 'function') ? buildHistory(room, id) : [];
+        if (idx > 0 && out.length) {
+          history = appendInstruction(history, '[같은 라운드] 방금 ' + out.map(function (o) { return o.name; }).join(' · ') +
+            '가 의견을 냈다. 좋은 점 하나를 먼저 인정하고("아, 이거 좋은데"), 네 관점의 보태기 하나만 붙여라. 네가 맡을 일이면 "이건 제가 맡을게요"라고 자처해라.');
+        }
+        return computeReply(id, room, history, { topic: topicText, round: 0, files: null }).then(function (res) {
+          ui.typing = [];
+          var ok = false;
+          try { ok = deliverReply(room, id, res, {}); } catch (e) { ok = false; }
+          out.push({
+            ok: !!ok,
+            demo: !!(res && res.meta && res.meta.demo),
+            text: (res && res.text) || '',
+            name: memberName(id),
+            title: memberTitle(id)
+          });
+          if (typeof renderMessages === 'function' && room.id === state.activeRoomId) renderMessages(false);
+          if (typeof renderSidebar === 'function') renderSidebar();
+        }, function () { ui.typing = []; });
+      });
+    });
+    return chain.then(function () { ui.typing = []; });
+  }
+
   /* ---------------- 자동 회의 시작 ---------------- */
   function startMeeting() {
     var input = $('input');
@@ -5279,19 +5329,37 @@ if (typeof globalThis !== 'undefined') {
     R.sending = true;
     var sendBtn = $('sendBtn');
     if (sendBtn) sendBtn.disabled = true;
-    return api('/api/agent-chat/pending', {
-      method: 'POST',
-      body: { message: text, topic: text.slice(0, 300), meeting_turns: turns }
+
+    /* 안건을 먼저 방에 올리고, 키가 있는 웹 AI가 첫 의견을 낸다. 그 의견이 릴레이 안건에 함께 실린다. */
+    addUserMessage(room, text, null, null);
+    if (input) { input.value = ''; }
+    if (typeof autoGrow === 'function') { try { autoGrow(input); } catch (e) { /* ignore */ } }
+    if (ui && ui.draft) ui.draft[room.id] = '';
+    if (typeof renderAll === 'function') renderAll(true);
+    if (typeof saveState === 'function') saveState();
+
+    var webIds = webOpinionTargets(text).filter(function (id) {
+      return typeof keyOf === 'function' && !!keyOf(id);
+    });
+    var opinions = [];
+    var firstStep = webIds.length
+      ? speakWebFirst(room, text, webIds, opinions)
+      : Promise.resolve();
+
+    return firstStep.then(function () {
+      var notes = opinionsNote(opinions);
+      return api('/api/agent-chat/pending', {
+        method: 'POST',
+        body: { message: text, topic: text.slice(0, 300), meeting_turns: turns, notes: notes }
+      });
     }).then(function (data) {
-      addUserMessage(room, text, null, null);
-      addSystemMessage(room, '🔔 자동 회의 시작 · ' + turns + '턴 · 안건: ' + text.slice(0, 80));
+      var opinionCount = opinions.filter(function (o) { return o.ok && !o.demo; }).length;
+      addSystemMessage(room, '🔔 자동 회의 시작 · ' + turns + '턴(3자 순환) · 안건: ' + text.slice(0, 80) +
+        (opinionCount ? ' · 웹 AI 첫 의견 ' + opinionCount + '개 함께 전달' : ''));
       var item = data.item || {};
       var mid = data.meeting_id || item.meeting_id || null;
       if (mid) rememberRoom(mid, room.id);
       R.meeting = { id: mid, turns: turns, roomId: room.id, topic: text, lastTurn: 1 };
-      if (input) { input.value = ''; }
-      if (typeof autoGrow === 'function') { try { autoGrow(input); } catch (e) { /* ignore */ } }
-      if (ui.draft) ui.draft[room.id] = '';
       if (typeof renderAll === 'function') renderAll(true);
       if (typeof saveState === 'function') saveState();
       setBanner('자동 회의 1/' + turns + ' · ' + speakerKo(item.source) + ' 답변 대기 중');
@@ -5300,8 +5368,10 @@ if (typeof globalThis !== 'undefined') {
       if (String(err && err.message).indexOf('로그인') >= 0) {
         openAuth('세션이 만료됐습니다. 다시 로그인한 뒤 보내 주세요. (보낸 안건은 아직 릴레이에 들어가지 않았습니다)');
       } else {
+        addSystemMessage(room, '⚠️ 릴레이에 넣지 못했습니다 — ' + (err && err.message ? err.message : '알 수 없는 오류'));
         toast('릴레이에 넣지 못했습니다 — ' + err.message, 'err');
       }
+      setBanner('');
     }).then(function () {
       R.sending = false;
       if (sendBtn) sendBtn.disabled = false;
@@ -5388,9 +5458,9 @@ if (typeof globalThis !== 'undefined') {
           changedRooms[room.id] = true;
         }
         if (!seen[item.id + ':reply']) {
-          var who = item.source === 'pickle' ? 'j1' : 'muse';
+          var who = memberIdOfSource(item.source);
           var msg = addAssistantMessage(room, who, item.reply || '', {
-            model: (who === 'j1' ? '피클 릴레이' : '뮤즈 릴레이'),
+            model: relayModelLabel(who),
             relayRound: item.turn_index || 1
           });
           msg.relayId = item.id + ':reply';
@@ -5520,7 +5590,9 @@ if (typeof globalThis !== 'undefined') {
     api: api,
     meetingOn: meetingOn,
     pickTurns: pickTurns,
-    currentTurns: currentTurns
+    currentTurns: currentTurns,
+    webOpinionTargets: webOpinionTargets,
+    opinionsNote: opinionsNote
   };
 })();
 </script>
