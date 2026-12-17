@@ -1249,6 +1249,10 @@ var TEAM = [
     title: 'COO · 실행총괄실장', api: false,
     lens: '오늘 실제로 굴리려면 일정·메일·결제·증빙에서 뭐가 막히나?',
     color: '#6E82A0' },
+  { id: 'j2', name: '자비스 2', animal: '흰 고양이', badge: '현장',
+    title: '현장운영 매니저', api: false,
+    lens: '세컨폰·외부 전달 쪽에서 빠진 자료나 바로 백업할 건 없나?',
+    color: '#B4788C' },
   { id: 'claude', name: '클로드', animal: '여우', badge: 'CPO·서기',
     title: 'CPO · 전략기획·문서 총괄 & 회의 서기', api: true,
     lens: '사업계획서·특허·법적 논리 구조로 보면 근거와 설득력이 탄탄한가?',
@@ -1261,10 +1265,6 @@ var TEAM = [
     title: 'CDO · 리서치·비주얼 총괄', api: true,
     lens: '시장·경쟁사·영상/이미지 트렌드로 보면 지금 먹히는 포맷은 뭔가?',
     color: '#2C63D6' },
-  { id: 'j2', name: '자비스 2', animal: '흰 고양이', badge: '현장',
-    title: '현장운영 매니저', api: false,
-    lens: '세컨폰·외부 전달 쪽에서 빠진 자료나 바로 백업할 건 없나?',
-    color: '#B4788C' },
   { id: 'k1', name: '키링 1', animal: '판다', badge: '컨시어지',
     title: '컨시어지 팀장', api: false,
     lens: '대표님 일상·이동·예약 중 당장 손 덜어드릴 건 뭔가?',
@@ -1284,7 +1284,7 @@ var TEAM = [
 ];
 var TEAM_BY_ID = {};
 TEAM.forEach(function (t) { TEAM_BY_ID[t.id] = t; });
-var TEAM_AI_IDS = ['j1', 'claude', 'gpt', 'gemini', 'j2', 'k1', 'k2', 'muse'];
+var TEAM_AI_IDS = ['j1', 'j2', 'claude', 'gpt', 'gemini', 'k1', 'k2', 'muse'];
 var SIM_IDS = ['j1', 'j2', 'k1', 'k2', 'muse'];
 
 /* ---------- 자비스·키링 직책 페르소나 — 연결된 AI 엔진을 빌려 이 직책으로 답한다 ---------- */
