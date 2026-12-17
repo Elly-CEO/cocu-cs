@@ -490,6 +490,7 @@ html[data-theme="light"] .send{background:linear-gradient(145deg,#C9A45F,#A98544
   display:flex;gap:4px;overflow-x:auto;padding:8px 14px 6px;
   border-bottom:1px solid var(--line-soft);background:var(--panel);
   scrollbar-width:none;-ms-overflow-style:none;
+  max-height:110px;transition:max-height .22s ease,opacity .18s ease,padding .22s ease,border-width .22s ease;
 }
 .teamstrip::-webkit-scrollbar{display:none}
 .tm{
@@ -514,8 +515,16 @@ html[data-theme="light"] .send{background:linear-gradient(145deg,#C9A45F,#A98544
   display:flex;align-items:center;gap:6px;padding:6px 14px;
   background:var(--panel-2);border-bottom:1px solid var(--line-soft);overflow-x:auto;
   scrollbar-width:none;
+  max-height:56px;transition:max-height .22s ease,opacity .18s ease,padding .22s ease,border-width .22s ease;
 }
 .projectrow::-webkit-scrollbar{display:none}
+.main.compact-top .topbar{padding:6px 12px}
+.main.compact-top .room-head .sub{display:none}
+.main.compact-top .teamstrip,
+.main.compact-top .projectrow{
+  max-height:0;padding-top:0;padding-bottom:0;border-bottom-width:0;
+  opacity:0;pointer-events:none;overflow:hidden;
+}
 .pr-l{font-size:9.5px;font-weight:800;letter-spacing:.12em;color:var(--muted);white-space:nowrap}
 .pr-chip{
   display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);
@@ -2769,6 +2778,22 @@ function scrollToBottom(force) {
   if (!el) return;
   if (force) el.scrollTop = el.scrollHeight;
 }
+(function bindCompactTop() {
+  var el = $('#messages');
+  var main = document.querySelector('.main');
+  if (!el || !main) return;
+  var ticking = false;
+  el.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      var y = el.scrollTop;
+      if (y > 40) main.classList.add('compact-top');
+      else if (y < 12) main.classList.remove('compact-top');
+    });
+  }, { passive: true });
+})();
 function demoNoticeHTML() {
   var partial = hasAnyKey();
   var text = partial
