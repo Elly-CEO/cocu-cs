@@ -526,11 +526,33 @@ html[data-theme="light"] .send{background:linear-gradient(145deg,#C9A45F,#A98544
 .projectrow::-webkit-scrollbar{display:none}
 .main.compact-top .topbar{padding:6px 12px}
 .main.compact-top .room-head .sub{display:none}
+.main.compact-top .meeting-stage,
 .main.compact-top .teamstrip,
 .main.compact-top .projectrow{
-  max-height:0;padding-top:0;padding-bottom:0;border-bottom-width:0;
+  max-height:0;padding-top:0;padding-bottom:0;margin-top:0;margin-bottom:0;border-bottom-width:0;
   opacity:0;pointer-events:none;overflow:hidden;
 }
+.meeting-stage{
+  display:flex;align-items:center;gap:10px;padding:6px 14px;
+  background:linear-gradient(90deg,var(--panel-2),var(--panel));
+  border-bottom:1px solid var(--line-soft);cursor:pointer;
+  max-height:92px;transition:max-height .22s ease,opacity .18s ease,padding .22s ease,border-width .22s ease;
+}
+.meeting-stage:hover{background:var(--brand-soft)}
+.ms-thumb{width:92px;height:62px;border-radius:10px;overflow:hidden;border:1px solid var(--line);flex:none;background:#f5efe6;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.ms-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ms-info{min-width:0;flex:1}
+.ms-title{font-size:12px;font-weight:800;color:var(--text);display:flex;align-items:center;gap:6px}
+.ms-dot{width:7px;height:7px;border-radius:50%;background:#35a853;box-shadow:0 0 0 3px rgba(53,168,83,.18);flex:none}
+.ms-sub{font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms-zoom{font-size:11px;font-weight:750;color:var(--brand);background:var(--brand-soft);border:1px solid var(--brand-line);border-radius:999px;padding:4px 9px;white-space:nowrap;flex:none}
+.ms-modal{position:fixed;inset:0;z-index:80;background:rgba(24,20,16,.72);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}
+.ms-modal.open{display:flex}
+.ms-card{background:var(--panel);border-radius:20px;max-width:680px;width:100%;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35);border:1px solid var(--line)}
+.ms-card img{width:100%;display:block;max-height:72vh;object-fit:contain;background:#f5efe6}
+.ms-card-foot{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;gap:10px}
+.ms-card-foot b{font-size:13.5px;color:var(--text)}
+.ms-card-foot span{font-size:11.5px;color:var(--muted)}
 .pr-l{font-size:9.5px;font-weight:800;letter-spacing:.12em;color:var(--muted);white-space:nowrap}
 .pr-chip{
   display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);
@@ -885,6 +907,15 @@ body.dragging-files .dropzone{display:grid}
       </div>
     </header>
 
+    <div class="meeting-stage" id="meetingStage" role="button" tabindex="0" aria-label="3D 코쿠 회의실 크게 보기">
+      <div class="ms-thumb"><img src="meeting-room-3d.jpg" alt="코쿠 3D 회의실"></div>
+      <div class="ms-info">
+        <div class="ms-title"><span class="ms-dot"></span><span>코쿠 3D 회의실 · AI 8명 모임</span></div>
+        <div class="ms-sub">눌러서 크게 보기 · 스크롤하면 쏙 접혀요</div>
+      </div>
+      <span class="ms-zoom">크게 🔍</span>
+    </div>
+
     <div class="teamstrip" id="teamStrip" aria-label="팀 멤버 · 누르면 직책과 관점"></div>
     <div class="projectrow" id="projectRow" aria-label="프로젝트 선택"></div>
 
@@ -1040,6 +1071,16 @@ body.dragging-files .dropzone{display:grid}
 </aside>
 
 <!-- ================= RELAY MODAL ================= -->
+<div class="ms-modal" id="meetingRoomModal" role="dialog" aria-modal="true" aria-label="코쿠 3D 회의실">
+  <div class="ms-card">
+    <img src="meeting-room-3d.jpg" alt="코쿠 3D 회의실 — AI 8명 회의 중">
+    <div class="ms-card-foot">
+      <div><b>코쿠 3D 회의실</b><br><span>자비스 1·2 · 클로드 · GPT · 제미나이 · 키링 1·2 · 뮤즈</span></div>
+      <button type="button" class="btn btn-sm btn-primary" id="meetingRoomClose">닫기</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal" id="relayModal" role="dialog" aria-modal="true" aria-labelledby="relayTitle">
   <div class="modal-card">
     <div class="modal-head">
@@ -4637,6 +4678,13 @@ function bindEvents() {
   });
 
   /* 팀 멤버 카드 */
+  var mStage = $('#meetingStage'), mModal = $('#meetingRoomModal'), mClose = $('#meetingRoomClose');
+  if (mStage && mModal) {
+    mStage.addEventListener('click', function () { mModal.classList.add('open'); });
+    mStage.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mModal.classList.add('open'); } });
+    if (mClose) mClose.addEventListener('click', function () { mModal.classList.remove('open'); });
+    mModal.addEventListener('click', function (e) { if (e.target === mModal) mModal.classList.remove('open'); });
+  }
   $('#teamStrip').addEventListener('click', function (e) {
     var b = e.target.closest('[data-member]');
     if (!b) return;
