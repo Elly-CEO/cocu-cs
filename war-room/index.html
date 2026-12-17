@@ -2813,14 +2813,29 @@ function scrollToBottom(force) {
   var main = document.querySelector('.main');
   if (!el || !main) return;
   var ticking = false;
+  var lastY = el.scrollTop || 0;
+  var lockUntil = 0;
   el.addEventListener('scroll', function () {
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(function () {
       ticking = false;
       var y = el.scrollTop;
-      if (y > 40) main.classList.add('compact-top');
-      else if (y < 12) main.classList.remove('compact-top');
+      var dy = y - lastY;
+      lastY = y;
+      var now = Date.now();
+      if (y < 12) {
+        main.classList.remove('compact-top');
+        return;
+      }
+      if (now < lockUntil) return;
+      if (dy < -36 && main.classList.contains('compact-top')) {
+        main.classList.remove('compact-top');
+        lockUntil = now + 280;
+      } else if (y > 40 && dy > 10 && !main.classList.contains('compact-top')) {
+        main.classList.add('compact-top');
+        lockUntil = now + 280;
+      }
     });
   }, { passive: true });
 })();
