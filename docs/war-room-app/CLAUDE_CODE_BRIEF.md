@@ -150,6 +150,26 @@ window.POCKET_OFFICE_META = {
     { id: 'pickle',  name: '피클',  sourceKey: 'pickle',  character: 'j1',   roleTitle: '개인 비서 · 실행총괄' },
     { id: 'muse',    name: '뮤즈',  sourceKey: 'muse',    character: 'muse', roleTitle: '막내 · 최종 교차검증(팩트체크)' },
     { id: 'keyring', name: '키링',  sourceKey: 'keyring', character: 'k1',   roleTitle: '컨시어지 · 대외지원' }
+  ],
+  // 동물 캐릭터 10종 (기존 8종 + 신규 샴 고양이·다람쥐)
+  characters: [
+    { id: 'j2',    name: '하얀 고양이' }, { id: 'claude', name: '여우' }, { id: 'j1', name: '허스키' },
+    { id: 'gpt',   name: '비글' },       { id: 'gemini', name: '회색 토끼' }, { id: 'k1', name: '판다' },
+    { id: 'k2',    name: '수달' },       { id: 'muse',   name: '앵무새' },
+    { id: 'sham',  name: '샴 고양이' },  { id: 'squirrel',    name: '다람쥐' }
+  ],
+  // 캐릭터 옷(스웨터) 색 팔레트 — 한 팀 안에서 같은 동물도 색으로 구분
+  sweaterColors: [
+    { id: 'cream', name: '크림', hex: '#F3E7CF' }, { id: 'gold', name: '골드', hex: '#A98544' },
+    { id: 'mint', name: '민트', hex: '#8FD3C0' }, { id: 'sky', name: '하늘', hex: '#8BB8E8' },
+    { id: 'rose', name: '로즈', hex: '#E8A0A8' }, { id: 'lavender', name: '라벤더', hex: '#B6A2E0' },
+    { id: 'charcoal', name: '차콜', hex: '#3A3A3C' }, { id: 'coral', name: '코럴', hex: '#F08A6C' }
+  ],
+  // 사무실 3D 테마 3종 — 기본은 따뜻한 오두막(cozy, 동화풍)
+  officeThemes: [
+    { id: 'cozy', name: '따뜻한 오두막', desc: '동화풍 기본 톤 · 크림·골드·나무', media: 'assets/meeting-room-3d.mp4', poster: 'assets/meeting-room-3d.jpg' },
+    { id: 'mono', name: '블랙 & 화이트 모던', desc: '세련된 미니멀 오피스', media: 'assets/meeting-room-mono.mp4', poster: 'assets/meeting-room-mono.jpg' },
+    { id: 'sf',   name: 'SF 홀로그램 오피스', desc: '미래형 홀로그램·우주 오피스', media: 'assets/meeting-room-sf.mp4', poster: 'assets/meeting-room-sf.jpg' }
   ]
 };
 ```
@@ -191,7 +211,8 @@ window.POCKET_OFFICE_META = {
   id: 'claude',                 // 슬롯 id = 'claude'|'gpt'|'gemini'|'pickle'|'muse'|'keyring'
   kind: 'byok',                 // 'byok' | 'external'
   engine: 'claude',             // byok: PROVIDERS의 키. external: 사용자가 고른 표현('relay'|'webhook'|'openai-compatible'는 settings.external에)
-  characterId: 'claude',        // AVATARS 키 (fox, beagle, rabbit, husky, parrot, panda, otter, j2(흰 고양이), …)
+  characterId: 'claude',        // 캐릭터 10종 중 하나 (claude(여우), gpt(비글), gemini(토끼), j2(하얀 고양이), j1(허스키), k1(판다), k2(수달), muse(앵무새), sham(샴 고양이), squirrel(다람쥐))
+  sweaterColor: 'gold',         // 스웨터 색 팔레트 id (META.sweaterColors)
   name: '클로드',                // 유저가 바꿀 수 있음 (온보딩 S4)
   roleTitle: '전략기획·문서 & 회의 서기',   // 유저가 바꿀 수 있음 (온보딩 S5)
   rolePrompt: '…',              // 직책 시스템 프롬프트. 비우면 기본 프롬프트
@@ -215,9 +236,32 @@ window.POCKET_OFFICE_META = {
 - `TEAM_AI_IDS`, `SIM_IDS`, `targets` 기본값을 6슬롯 기준으로. `DEFAULT_SETTINGS.targets = { claude:true, gpt:true, gemini:true, pickle:false, muse:false, keyring:false }`.
 - `PROVIDERS`는 BYOK 3종만 유지. 기존 `SIM_PERSONAS`는 위 3개 external 슬롯의 기본 `rolePrompt`로 옮긴다(일반 문구로).
 - 옛 상태 마이그레이션(대표님 기기 등): `j1 → pickle`, `muse → muse`, `j2·k1·k2 → keyring`(발언 이력의 `who`도 매핑해서 표시). `cocu_war_room_v1`이 있으면 1회 복사.
-- 팀원 편집 UI: 설정 서랍의 `팀 카드`(`renderTeamCards`, 3174)에서 **캐릭터·이름·직책·참여 토글**을 편집할 수 있게 한다(기존 `memberModal` 확장).
+- 팀원 편집 UI: 설정 서랍의 `팀 카드`(`renderTeamCards`, 3174)에서 **캐릭터(10종)·스웨터 색·이름·직책·참여 토글**을 편집할 수 있게 한다(기존 `memberModal` 확장).
+- 아바타 렌더 헬퍼 `avatarOf(member)`는 `characterId`와 `sweaterColor`를 읽는다. 스웨터 색은 (a) 스웨터 레이어 SVG/PNG가 있으면 그 레이어만 색변경, (b) 없으면 아바타 테두리·리본 배지에 반영(아래 Task 3-1).
 
-**AI 엔진 목록(온보딩 S2·설정 공통)**: 기본 BYOK 3종(Claude·GPT·Gemini) + 외부 슬롯 3종(피클·뮤즈·키링). 외부 슬롯 카드에는 `내 비서 연결` 배지와 "고급 설정에서 연결" 안내.
+### Task 3-1 — 캐릭터 10종 · 스웨터 색 · 사무실 3D 테마 3종 (확정 — 대표님 지시 2026-12-20)
+
+**A. 동물 캐릭터 10종**
+- 기본 8종: 기존 `AVATARS`의 `j2`(하얀 고양이)·`claude`(여우)·`j1`(허스키)·`gpt`(비글)·`gemini`(회색 토끼)·`k1`(판다)·`k2`(수달)·`muse`(앵무새) 그대로.
+- 신규 2종: **`sham`(샴 고양이)**, **`squirrel`(다람쥐)** — 같은 부드러운 3D/동화 톤의 일러스트(SVG/PNG) 또는 이모지 폴백(🐱·🐿️). 
+- `META.characters` 배열을 유일한 목록으로 삼고, 온보딩 S3·설정 팀원 편집·팀 카드가 같은 목록을 읽는다.
+
+**B. 스웨터 색 변경**
+- 저장: 각 팀원 객체의 `sweaterColor`(팔레트 id). 색 팔레트는 `META.sweaterColors` 8색 기본(크림·골드·민트·하늘·로즈·라벤더·차콜·코럴).
+- 표현: 가장 정석은 **캐릭터 레이어 분리** — 기본 그림(머리·얼굴·몸) + **스웨터 레이어**(SVG `fill` 또는 PNG + CSS `mask`로 색입힘). 레이어 아트가 없으면 1단계에서는 아바타 링/리본 배지와 캐릭터 카드의 스웨터 스와치로 표시하고, data에는 항상 `sweaterColor`를 저장해 나중에 레이어 아트만 얹으면 되게 한다. 색 고르는 즉시 미리보기·말풍선 아바타·팀 카드에 반영.
+- 같은 동물이 팀에 둘 이상 있어도 스웨터 색으로 구분되게.
+
+**C. 사무실 3D 테마 3종 (분위기 전환)**
+| id | 이름 | 분위기 | 1단계 구현 |
+|---|---|---|---|
+| `cozy` (**기본**) | 따뜻한 오두막 | 현재 동화풍 기본 톤(크림·골드·나무·따뜻한 조명) | 기존 `assets/meeting-room-3d.jpg/.mp4` 그대로 |
+| `mono` | 블랙 & 화이트 모던 | 세련된 미니멀 오피스(흑백·아이보리·실선) | 새 이미지/영상 파일이 있으면 그것을, 없으면 기존 영상에 흑백·아이보리 프레임 오버레이로 구현 |
+| `sf` | SF 홀로그램 오피스 | 미래형 홀로그램·우주(딥 네이비·네온 시안·보라·별) | 새 이미지/영상 또는 우주 그라데이션 + 스파클·홀로그램 레이어 |
+
+- 저장: `state.settings.officeTheme`(기본 `'cozy'`). 선택 위치: **온보딩 S1 하단 “회의실 분위기 바꾸기” 칩**과 **설정 → 사무실 테마**.
+- 적용 범위: 메인 상단 3D 회의실 스테이지·큰 모달·온보딩 S1 배경까지. **앱 UI의 밝음 크림·골드 기본 테마는 그대로 유지**(테마를 바꿔도 앱 전체가 다크로 바뀌지 않는다).
+- 저사양 배려: `preload="metadata"`·포스터(jpg) 먼저·영상 실패 시 포스터/ CSS 배경 폴백.
+- `sw.js` precache 목록에 3개 테마의 포스터(및 사용 시 영상) 포함.
 
 ### Task 4 — 외부 에이전트 슬롯 (`src/external-agents.js`, 신규)
 
@@ -268,17 +312,17 @@ window.POCKET_OFFICE_META = {
 첫 실행에서 `state.settings.onboardingV`가 없으면 **전체 화면 오버레이**(`#onboardingRoot`, z-index 최상위)를 띄운다. **S1에서 키 입력칸을 절대 보여 주지 않는다.**
 
 **S1 — 3D 회의실 입장**
-- 배경: `assets/meeting-room-3d.mp4` (autoplay muted loop playsinline, `poster="assets/meeting-room-3d.jpg"`, 저사양 시 jpg만). 화면 가득 + 따뜻한 크림/골드 그라데이션 오버레이.
+- 배경: `assets/meeting-room-3d.mp4` (autoplay muted loop playsinline, `poster="assets/meeting-room-3d.jpg"`, 저사양 시 jpg만). 화면 가득 + 따뜻한 크림/골드 그라데이션 오버레이. **기본은 `cozy`(따뜻한 오두막) 테마.** 하단 작은 “회의실 분위기 바꾸기” 칩으로 `cozy / mono / sf` 3종을 미리 보며 고를 수 있음(앱 UI는 밝음 기본 유지).
 - 문구: `META.name` / `META.tagline` / "여기는 직책이 있는 AI 친구들이 모여 회의하는 방이에요."
 - 버튼: **[우리 회의실 꾸미러 들어가기]** → S2. 작은 링크 "이미 쓰던 회의실이 있어요 →" → 설정(키 연결)으로 이동/온보딩 완료 처리.
 
-**S2~S5 — 팀원 만들기 (1~3명 반복, 순서 고정: ①엔진 → ②캐릭터 → ③이름 → ④직책)**
+**S2~S5 — 팀원 만들기 (1~3명 반복, 순서 고정: ①엔진 → ②캐릭터(동물 10종 + 스웨터 색) → ③이름 → ④직책)**
 
 | 스텝 | 제목 | 내용 | 구현 포인트 |
 |---|---|---|---|
 | S2 | **① AI 엔진 고르기** | "첫 번째 팀원의 머리가 될 AI를 골라 주세요." 카드 6장: Claude / GPT / Gemini(추천) + 피클 / 뮤즈 / 키링(`내 비서 연결` 배지). 카드마다 기본 캐릭터 미리보기·한 줄 특징 | 선택값 → `draft.engine`. 추천 기본: 1번째=claude, 2번째=gpt, 3번째=gemini |
-| S3 | **② 캐릭터 고르기** | "이 아이의 얼굴을 골라 주세요." 기존 `AVATARS`(여우·비글·회색 토끼·허스키·앵무새·판다·수달·흰 고양이) 크게 표시 + **샴 고양이** 신규. 탭 시 살짝 통통 튀는 CSS 애니메이션 | AVATARS의 dataURL 재사용. 샴 고양이는 같은 톤의 일러스트/이모지 폴백(🐱)으로 추가; 이름 `sham` |
-| S4 | **③ 이름 정하기** | "이 아이의 이름을 지어 주세요." 기본값(예: "여우", "루나", "샴"). 캐릭터 미리보기 | 1~16자, 빈 값이면 기본값. `draft.name` |
+| S3 | **② 캐릭터 고르기 (동물 10종 + 스웨터 색)** | "이 아이의 얼굴과 옷을 골라 주세요." **동물 캐릭터 10종**(하얀 고양이·여우·허스키·비글·회색 토끼·판다·수달·앵무새 + **샴 고양이·다람쥐**) 크게 표시 + 아래 **스웨터 색 팔레트**(`META.sweaterColors`). 탭 시 살짝 통통 튀는 CSS 애니메이션, 색 선택 즉시 미리보기 반영 | `META.characters`·`META.sweaterColors` 사용. 샴·다람쥐는 같은 톤 일러스트 또는 이모지 폴백(🐱·🐿️). `draft.characterId`, `draft.sweaterColor`. 표현 방법은 Task 3-1 B |
+| S4 | **③ 이름 정하기** | "이 아이의 이름을 지어 주세요." 기본값(예: "여우", "루나", "샴", "다람쥐"). 캐릭터 미리보기(고른 스웨터 색 포함) | 1~16자, 빈 값이면 기본값. `draft.name` |
 | S5 | **④ 직책 정하기** | "이 아이는 회의에서 무슨 일을 하나요?" 예시 칩: `너는 기획팀장이야` · `너는 카피라이터야` · `너는 리서처야` · `너는 팩트체커야` · `너는 실행 매니저야` + 직접 입력. 한 줄 설명·말투 미리보기 | 선택/입력 → `draft.roleTitle` + `rolePrompt`(`역할: {직책}. 카카오톡 단톡방 말투로 2~4문장…`) |
 
 - 1명 완성 후: **[추천 팀원 2명 더 만들기]** (자동으로 gpt·gemini 추천값 채움, 필요하면 유저가 수정) / **[이 1명으로 시작하기]**.
@@ -358,7 +402,7 @@ window.POCKET_OFFICE_META = {
 ### Task 8 — 저장·데이터
 
 - `STORAGE_KEY` → `META.storageKey`(`pocket_office_v1`). `loadState()`에서 `META.legacyStorageKeys`가 있으면 한 번 이관(없으면 건너뜀).
-- `DEFAULT_SETTINGS`에 추가: `onboardingV: 0`, `onboardingDoneAt: 0`, `team: []`, `external: {pickle:{…}, muse:{…}, keyring:{…}}`, `selectedProviderTab`.
+- `DEFAULT_SETTINGS`에 추가: `onboardingV: 0`, `onboardingDoneAt: 0`, `team: []`, `external: {pickle:{…}, muse:{…}, keyring:{…}}`, `selectedProviderTab`, `officeTheme: 'cozy'`, `awakeningSound: true`.
 - `buildBackup()`(4183)이 **키와 외부 슬롯의 apiKey를 포함하지 않는지** 확인(현재 키 제외는 확인됨 — `external.*.apiKey`도 반드시 제외).
 - `handleImportFile()`(4386): 백업 병합 시 키는 절대 덮어쓰지 않기.
 - 설정에 **[모든 데이터 지우기]** 추가: `localStorage`의 `META.storageKey`(및 레거시 키)·IndexedDB `pocket-office-files` 삭제 → 새로고침. 확인 다이얼로그 필수. (`#wipeKeys`는 키만 삭제 — 유지)
@@ -377,9 +421,9 @@ window.POCKET_OFFICE_META = {
 
 - 기본 테마 `light` 유지(따뜻한 크림·골드). `data-theme="dark"`는 설정 토글로만.
 - 온보딩 CSS는 기존 토큰(`--bg`, `--panel`, `--brand`, `--radius` 등)을 재사용하고, 큰 라운드(20px+)·부드러운 그림자·따뜻한 그라데이션·귀여운 말풍선을 유지.
-- 3D 회의실(`meeting-room-3d.mp4`)은 온보딩 S1과 메인 상단 스테이지에서 그대로 사용. 저사양 배려: `preload="metadata"`, `poster`, 실패 시 jpg.
+- 3D 회의실(`meeting-room-3d.mp4`)은 온보딩 S1과 메인 상단 스테이지에서 그대로 사용. 저사양 배려: `preload="metadata"`, `poster`, 실패 시 jpg. **사무실 테마 3종**(`cozy` 기본 / `mono` / `sf`)을 설정·S1에서 전환(Task 3-1 C) — 테마를 바꿔도 앱 UI는 밝음 크림·골드 유지.
 - 모바일 우선: 360px 폭에서 가로 스크롤 0, 터치 영역 48px 이상, `env(safe-area-inset-*)` 패딩.
-- 새 캐릭터(샴 고양이 등)는 기존 아바타와 같은 부드러운 3D/동화 톤. 사진·실사 금지.
+- 새 캐릭터(샴 고양이·다람쥐 등 10종)는 기존 아바타와 같은 부드러운 3D/동화 톤. 사진·실사 금지. 스웨터 색은 따뜻한 오두막 테마의 크림·골드와 어울리는 파스텔 위주.
 
 ### Task 11 — 회귀 체크리스트·QA (통과 전에는 완료 아님)
 
@@ -399,7 +443,9 @@ grep -n "storageKey\|localStorage" index.html src/*.js | head -30
 ```
 
 **손으로 확인할 것**
-- [ ] 첫 실행(키 없음): S1 3D 회의실 → S2~S5 팀원(엔진→캐릭터→이름→직책) → S6 체험용 봇 회의 + 임시 자동 회의록 → S7 "앞으로 이렇게 진행됩니다…" + "생명력 불어넣기" 카피 → S8 1·2·3 튜토리얼 → S9. **S1~S7에 키 입력칸 없음.**
+- [ ] 첫 실행(키 없음): S1 3D 회의실 → S2~S5 팀원(엔진→캐릭터(10종+스웨터 색)→이름→직책) → S6 체험용 봇 회의 + 임시 자동 회의록 → S7 "앞으로 이렇게 진행됩니다…" + "생명력 불어넣기" 카피 → S8 1·2·3 튜토리얼 → S9. **S1~S7에 키 입력칸 없음.**
+- [ ] 캐릭터 10종(하얀 고양이·여우·허스키·비글·토끼·판다·수달·앵무새·**샴 고양이**·**다람쥐**) 선택 가능, **스웨터 색** 변경이 미리보기·아바타·팀 카드에 반영·저장됨. 같은 동물 둘도 색으로 구분.
+- [ ] 사무실 3D 테마 3종: 기본 `cozy`(따뜻한 오두막·동화풍) → 설정/S1에서 `mono`(블랙 & 화이트 모던)·`sf`(SF 홀로그램·우주)로 전환되고 스테이지·모달 배경이 바뀜. **앱 UI는 밝음 크림·골드 유지**(다크로 강제 안 됨). 새로고침 후 선택 유지(`officeTheme`).
 - [ ] [나중에 할게요]로도 메인 진입 가능. 다시 열면 온보딩이 반복되지 않음.
 - [ ] 키 없음: `체험용 봇 모드` 배지, 캐릭터가 **흐릿하고 탁한 눈(.is-bot)**, 정해진 대사, 같은 질문엔 같은 답. 스크립트 밖 질문엔 안내+키 연결 버튼.
 - [ ] 키 연결 성공 순간: **각성 연출** — 고개 들기·초롱초롱한 눈·환한 웃음 모션 + 스파클 + '뾰로롱' 사운드(끄기 가능) + 첫인사 *"반가워요! 생명력을 불어넣어 줘서 고마워요, 이제 진짜 같이 일해요!"*, 이후 `.is-awake`·`생명력 ON` 유지.
@@ -419,7 +465,7 @@ grep -n "storageKey\|localStorage" index.html src/*.js | head -30
 
 ### Task 12 — 커밋·보고
 
-- 새 저장소(또는 새 폴더)에서 작업 브랜치 `feat/pwa-v1`으로 커밋. 커밋은 작게(골격 → de-branding → 6-AI → external-agents → onboarding → bot → PWA → QA).
+- 새 저장소(또는 새 폴더)에서 작업 브랜치 `feat/pwa-v1`으로 커밋. 커밋은 작게(골격 → de-branding → 6-AI → 캐릭터 10종·스웨터·사무실 테마 3종 → external-agents → onboarding → awakening → bot → PWA → QA).
 - 작업 완료 보고에 적을 것: 저장소·브랜치·커밋, 로컬 실행 방법, 1단계 구현범위, 아직 안 한 것(2단계 Capacitor·AdMob·스킨·스토어), 남은 사용자 결정(문의 메일·개인정보처리방침 URL, 로고·아이콘 최종, 외부 슬롯 안내 문구).
 - **하지 말 것**: `cocu-cs` `gh-pages` 푸시, Vercel 재배포, `ai-office-relay` 변경, 실제 API 키 커밋, 2단계(Capacitor/AdMob) 선행 작업.
 
@@ -443,5 +489,6 @@ grep -n "storageKey\|localStorage" index.html src/*.js | head -30
 3. 키를 넣는 순간 같은 방에서 진짜 AI가 맥락을 읽고 답하는 대비가 보인다.
 4. AI 6종 구조(기본 BYOK 3 + 외부 슬롯 3)가 데이터·UI·설정에 반영되고, 외부 슬롯은 고급 설정에서 웹훅/릴레이/커스텀 엔드포인트로 연결할 수 있다.
 5. 앱 이름·로고·컬러가 `config/app-meta.js`만으로 바뀐다(확정 이름 `포켓 오피스 (Pocket Office)`).
+5-1. 캐릭터 10종 + 스웨터 색 변경, 사무실 3D 테마 3종(기본 따뜻한 오두막) 전환이 동작한다.
 6. PWA 설치·오프라인 껍데기 동작, 데이터는 전부 기기에만.
 7. 기존 `cocu-cs` `gh-pages`·CS 센터·`ai-office-relay`에 아무 변경이 없다.
