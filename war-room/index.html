@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-theme="light" data-wide>
+<html lang="ko" data-theme="light" data-wide data-room-theme="bw">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -857,6 +857,137 @@ body.dragging-files .dropzone{display:grid}
   .relay-switch{font-size:11.5px}
   .relay-pill{font-size:11px;padding:4px 7px}
 }
+
+/* ============================================================
+   3D 회의실 테마 — B&W 모던(기본) · 베이지(기본) · 따뜻한 오두막 · SF 미래형
+   html[data-room-theme] 변수가 회의실 스테이지·테마 바·크게 보기 모달 색을 바꾼다.
+   본문·말풍선 색(--text, --bg, --brand …)은 건드리지 않는다.
+   ============================================================ */
+html[data-room-theme="bw"]{
+  --room-surface:#F4F4F2; --room-surface-2:#E8E8E5; --room-border:#CFCFCB;
+  --room-ink:#1A1A19; --room-ink-2:#484844;
+  --room-accent:#1F1F1E; --room-accent-ink:#1C1C1B;
+  --room-accent-soft:rgba(31,31,30,.08); --room-accent-line:rgba(31,31,30,.34);
+  --room-thumb-bg:#ECECE9; --room-card:#FFFFFF; --room-modal-bg:rgba(18,18,17,.74);
+  --room-btn-on-bg:#1F1F1E; --room-btn-on-ink:#FFFFFF; --room-shadow:rgba(0,0,0,.10);
+}
+html[data-theme="dark"][data-room-theme="bw"]{
+  --room-surface:#171717; --room-surface-2:#202020; --room-border:#383838;
+  --room-ink:#F2F2F0; --room-ink-2:#C9C9C5;
+  --room-accent:#F2F2F0; --room-accent-ink:#F2F2F0;
+  --room-accent-soft:rgba(255,255,255,.09); --room-accent-line:rgba(255,255,255,.36);
+  --room-thumb-bg:#1B1B1B; --room-card:#111111; --room-modal-bg:rgba(6,6,6,.80);
+  --room-btn-on-bg:#F2F2F0; --room-btn-on-ink:#141414; --room-shadow:rgba(0,0,0,.5);
+}
+html[data-room-theme="beige"]{
+  --room-surface:#FBF5E9; --room-surface-2:#F2E8D5; --room-border:#E2D3B5;
+  --room-ink:#33291A; --room-ink-2:#5A4A30;
+  --room-accent:#8A6A2F; --room-accent-ink:#70531C;
+  --room-accent-soft:rgba(169,133,68,.13); --room-accent-line:rgba(169,133,68,.38);
+  --room-thumb-bg:#F5EFE4; --room-card:#FFFDF8; --room-modal-bg:rgba(38,30,18,.70);
+  --room-btn-on-bg:#8A6A2F; --room-btn-on-ink:#FFFFFF; --room-shadow:rgba(64,48,24,.16);
+}
+html[data-theme="dark"][data-room-theme="beige"]{
+  --room-surface:#1C1610; --room-surface-2:#261E14; --room-border:#4A3C26;
+  --room-ink:#F4EAD7; --room-ink-2:#CDBA97;
+  --room-accent:#E3BC6C; --room-accent-ink:#EFCB82;
+  --room-accent-soft:rgba(227,188,108,.14); --room-accent-line:rgba(227,188,108,.40);
+  --room-thumb-bg:#201911; --room-card:#140F0A; --room-modal-bg:rgba(8,6,3,.80);
+  --room-btn-on-bg:#E3BC6C; --room-btn-on-ink:#221907; --room-shadow:rgba(0,0,0,.5);
+}
+html[data-room-theme="cabin"]{
+  --room-surface:#F7ECDD; --room-surface-2:#EDDCC4; --room-border:#D9BE9B;
+  --room-ink:#352116; --room-ink-2:#644327;
+  --room-accent:#8B4E22; --room-accent-ink:#7A421C;
+  --room-accent-soft:rgba(139,78,34,.13); --room-accent-line:rgba(139,78,34,.38);
+  --room-thumb-bg:#F2E4D0; --room-card:#FFFBF4; --room-modal-bg:rgba(32,19,10,.72);
+  --room-btn-on-bg:#7C4520; --room-btn-on-ink:#FFF6EA; --room-shadow:rgba(56,30,10,.18);
+}
+html[data-theme="dark"][data-room-theme="cabin"]{
+  --room-surface:#1B120C; --room-surface-2:#261910; --room-border:#4F3521;
+  --room-ink:#F7E8D4; --room-ink-2:#D6B58F;
+  --room-accent:#E59B5D; --room-accent-ink:#F0AB70;
+  --room-accent-soft:rgba(229,155,93,.15); --room-accent-line:rgba(229,155,93,.42);
+  --room-thumb-bg:#1F150E; --room-card:#120C07; --room-modal-bg:rgba(8,4,1,.80);
+  --room-btn-on-bg:#E59B5D; --room-btn-on-ink:#2A160A; --room-shadow:rgba(0,0,0,.5);
+}
+html[data-room-theme="sf"]{
+  --room-surface:#F1F2FC; --room-surface-2:#E3E6F9; --room-border:#C5CBF0;
+  --room-ink:#1D2048; --room-ink-2:#444A7C;
+  --room-accent:#4C55B8; --room-accent-ink:#3D45A6;
+  --room-accent-soft:rgba(76,85,184,.13); --room-accent-line:rgba(76,85,184,.40);
+  --room-thumb-bg:#ECEDFB; --room-card:#FCFCFF; --room-modal-bg:rgba(14,16,46,.74);
+  --room-btn-on-bg:#4A52B8; --room-btn-on-ink:#FFFFFF; --room-shadow:rgba(24,28,80,.22);
+}
+html[data-theme="dark"][data-room-theme="sf"]{
+  --room-surface:#12142C; --room-surface-2:#191D3E; --room-border:#363C70;
+  --room-ink:#EAECFF; --room-ink-2:#B6BBEA;
+  --room-accent:#909CFF; --room-accent-ink:#A8B2FF;
+  --room-accent-soft:rgba(144,156,255,.16); --room-accent-line:rgba(144,156,255,.44);
+  --room-thumb-bg:#141733; --room-card:#0B0C20; --room-modal-bg:rgba(4,5,20,.82);
+  --room-btn-on-bg:#909CFF; --room-btn-on-ink:#10122B; --room-shadow:rgba(0,0,0,.5);
+}
+
+/* ---------- 3D 회의실 스테이지 (테마 색 적용) ---------- */
+.meeting-stage{
+  display:flex;align-items:center;gap:10px;padding:6px 14px;
+  background:linear-gradient(90deg,var(--room-surface-2),var(--room-surface));
+  border-bottom:1px solid var(--room-border);
+  box-shadow:inset 3px 0 0 var(--room-accent);
+  cursor:pointer;max-height:92px;
+  transition:max-height .22s ease,opacity .18s ease,padding .22s ease,border-width .22s ease;
+}
+.meeting-stage:hover{background:var(--room-accent-soft)}
+.ms-thumb{width:92px;height:62px;border-radius:10px;overflow:hidden;border:1px solid var(--room-border);flex:none;background:var(--room-thumb-bg);box-shadow:0 2px 6px var(--room-shadow)}
+.ms-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ms-info{min-width:0;flex:1}
+.ms-title{font-size:12px;font-weight:800;color:var(--room-ink);display:flex;align-items:center;gap:6px}
+.ms-dot{width:7px;height:7px;border-radius:50%;background:#35a853;box-shadow:0 0 0 3px rgba(53,168,83,.18);flex:none}
+.ms-sub{font-size:11px;color:var(--room-ink-2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms-zoom{font-size:11px;font-weight:750;color:var(--room-accent-ink);background:var(--room-accent-soft);border:1px solid var(--room-accent-line);border-radius:999px;padding:4px 9px;white-space:nowrap;flex:none}
+
+/* ---------- 테마 전환 바 (4종 한 줄) ---------- */
+.room-theme-bar{
+  display:flex;align-items:center;gap:5px;
+  padding:7px max(12px,calc((100% - 940px)/2));
+  background:var(--room-surface);border-bottom:1px solid var(--room-border);
+  max-height:62px;
+  transition:max-height .22s ease,opacity .18s ease,padding .22s ease,border-width .22s ease;
+}
+.room-theme-btn{
+  flex:1 1 0;min-width:0;min-height:44px;padding:0 4px;
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--room-border);border-radius:11px;
+  background:transparent;color:var(--room-ink-2);
+  font-size:11px;font-weight:750;letter-spacing:-.2px;line-height:1.1;
+  white-space:nowrap;word-break:keep-all;overflow-wrap:normal;
+  transition:background .14s ease,color .14s ease,border-color .14s ease,transform .1s ease;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+.room-theme-btn:hover{background:var(--room-accent-soft);color:var(--room-ink)}
+.room-theme-btn:active{transform:scale(.97)}
+.room-theme-btn.on{
+  background:var(--room-btn-on-bg);color:var(--room-btn-on-ink);
+  border-color:var(--room-btn-on-bg);box-shadow:0 3px 10px var(--room-shadow);
+}
+.room-theme-btn:focus-visible{outline:2px solid var(--room-accent-ink);outline-offset:2px}
+.main.compact-top .room-theme-bar{
+  max-height:0;padding-top:0;padding-bottom:0;margin-top:0;margin-bottom:0;border-bottom-width:0;
+  opacity:0;pointer-events:none;overflow:hidden;
+}
+@media (max-width:380px){
+  .room-theme-bar{gap:4px;padding:6px 8px}
+  .room-theme-btn{font-size:10.5px;padding:0 2px;letter-spacing:-.3px}
+}
+
+/* ---------- 크게 보기 모달 (테마 색 적용) ---------- */
+.ms-modal{position:fixed;inset:0;z-index:80;background:var(--room-modal-bg);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}
+.ms-modal.open{display:flex}
+.ms-card{background:var(--room-card);border-radius:20px;max-width:680px;width:100%;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35);border:1px solid var(--room-border)}
+.ms-card img,.ms-card video,.ms-card .ms-theme-img{width:100%;display:block;max-height:72vh;object-fit:contain;background:var(--room-thumb-bg)}
+.ms-card-foot{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;gap:10px;background:var(--room-surface);border-top:1px solid var(--room-border)}
+.ms-card-foot b{font-size:13.5px;color:var(--room-ink)}
+.ms-card-foot span{font-size:11.5px;color:var(--room-ink-2)}
 </style>
 </head>
 <body>
@@ -933,12 +1064,18 @@ body.dragging-files .dropzone{display:grid}
     </header>
 
     <div class="meeting-stage" id="meetingStage" role="button" tabindex="0" aria-label="3D 코쿠 회의실 크게 보기">
-      <div class="ms-thumb"><img src="meeting-room-3d.jpg" alt="코쿠 3D 회의실"></div>
+      <div class="ms-thumb"><img id="meetingRoomThumb" src="meeting-room-theme-bw.jpg" alt="코쿠 3D 회의실 · B&W 모던"></div>
       <div class="ms-info">
         <div class="ms-title"><span class="ms-dot"></span><span>코쿠 3D 회의실 · AI 8명 모임</span></div>
         <div class="ms-sub">눌러서 크게 보기 · 스크롤하면 쏙 접혀요</div>
       </div>
       <span class="ms-zoom">크게 🔍</span>
+    </div>
+    <div class="room-theme-bar" id="roomThemeBar" role="group" aria-label="3D 회의실 테마">
+      <button type="button" class="room-theme-btn on" data-room-theme-btn="bw" aria-pressed="true">B&amp;W 모던</button>
+      <button type="button" class="room-theme-btn" data-room-theme-btn="beige" aria-pressed="false">베이지(기본)</button>
+      <button type="button" class="room-theme-btn" data-room-theme-btn="cabin" aria-pressed="false">따뜻한 오두막</button>
+      <button type="button" class="room-theme-btn" data-room-theme-btn="sf" aria-pressed="false">SF 미래형</button>
     </div>
 
     <div class="teamstrip" id="teamStrip" aria-label="팀 멤버 · 누르면 직책과 관점"></div>
@@ -1102,7 +1239,8 @@ body.dragging-files .dropzone{display:grid}
 <!-- ================= RELAY MODAL ================= -->
 <div class="ms-modal" id="meetingRoomModal" role="dialog" aria-modal="true" aria-label="코쿠 3D 회의실">
   <div class="ms-card">
-    <video id="meetingRoomVideo" src="meeting-room-3d.mp4" poster="meeting-room-3d.jpg" autoplay loop muted playsinline preload="metadata"></video>
+    <video id="meetingRoomVideo" src="meeting-room-3d.mp4" poster="meeting-room-3d.jpg" autoplay loop muted playsinline preload="metadata" hidden></video>
+    <img class="ms-theme-img" id="meetingRoomThemeImg" src="meeting-room-theme-bw.jpg" alt="코쿠 3D 회의실 · B&W 모던">
     <div class="ms-card-foot">
       <div><b>코쿠 3D 회의실</b><br><span>자비스 1·2 · 클로드 · GPT · 제미나이 · 키링 1·2 · 뮤즈</span></div>
       <button type="button" class="btn btn-sm btn-primary" id="meetingRoomClose">닫기</button>
@@ -5260,6 +5398,134 @@ if (typeof globalThis !== 'undefined') {
     getProviders: function () { return PROVIDERS; }
   };
 }
+/* ============================================================
+   3D 회의실 테마 — B&W 모던(기본) · 베이지(기본) · 따뜻한 오두막 · SF 미래형
+   - 저장 키: localStorage 'warroom.roomTheme' (탭했을 때만 저장 · 로드 때 setItem 안 함)
+   - 저장값이 없으면 B&W 모던(bw)을 바로 보여 준다
+   - 베이지(기본)는 기존 meeting-room-3d.mp4(영상)·meeting-room-3d.jpg(포스터)를 그대로 재생
+   - 다른 3종은 <video>를 숨기고 해당 테마 <img>를 보여 준다 (위쪽 썸네일도 함께 전환)
+   ============================================================ */
+(function () {
+  var ROOM_THEME_KEY = 'warroom.roomTheme';
+  var ROOM_THEME_DEFAULT = 'bw';
+  var ROOM_THEMES = {
+    bw:    { label: 'B&W 모던',     img: 'meeting-room-theme-bw.jpg',    alt: '코쿠 3D 회의실 · B&W 모던' },
+    beige: { label: '베이지(기본)', img: 'meeting-room-3d.jpg',          alt: '코쿠 3D 회의실 · 베이지(기본)' },
+    cabin: { label: '따뜻한 오두막', img: 'meeting-room-theme-cabin.jpg', alt: '코쿠 3D 회의실 · 따뜻한 오두막' },
+    sf:    { label: 'SF 미래형',    img: 'meeting-room-theme-sf.jpg',    alt: '코쿠 3D 회의실 · SF 미래형' }
+  };
+  var roomThemeNow = ROOM_THEME_DEFAULT;
+
+  function isRoomThemeName(v) {
+    return !!v && Object.prototype.hasOwnProperty.call(ROOM_THEMES, v);
+  }
+  function readRoomTheme() {
+    try {
+      var v = localStorage.getItem(ROOM_THEME_KEY);
+      return isRoomThemeName(v) ? v : ROOM_THEME_DEFAULT;
+    } catch (err) { return ROOM_THEME_DEFAULT; }
+  }
+
+  function paintRoomTheme(name) {
+    if (!isRoomThemeName(name)) name = ROOM_THEME_DEFAULT;
+    roomThemeNow = name;
+    var info = ROOM_THEMES[name];
+    try { document.documentElement.setAttribute('data-room-theme', name); } catch (err) {}
+
+    var btns = document.querySelectorAll ? document.querySelectorAll('[data-room-theme-btn]') : [];
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-room-theme-btn') === name;
+      if (btns[i].classList) btns[i].classList.toggle('on', on);
+      if (btns[i].setAttribute) btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+
+    var thumb = document.getElementById('meetingRoomThumb');
+    if (thumb) { thumb.src = info.img; thumb.alt = info.alt; }
+
+    var pic = document.getElementById('meetingRoomThemeImg');
+    var vid = document.getElementById('meetingRoomVideo');
+    var modal = document.getElementById('meetingRoomModal');
+    if (name === 'beige') {
+      if (pic) pic.hidden = true;
+      if (vid) {
+        vid.hidden = false;
+        if (modal && modal.classList && modal.classList.contains('open')) {
+          try { if (typeof vid.play === 'function') vid.play(); } catch (err) {}
+        }
+      }
+    } else {
+      if (pic) { pic.src = info.img; pic.alt = info.alt; pic.hidden = false; }
+      if (vid) {
+        vid.hidden = true;
+        try { if (typeof vid.pause === 'function') vid.pause(); } catch (err) {}
+      }
+    }
+  }
+
+  function chooseRoomTheme(name) {
+    if (!isRoomThemeName(name)) return;
+    paintRoomTheme(name);
+    try { localStorage.setItem(ROOM_THEME_KEY, name); } catch (err) {}
+  }
+
+  function openRoomModal() {
+    var modal = document.getElementById('meetingRoomModal');
+    var vid = document.getElementById('meetingRoomVideo');
+    if (modal && modal.classList) modal.classList.add('open');
+    if (roomThemeNow === 'beige' && vid) {
+      try { vid.currentTime = 0; if (typeof vid.play === 'function') vid.play(); } catch (err) {}
+    }
+  }
+  function closeRoomModal() {
+    var modal = document.getElementById('meetingRoomModal');
+    var vid = document.getElementById('meetingRoomVideo');
+    if (modal && modal.classList) modal.classList.remove('open');
+    try { if (vid && typeof vid.pause === 'function') vid.pause(); } catch (err) {}
+  }
+
+  function startRoomTheme() {
+    paintRoomTheme(readRoomTheme());
+    var bar = document.getElementById('roomThemeBar');
+    if (bar && bar.addEventListener) {
+      bar.addEventListener('click', function (e) {
+        var b = e.target && e.target.closest ? e.target.closest('[data-room-theme-btn]') : null;
+        if (b) chooseRoomTheme(b.getAttribute('data-room-theme-btn'));
+      });
+    }
+    var stage = document.getElementById('meetingStage');
+    if (stage && stage.addEventListener) {
+      stage.addEventListener('click', openRoomModal);
+      stage.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openRoomModal(); }
+      });
+    }
+    var closeBtn = document.getElementById('meetingRoomClose');
+    if (closeBtn && closeBtn.addEventListener) closeBtn.addEventListener('click', closeRoomModal);
+    var modal = document.getElementById('meetingRoomModal');
+    if (modal && modal.addEventListener) {
+      modal.addEventListener('click', function (e) { if (e.target === modal) closeRoomModal(); });
+    }
+  }
+
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading' && document.addEventListener) {
+      document.addEventListener('DOMContentLoaded', startRoomTheme);
+    } else {
+      startRoomTheme();
+    }
+  }
+
+  window.__COCU_ROOM_THEME__ = {
+    key: ROOM_THEME_KEY,
+    defaultTheme: ROOM_THEME_DEFAULT,
+    themes: ROOM_THEMES,
+    current: function () { return roomThemeNow; },
+    apply: paintRoomTheme,
+    choose: chooseRoomTheme,
+    openModal: openRoomModal,
+    closeModal: closeRoomModal
+  };
+})();
 </script>
 <script>
 /* ============================================================
