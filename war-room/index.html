@@ -5403,6 +5403,7 @@ if (typeof globalThis !== 'undefined') {
    - 저장 키: localStorage 'warroom.roomTheme' (탭했을 때만 저장 · 로드 때 setItem 안 함)
    - 저장값이 없으면 B&W 모던(bw)을 바로 보여 준다
    - 베이지(기본)는 기존 meeting-room-3d.mp4(영상)·meeting-room-3d.jpg(포스터)를 그대로 재생
+     (mp4 를 실을 수 없는 미니앱처럼 <video> 가 없는 곳은 meeting-room-3d.jpg 로 보여 준다)
    - 다른 3종은 <video>를 숨기고 해당 테마 <img>를 보여 준다 (위쪽 썸네일도 함께 전환)
    ============================================================ */
 (function () {
@@ -5445,13 +5446,13 @@ if (typeof globalThis !== 'undefined') {
     var pic = document.getElementById('meetingRoomThemeImg');
     var vid = document.getElementById('meetingRoomVideo');
     var modal = document.getElementById('meetingRoomModal');
-    if (name === 'beige') {
+    // 베이지(기본)는 <video>가 있을 때만 영상으로 재생한다.
+    // (미니앱은 mp4 를 페이지 폴더에 실을 수 없어 <video> 없이 포스터 JPG 로 보여 준다)
+    if (name === 'beige' && vid) {
       if (pic) pic.hidden = true;
-      if (vid) {
-        vid.hidden = false;
-        if (modal && modal.classList && modal.classList.contains('open')) {
-          try { if (typeof vid.play === 'function') vid.play(); } catch (err) {}
-        }
+      vid.hidden = false;
+      if (modal && modal.classList && modal.classList.contains('open')) {
+        try { if (typeof vid.play === 'function') vid.play(); } catch (err) {}
       }
     } else {
       if (pic) { pic.src = info.img; pic.alt = info.alt; pic.hidden = false; }
