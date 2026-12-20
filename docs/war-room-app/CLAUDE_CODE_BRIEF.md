@@ -95,6 +95,7 @@ pocket-office/
 │  └─ onboarding.css           ← [신규] 온보딩 전용 스타일 (기존 :root 토큰 재사용)
 ├─ assets/
 │  ├─ meeting-room-3d.jpg / .mp4  (복사)
+│  ├─ theme-cozy-cabin.png / theme-bw-modern.png / theme-sf-future.png / pocket-office-siamese-squirrel.png  ← 테마·캐릭터 시안(2026-12-20, docs/war-room-app/assets/)
 │  └─ logo.svg                 ← [신규] 임시 로고(이모지/간단 SVG)
 ├─ icons/  (192, 512, maskable 512, apple-touch 180)
 ├─ manifest.webmanifest        ← [신규] PWA
@@ -258,6 +259,7 @@ window.POCKET_OFFICE_META = {
 | `mono` | 블랙 & 화이트 모던 | 세련된 미니멀 오피스(흑백·아이보리·실선) | 새 이미지/영상 파일이 있으면 그것을, 없으면 기존 영상에 흑백·아이보리 프레임 오버레이로 구현 |
 | `sf` | SF 홀로그램 오피스 | 미래형 홀로그램·우주(딥 네이비·네온 시안·보라·별) | 새 이미지/영상 또는 우주 그라데이션 + 스파클·홀로그램 레이어 |
 
+- 시안 이미지(2026-12-20 대표님 확정): `cozy` [`assets/theme-cozy-cabin.png`](./assets/theme-cozy-cabin.png) · `mono` [`assets/theme-bw-modern.png`](./assets/theme-bw-modern.png) · `sf` [`assets/theme-sf-future.png`](./assets/theme-sf-future.png) · 샴 고양이·다람쥐 [`assets/pocket-office-siamese-squirrel.png`](./assets/pocket-office-siamese-squirrel.png)
 - 저장: `state.settings.officeTheme`(기본 `'cozy'`). 선택 위치: **온보딩 S1 하단 “회의실 분위기 바꾸기” 칩**과 **설정 → 사무실 테마**.
 - 적용 범위: 메인 상단 3D 회의실 스테이지·큰 모달·온보딩 S1 배경까지. **앱 UI의 밝음 크림·골드 기본 테마는 그대로 유지**(테마를 바꿔도 앱 전체가 다크로 바뀌지 않는다).
 - 저사양 배려: `preload="metadata"`·포스터(jpg) 먼저·영상 실패 시 포스터/ CSS 배경 폴백.
