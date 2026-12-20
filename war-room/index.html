@@ -980,14 +980,37 @@ html[data-theme="dark"][data-room-theme="sf"]{
   .room-theme-btn{font-size:10.5px;padding:0 2px;letter-spacing:-.3px}
 }
 
-/* ---------- 크게 보기 모달 (테마 색 적용) ---------- */
-.ms-modal{position:fixed;inset:0;z-index:80;background:var(--room-modal-bg);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}
+/* ---------- 크게 보기 모달 (테마 색 적용 · 대폭 확대) ----------
+   외곽 패딩 6px, 카드 폭 min(98vw, 1180px), 미디어 최대 높이 78vh.
+   기본(전체 맞춤): 16:9 창에 object-fit:cover 로 꽉 차게(흰 여백 잘라냄).
+   '확대 1.6×' 토글(.zoomed): 미디어를 160% 로 키우고 스크롤·드래그로 둘러본다. */
+.ms-modal{position:fixed;inset:0;z-index:80;background:var(--room-modal-bg);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:6px;overscroll-behavior:contain}
 .ms-modal.open{display:flex}
-.ms-card{background:var(--room-card);border-radius:20px;max-width:680px;width:100%;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35);border:1px solid var(--room-border)}
-.ms-card img,.ms-card video,.ms-card .ms-theme-img{width:100%;display:block;max-height:72vh;object-fit:contain;background:var(--room-thumb-bg)}
-.ms-card-foot{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;gap:10px;background:var(--room-surface);border-top:1px solid var(--room-border)}
-.ms-card-foot b{font-size:13.5px;color:var(--room-ink)}
-.ms-card-foot span{font-size:11.5px;color:var(--room-ink-2)}
+.ms-card{position:relative;background:var(--room-card);border-radius:16px;width:min(98vw,1180px);max-width:98vw;max-height:96vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45);border:1px solid var(--room-border)}
+.ms-viewport{position:relative;width:100%;flex:0 1 auto;aspect-ratio:16/9;max-height:78vh;overflow:hidden;background:var(--room-thumb-bg)}
+.ms-viewport > img,.ms-viewport > video{display:block;width:100%;height:100%;max-height:none;object-fit:cover;object-position:center;background:var(--room-thumb-bg)}
+.ms-viewport.zoomed{aspect-ratio:auto;height:auto;max-height:78vh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;cursor:grab;scrollbar-width:thin}
+.ms-viewport.zoomed.dragging{cursor:grabbing}
+.ms-viewport.zoomed > img,.ms-viewport.zoomed > video{width:160%;height:auto;aspect-ratio:16/9;object-fit:cover;max-height:none;max-width:none}
+.ms-viewport.zoomed > img{-webkit-user-drag:none;user-select:none}
+.ms-close{position:absolute;top:8px;right:8px;z-index:6;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.92);background:rgba(17,17,16,.80);color:#fff;font-size:26px;font-weight:800;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.45);-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background .14s ease,transform .1s ease}
+.ms-close:hover{background:rgba(17,17,16,.95)}
+.ms-close:active{transform:scale(.95)}
+.ms-close:focus-visible{outline:3px solid var(--room-accent-ink);outline-offset:2px}
+.ms-card-foot{display:flex;align-items:center;justify-content:space-between;padding:8px 10px 8px 14px;gap:10px;background:var(--room-surface);border-top:1px solid var(--room-border)}
+.ms-card-title{min-width:0;flex:1;overflow:hidden}
+.ms-card-foot b{display:block;font-size:13.5px;color:var(--room-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms-card-foot span{display:block;font-size:11.5px;color:var(--room-ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms-zoom-btn{flex:none;min-height:44px;min-width:44px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;border:1px solid var(--room-border);background:var(--room-card);color:var(--room-ink);font-size:13px;font-weight:800;letter-spacing:-.2px;line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background .14s ease,color .14s ease,border-color .14s ease,transform .1s ease}
+.ms-zoom-btn:hover{background:var(--room-accent-soft)}
+.ms-zoom-btn:active{transform:scale(.97)}
+.ms-zoom-btn.on{background:var(--room-btn-on-bg);color:var(--room-btn-on-ink);border-color:var(--room-btn-on-bg);box-shadow:0 3px 10px var(--room-shadow)}
+.ms-zoom-btn:focus-visible{outline:2px solid var(--room-accent-ink);outline-offset:2px}
+@media (max-width:420px){
+  .ms-close{top:6px;right:6px}
+  .ms-card-foot{padding:8px 8px 8px 12px;gap:8px}
+  .ms-zoom-btn{padding:0 12px}
+}
 </style>
 </head>
 <body>
@@ -1237,13 +1260,22 @@ html[data-theme="dark"][data-room-theme="sf"]{
 </aside>
 
 <!-- ================= RELAY MODAL ================= -->
+<!-- ================= 3D 회의실 크게 보기 (테마 4종 · 대폭 확대) =================
+     · 닫기(×): 카드 오른쪽 위 44px 원형 버튼 (배경 클릭 · Esc 로도 닫힘)
+     · 영상 테마: B&W 모던 = meeting-room-theme-bw.mp4 (포스터 meeting-room-theme-bw.jpg)
+                  베이지(기본) = meeting-room-3d.mp4 (포스터 meeting-room-3d.jpg)
+     · 따뜻한 오두막 · SF 미래형 = 정지 이미지
+     · 하단 '확대 1.6×' / '전체 맞춤' 버튼으로 160% 확대 + 스크롤·드래그 패닝 -->
 <div class="ms-modal" id="meetingRoomModal" role="dialog" aria-modal="true" aria-label="코쿠 3D 회의실">
-  <div class="ms-card">
-    <video id="meetingRoomVideo" src="meeting-room-3d.mp4" poster="meeting-room-3d.jpg" autoplay loop muted playsinline preload="metadata" hidden></video>
-    <img class="ms-theme-img" id="meetingRoomThemeImg" src="meeting-room-theme-bw.jpg" alt="코쿠 3D 회의실 · B&W 모던">
+  <div class="ms-card" id="meetingRoomCard">
+    <button type="button" class="ms-close" id="meetingRoomClose" aria-label="크게 보기 닫기">×</button>
+    <div class="ms-viewport" id="meetingRoomViewport">
+      <video id="meetingRoomVideo" src="meeting-room-theme-bw.mp4" poster="meeting-room-theme-bw.jpg" loop muted playsinline preload="metadata" hidden></video>
+      <img class="ms-theme-img" id="meetingRoomThemeImg" src="meeting-room-theme-bw.jpg" alt="코쿠 3D 회의실 · B&W 모던">
+    </div>
     <div class="ms-card-foot">
-      <div><b>코쿠 3D 회의실</b><br><span>자비스 1·2 · 클로드 · GPT · 제미나이 · 키링 1·2 · 뮤즈</span></div>
-      <button type="button" class="btn btn-sm btn-primary" id="meetingRoomClose">닫기</button>
+      <div class="ms-card-title"><b>코쿠 3D 회의실</b><span>자비스 1·2 · 클로드 · GPT · 제미나이 · 키링 1·2 · 뮤즈</span></div>
+      <button type="button" class="ms-zoom-btn" id="meetingRoomZoomBtn" aria-pressed="false">확대 1.6×</button>
     </div>
   </div>
 </div>
@@ -4890,12 +4922,14 @@ function bindEvents() {
   if (mStage && mModal) {
     mStage.addEventListener('click', function () {
       mModal.classList.add('open');
+      if (window.__COCU_ROOM_THEME__) return; /* 3D 회의실 테마 모듈이 테마에 맞춰 재생·정지를 맡는다 */
       if (mVid) { try { mVid.currentTime = 0; mVid.play(); } catch (e) {} }
     });
     mStage.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         mModal.classList.add('open');
+        if (window.__COCU_ROOM_THEME__) return; /* 3D 회의실 테마 모듈이 맡는다 */
         if (mVid) { try { mVid.currentTime = 0; mVid.play(); } catch (err) {} }
       }
     });
@@ -5402,20 +5436,28 @@ if (typeof globalThis !== 'undefined') {
    3D 회의실 테마 — B&W 모던(기본) · 베이지(기본) · 따뜻한 오두막 · SF 미래형
    - 저장 키: localStorage 'warroom.roomTheme' (탭했을 때만 저장 · 로드 때 setItem 안 함)
    - 저장값이 없으면 B&W 모던(bw)을 바로 보여 준다
-   - 베이지(기본)는 기존 meeting-room-3d.mp4(영상)·meeting-room-3d.jpg(포스터)를 그대로 재생
-     (mp4 를 실을 수 없는 미니앱처럼 <video> 가 없는 곳은 meeting-room-3d.jpg 로 보여 준다)
-   - 다른 3종은 <video>를 숨기고 해당 테마 <img>를 보여 준다 (위쪽 썸네일도 함께 전환)
+   - 영상 테마 (<video> 가 있는 라이브 /war-room/):
+       B&W 모던     = meeting-room-theme-bw.mp4 (포스터 meeting-room-theme-bw.jpg)
+       베이지(기본) = 기존 meeting-room-3d.mp4 (포스터 meeting-room-3d.jpg)
+     테마를 바꾸면 video.src 교체 → load() → (모달이 열려 있으면) play().catch(...)
+   - <video> 가 없는 미니앱: B&W 모던 = meeting-room-theme-bw.gif, 베이지(기본) = meeting-room-3d.jpg
+   - 따뜻한 오두막 · SF 미래형은 <video>를 숨기고 테마 <img>를 보여 준다 (위쪽 썸네일도 함께 전환)
+   - 크게 보기 모달: 98vw·78vh 로 크게, '확대 1.6×' / '전체 맞춤' 토글(스크롤·드래그 패닝),
+     Esc · 배경 클릭 · × 버튼으로 닫기
    ============================================================ */
 (function () {
   var ROOM_THEME_KEY = 'warroom.roomTheme';
   var ROOM_THEME_DEFAULT = 'bw';
+  var ROOM_ZOOM_LABEL_OFF = '확대 1.6×';
+  var ROOM_ZOOM_LABEL_ON = '전체 맞춤';
   var ROOM_THEMES = {
-    bw:    { label: 'B&W 모던',     img: 'meeting-room-theme-bw.jpg',    alt: '코쿠 3D 회의실 · B&W 모던' },
-    beige: { label: '베이지(기본)', img: 'meeting-room-3d.jpg',          alt: '코쿠 3D 회의실 · 베이지(기본)' },
+    bw:    { label: 'B&W 모던',     img: 'meeting-room-theme-bw.jpg',    gif: 'meeting-room-theme-bw.gif', video: 'meeting-room-theme-bw.mp4', poster: 'meeting-room-theme-bw.jpg', alt: '코쿠 3D 회의실 · B&W 모던' },
+    beige: { label: '베이지(기본)', img: 'meeting-room-3d.jpg',          video: 'meeting-room-3d.mp4',       poster: 'meeting-room-3d.jpg',       alt: '코쿠 3D 회의실 · 베이지(기본)' },
     cabin: { label: '따뜻한 오두막', img: 'meeting-room-theme-cabin.jpg', alt: '코쿠 3D 회의실 · 따뜻한 오두막' },
     sf:    { label: 'SF 미래형',    img: 'meeting-room-theme-sf.jpg',    alt: '코쿠 3D 회의실 · SF 미래형' }
   };
   var roomThemeNow = ROOM_THEME_DEFAULT;
+  var roomZoomOn = false;
 
   function isRoomThemeName(v) {
     return !!v && Object.prototype.hasOwnProperty.call(ROOM_THEMES, v);
@@ -5425,6 +5467,23 @@ if (typeof globalThis !== 'undefined') {
       var v = localStorage.getItem(ROOM_THEME_KEY);
       return isRoomThemeName(v) ? v : ROOM_THEME_DEFAULT;
     } catch (err) { return ROOM_THEME_DEFAULT; }
+  }
+  function byId(id) {
+    try { return document.getElementById ? document.getElementById(id) : null; } catch (err) { return null; }
+  }
+  function isModalOpen() {
+    var modal = byId('meetingRoomModal');
+    return !!(modal && modal.classList && modal.classList.contains('open'));
+  }
+  function playVideo(vid) {
+    if (!vid || typeof vid.play !== 'function') return;
+    try {
+      var p = vid.play();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+    } catch (err) {}
+  }
+  function pauseVideo(vid) {
+    try { if (vid && typeof vid.pause === 'function') vid.pause(); } catch (err) {}
   }
 
   function paintRoomTheme(name) {
@@ -5440,26 +5499,27 @@ if (typeof globalThis !== 'undefined') {
       if (btns[i].setAttribute) btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
     }
 
-    var thumb = document.getElementById('meetingRoomThumb');
+    // 축소 썸네일은 항상 가벼운 정지 JPG
+    var thumb = byId('meetingRoomThumb');
     if (thumb) { thumb.src = info.img; thumb.alt = info.alt; }
 
-    var pic = document.getElementById('meetingRoomThemeImg');
-    var vid = document.getElementById('meetingRoomVideo');
-    var modal = document.getElementById('meetingRoomModal');
-    // 베이지(기본)는 <video>가 있을 때만 영상으로 재생한다.
-    // (미니앱은 mp4 를 페이지 폴더에 실을 수 없어 <video> 없이 포스터 JPG 로 보여 준다)
-    if (name === 'beige' && vid) {
-      if (pic) pic.hidden = true;
+    var pic = byId('meetingRoomThemeImg');
+    var vid = byId('meetingRoomVideo');
+    if (vid && info.video) {
+      // 영상 테마 (B&W 모던 · 베이지(기본)) — <video> 가 있는 라이브 /war-room/
+      if (vid.setAttribute) vid.setAttribute('poster', info.poster);
+      var cur = vid.getAttribute ? vid.getAttribute('src') : '';
+      if (cur !== info.video) {
+        if (vid.setAttribute) vid.setAttribute('src', info.video);
+        try { if (typeof vid.load === 'function') vid.load(); } catch (err) {}
+      }
       vid.hidden = false;
-      if (modal && modal.classList && modal.classList.contains('open')) {
-        try { if (typeof vid.play === 'function') vid.play(); } catch (err) {}
-      }
+      if (pic) pic.hidden = true;
+      if (isModalOpen()) playVideo(vid);
     } else {
-      if (pic) { pic.src = info.img; pic.alt = info.alt; pic.hidden = false; }
-      if (vid) {
-        vid.hidden = true;
-        try { if (typeof vid.pause === 'function') vid.pause(); } catch (err) {}
-      }
+      // 정지 이미지 테마, 또는 <video> 가 없는 미니앱 (B&W 모던은 GIF 로 움직임을 보여 준다)
+      if (pic) { pic.src = info.gif || info.img; pic.alt = info.alt; pic.hidden = false; }
+      if (vid) { vid.hidden = true; pauseVideo(vid); }
     }
   }
 
@@ -5469,42 +5529,134 @@ if (typeof globalThis !== 'undefined') {
     try { localStorage.setItem(ROOM_THEME_KEY, name); } catch (err) {}
   }
 
+  /* ---------- 크게 보기 모달: 확대 1.6× / 전체 맞춤 ---------- */
+  function viewportEl() { return byId('meetingRoomViewport'); }
+  function zoomBtnEl() { return byId('meetingRoomZoomBtn'); }
+
+  function paintZoomUi() {
+    var vp = viewportEl();
+    var btn = zoomBtnEl();
+    if (vp && vp.classList) {
+      vp.classList.toggle('zoomed', roomZoomOn);
+      vp.classList.remove('dragging');
+    }
+    if (!btn) return;
+    if (btn.classList) btn.classList.toggle('on', roomZoomOn);
+    if (btn.setAttribute) btn.setAttribute('aria-pressed', roomZoomOn ? 'true' : 'false');
+    btn.textContent = roomZoomOn ? ROOM_ZOOM_LABEL_ON : ROOM_ZOOM_LABEL_OFF;
+  }
+
+  function centerZoomScroll() {
+    var vp = viewportEl();
+    if (!vp) return;
+    try {
+      var x = Math.max(0, Math.round(((vp.scrollWidth || 0) - (vp.clientWidth || 0)) / 2));
+      var y = Math.max(0, Math.round(((vp.scrollHeight || 0) - (vp.clientHeight || 0)) / 2));
+      if (typeof vp.scrollTo === 'function') {
+        try { vp.scrollTo(x, y); } catch (err) { vp.scrollLeft = x; vp.scrollTop = y; }
+      } else {
+        vp.scrollLeft = x; vp.scrollTop = y;
+      }
+    } catch (err) {}
+  }
+
+  function setZoom(on) {
+    roomZoomOn = !!on;
+    paintZoomUi();
+    var vp = viewportEl();
+    if (!vp) return;
+    if (roomZoomOn) {
+      centerZoomScroll(); // 테이블(가운데)이 먼저 보이게
+    } else {
+      try { vp.scrollLeft = 0; vp.scrollTop = 0; } catch (err) {}
+    }
+  }
+  function toggleZoom() { setZoom(!roomZoomOn); }
+
+  function bindZoomPan(vp) {
+    if (!vp || !vp.addEventListener) return;
+    var drag = null;
+    vp.addEventListener('pointerdown', function (e) {
+      if (!roomZoomOn) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, sl: vp.scrollLeft || 0, st: vp.scrollTop || 0 };
+      if (e.pointerType !== 'touch' && vp.classList) vp.classList.add('dragging');
+      if (e.pointerType !== 'touch' && vp.setPointerCapture) {
+        try { vp.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+    });
+    vp.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (e.pointerType === 'touch') return; // 터치는 브라우저 네이티브 스크롤로 패닝
+      if (e.preventDefault) e.preventDefault();
+      vp.scrollLeft = drag.sl - (e.clientX - drag.x);
+      vp.scrollTop = drag.st - (e.clientY - drag.y);
+    });
+    function endDrag(e) {
+      if (!drag) return;
+      if (e && e.pointerId !== undefined && e.pointerId !== drag.id) return;
+      drag = null;
+      if (vp.classList) vp.classList.remove('dragging');
+    }
+    vp.addEventListener('pointerup', endDrag);
+    vp.addEventListener('pointercancel', endDrag);
+    vp.addEventListener('lostpointercapture', endDrag);
+    vp.addEventListener('dragstart', function (e) { if (e.preventDefault) e.preventDefault(); });
+  }
+
   function openRoomModal() {
-    var modal = document.getElementById('meetingRoomModal');
-    var vid = document.getElementById('meetingRoomVideo');
+    var modal = byId('meetingRoomModal');
+    var vid = byId('meetingRoomVideo');
     if (modal && modal.classList) modal.classList.add('open');
-    if (roomThemeNow === 'beige' && vid) {
-      try { vid.currentTime = 0; if (typeof vid.play === 'function') vid.play(); } catch (err) {}
+    setZoom(false); // 열 때는 항상 전체 맞춤(꽉 찬 기본 화면)부터
+    var info = ROOM_THEMES[roomThemeNow];
+    if (vid) {
+      if (info && info.video) {
+        try { vid.currentTime = 0; } catch (err) {}
+        playVideo(vid);
+      } else {
+        pauseVideo(vid);
+      }
     }
   }
   function closeRoomModal() {
-    var modal = document.getElementById('meetingRoomModal');
-    var vid = document.getElementById('meetingRoomVideo');
+    var modal = byId('meetingRoomModal');
+    var vid = byId('meetingRoomVideo');
     if (modal && modal.classList) modal.classList.remove('open');
-    try { if (vid && typeof vid.pause === 'function') vid.pause(); } catch (err) {}
+    pauseVideo(vid);
+    setZoom(false);
   }
 
   function startRoomTheme() {
     paintRoomTheme(readRoomTheme());
-    var bar = document.getElementById('roomThemeBar');
+
+    var bar = byId('roomThemeBar');
     if (bar && bar.addEventListener) {
       bar.addEventListener('click', function (e) {
         var b = e.target && e.target.closest ? e.target.closest('[data-room-theme-btn]') : null;
         if (b) chooseRoomTheme(b.getAttribute('data-room-theme-btn'));
       });
     }
-    var stage = document.getElementById('meetingStage');
+    var stage = byId('meetingStage');
     if (stage && stage.addEventListener) {
       stage.addEventListener('click', openRoomModal);
       stage.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openRoomModal(); }
       });
     }
-    var closeBtn = document.getElementById('meetingRoomClose');
+    var closeBtn = byId('meetingRoomClose');
     if (closeBtn && closeBtn.addEventListener) closeBtn.addEventListener('click', closeRoomModal);
-    var modal = document.getElementById('meetingRoomModal');
+    var zoomBtn = zoomBtnEl();
+    if (zoomBtn && zoomBtn.addEventListener) zoomBtn.addEventListener('click', toggleZoom);
+    var modal = byId('meetingRoomModal');
     if (modal && modal.addEventListener) {
       modal.addEventListener('click', function (e) { if (e.target === modal) closeRoomModal(); });
+    }
+    bindZoomPan(viewportEl());
+    if (document.addEventListener) {
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isModalOpen()) closeRoomModal();
+      });
     }
   }
 
@@ -5524,7 +5676,10 @@ if (typeof globalThis !== 'undefined') {
     apply: paintRoomTheme,
     choose: chooseRoomTheme,
     openModal: openRoomModal,
-    closeModal: closeRoomModal
+    closeModal: closeRoomModal,
+    zoomOn: function () { return roomZoomOn; },
+    setZoom: setZoom,
+    toggleZoom: toggleZoom
   };
 })();
 </script>
